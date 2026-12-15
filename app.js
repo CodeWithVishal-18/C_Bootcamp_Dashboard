@@ -1,0 +1,2819 @@
+/* =========================================================
+   C Bootcamp — CodeChef Progress Dashboard (Vanilla JS)
+   Zero database required: reads data/history.json (with
+   automatic fallback to data/history.js for file:// mode)
+   ========================================================= */
+
+(() => {
+  "use strict";
+
+  // Set readOnly: false locally only when you (faculty/admin) want to edit scores/import files.
+  // Keep readOnly: true and blockInspect: true when sharing this dashboard with students.
+  const APP_CONFIG = Object.freeze({
+    readOnly: true,
+    blockInspect: true,
+  });
+
+  const STORAGE_KEYS = {
+    theme: "cb_theme_v1",
+    target: "cb_weekly_target_v1",
+    pinned: "cb_pinned_rolls_v1",
+    notes: "cb_mentor_notes_v1",
+    customData: "cb_custom_dataset_v1",
+    scores: "cb_scores_v1",
+  };
+
+  const DEFAULT_WEIGHTS = {
+    contest: 35,
+    quizzes: 25,
+    codechef: 20,
+    practice: 20,
+  };
+
+  const DEFAULT_MAX_SCORES = {
+    contest: 100,
+    quizzes: 215,
+    codechef: 0, // 0 = auto (max CodeChef solved in cohort)
+    practice: 100,
+  };
+
+  const COMPARE_COLORS = ["#4f46e5", "#0ea5e9", "#10b981"];
+
+  const XP_LEVELS = [
+    { level: 1, title: "Novice", min: 0 },
+    { level: 2, title: "Apprentice", min: 150 },
+    { level: 3, title: "Coder", min: 300 },
+    { level: 4, title: "Solver", min: 500 },
+    { level: 5, title: "Challenger", min: 800 },
+    { level: 6, title: "Pro", min: 1200 },
+    { level: 7, title: "Master", min: 1800 },
+    { level: 8, title: "Legend", min: 2500 },
+  ];
+
+  function computeXP({ total, delta, streak, isBaseline, target }) {
+    const baseXP = total * 10;
+    const deltaXP = isBaseline ? 0 : delta * 5;
+    const streakXP = !isBaseline && streak >= 2 ? streak * 25 : 0;
+    const goalXP = !isBaseline && delta >= target ? 50 : 0;
+    let milestoneXP = 0;
+    const milestonesHit = [];
+    if (total >= 25) { milestoneXP += 50; milestonesHit.push("25+"); }
+    if (total >= 50) { milestoneXP += 100; milestonesHit.push("50+"); }
+    if (total >= 100) { milestoneXP += 200; milestonesHit.push("100+"); }
+    if (total >= 150) { milestoneXP += 300; milestonesHit.push("150+"); }
+
+    const xp = baseXP + deltaXP + streakXP + goalXP + milestoneXP;
+
+    let tierIdx = 0;
+    for (let i = XP_LEVELS.length - 1; i >= 0; i--) {
+      if (xp >= XP_LEVELS[i].min) {
+        tierIdx = i;
+        break;
+      }
+    }
+    const curr = XP_LEVELS[tierIdx];
+    const next = XP_LEVELS[tierIdx + 1] || null;
+    const progressPct = next
+      ? Math.min(100, Math.round(((xp - curr.min) / (next.min - curr.min)) * 100))
+      : 100;
+    const xpToNext = next ? Math.max(0, next.min - xp) : 0;
+
+    return {
+      xp,
+      baseXP,
+      deltaXP,
+      streakXP,
+      goalXP,
+      milestoneXP,
+      milestonesHit,
+      level: curr.level,
+      title: curr.title,
+      nextLevel: next ? next.level : null,
+      nextMin: next ? next.min : null,
+      currMin: curr.min,
+      progressPct,
+      xpToNext,
+    };
+  }
+
+  const state = {
+    data: null,
+    isCustomData: false,
+    weekIndex: 0,
+    target: loadJSON(STORAGE_KEYS.target, 5),
+    theme: localStorage.getItem(STORAGE_KEYS.theme) || "light",
+    pinned: new Set(loadJSON(STORAGE_KEYS.pinned, [])),
+    notes: loadJSON(STORAGE_KEYS.notes, {}),
+    compare: [],
+    activeTab: "leaderboard",
+    section: "ALL",
+    status: "all",
+    search: "",
+    sortKey: "rank",
+    sortDir: "asc",
+    podiumMode: "weekly",
+    trendMode: "delta",
+    modalRoll: null,
+    modalChartMode: "total",
+    modalProbMode: "all",
+    modalProbSearch: "",
+    scoresData: {
+      weights: { ...DEFAULT_WEIGHTS },
+      maxScores: { ...DEFAULT_MAX_SCORES },
+      scores: {},
+    },
+    overallBoard: "overall",
+    overallSearch: "",
+    quizzesData: null,
+    quizDay: "ALL",
+    quizIncludeGuests: true,
+    alertDismissed: false,
+  };
+
+  const charts = {
+    weekly: null,
+    section: null,
+    dist: null,
+    student: null,
+    compare: null,
+  };
+
+  let derivedRows = [];
+
+  // ---------- Utility Helpers ----------
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveJSON(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Ignore quota errors
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatDateShort(isoDate) {
+    if (!isoDate) return "";
+    const parts = isoDate.split("-");
+    if (parts.length !== 3) return isoDate;
+    const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    if (Number.isNaN(d.getTime())) return isoDate;
+    return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+  }
+
+  function formatTimestamp(iso) {
+    if (!iso) return "Unknown";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso;
+    return d.toLocaleString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
+
+  function showToast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => el.classList.add("hidden"), 2800);
+  }
+
+  function getMilestone(total) {
+    if (total >= 200) return "200+";
+    if (total >= 150) return "150+";
+    if (total >= 100) return "100+";
+    if (total >= 50) return "50+";
+    return "";
+  }
+
+  function getThemeChartColors() {
+    const dark = state.theme === "dark";
+    return {
+      text: dark ? "#cbd5e1" : "#475569",
+      muted: dark ? "#94a3b8" : "#64748b",
+      grid: dark ? "rgba(148, 163, 184, 0.14)" : "rgba(15, 23, 42, 0.08)",
+      primary: dark ? "#818cf8" : "#4f46e5",
+      primaryFill: dark ? "rgba(129, 140, 248, 0.18)" : "rgba(79, 70, 229, 0.12)",
+      accent: dark ? "#38bdf8" : "#0ea5e9",
+      success: dark ? "#34d399" : "#059669",
+      warning: dark ? "#fbbf24" : "#d97706",
+      danger: dark ? "#f87171" : "#dc2626",
+    };
+  }
+
+  // ---------- Theme ----------
+  function applyTheme(theme) {
+    state.theme = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", state.theme);
+    localStorage.setItem(STORAGE_KEYS.theme, state.theme);
+    if (state.data) {
+      renderCharts();
+      if (state.modalRoll) renderModalChart();
+      if (state.activeTab === "compare") renderComparePanel();
+    }
+  }
+
+  // ---------- Data Loading & Normalization ----------
+  function normalizeDataset(raw) {
+    if (!raw || !Array.isArray(raw.students)) {
+      throw new Error("Invalid dataset: missing students array.");
+    }
+    const weeks = Array.isArray(raw.weeks) && raw.weeks.length
+      ? raw.weeks.map(String)
+      : ["Current"];
+
+    const students = raw.students.map((s) => {
+      const totalsRaw = Array.isArray(s.totals) ? s.totals : [Number(s.total ?? 0)];
+      const totals = [];
+      let last = 0;
+      for (let i = 0; i < weeks.length; i++) {
+        const val = totalsRaw[i] !== undefined ? Number(totalsRaw[i]) : last;
+        const clean = Number.isFinite(val) && val >= 0 ? Math.round(val) : last;
+        totals.push(clean);
+        last = clean;
+      }
+      return {
+        rollNo: String(s.rollNo || "").trim(),
+        name: String(s.name || s.rollNo || "Unknown").trim(),
+        email: String(s.email || "").trim(),
+        section: String(s.section || "Batch 1").trim(),
+        handle: String(s.handle || "").trim(),
+        rating: s.rating !== undefined && s.rating !== null ? Number(s.rating) : null,
+        status: s.status === "error" ? "error" : (s.status === "missing" ? "missing" : "ok"),
+        errorMessage: String(s.errorMessage || "").trim(),
+        totals,
+        solvedProblems: Array.isArray(s.solvedProblems)
+          ? s.solvedProblems
+              .filter((p) => p && p.code && (p.score === 100 || p.score === null || p.score === undefined))
+              .map((p) => ({
+                code: String(p.code).trim(),
+                score: p.score === 100 ? 100 : null,
+                lang: String(p.lang || "").trim(),
+                time: String(p.time || "").trim(),
+                url: String(p.url || `https://www.codechef.com/problems/${encodeURIComponent(p.code)}`).trim(),
+                solutionUrl: String(p.solutionUrl || "").trim(),
+              }))
+          : [],
+        partialOnly: Array.isArray(s.partialOnly) ? s.partialOnly.map(String) : [],
+      };
+    }).filter((s) => s.rollNo);
+
+    return {
+      cohort: String(raw.cohort || "C Bootcamp Dashboard"),
+      lastSynced: String(raw.lastSynced || ""),
+      source: String(raw.source || "json"),
+      weeks,
+      students,
+    };
+  }
+
+  async function loadInitialData() {
+    if (!APP_CONFIG.readOnly) {
+      const custom = loadJSON(STORAGE_KEYS.customData, null);
+      if (custom) {
+        try {
+          state.data = normalizeDataset(custom);
+          state.isCustomData = true;
+          return;
+        } catch {
+          localStorage.removeItem(STORAGE_KEYS.customData);
+        }
+      }
+    }
+
+    // Prefer fresh fetch over HTTP / GitHub Pages
+    if (window.location.protocol !== "file:") {
+      try {
+        const resp = await fetch("./data/history.json", { cache: "no-store" });
+        if (resp.ok) {
+          const json = await resp.json();
+          state.data = normalizeDataset(json);
+          state.isCustomData = false;
+          return;
+        }
+      } catch {
+        // Fall through to window.BOOTCAMP_DATA
+      }
+    }
+
+    // Fallback loaded via <script src="data/history.js"> for file:// usage
+    if (window.BOOTCAMP_DATA) {
+      state.data = normalizeDataset(window.BOOTCAMP_DATA);
+      state.isCustomData = false;
+      return;
+    }
+
+    throw new Error("Could not load data/history.json or data/history.js.");
+  }
+
+  // ---------- Overall Multi-Leaderboard Scores ----------
+  function normalizeScores(raw) {
+    const weights = {
+      contest: Number(raw?.weights?.contest ?? DEFAULT_WEIGHTS.contest),
+      quizzes: Number(raw?.weights?.quizzes ?? DEFAULT_WEIGHTS.quizzes),
+      codechef: Number(raw?.weights?.codechef ?? DEFAULT_WEIGHTS.codechef),
+      practice: Number(raw?.weights?.practice ?? DEFAULT_WEIGHTS.practice),
+    };
+    const maxScores = {
+      contest: Math.max(0, Number(raw?.maxScores?.contest ?? DEFAULT_MAX_SCORES.contest)),
+      quizzes: Math.max(0, Number(raw?.maxScores?.quizzes ?? DEFAULT_MAX_SCORES.quizzes)),
+      codechef: Math.max(0, Number(raw?.maxScores?.codechef ?? DEFAULT_MAX_SCORES.codechef)),
+      practice: Math.max(0, Number(raw?.maxScores?.practice ?? DEFAULT_MAX_SCORES.practice)),
+    };
+    const cleanNumOrNull = (v) => {
+      if (v === null || v === undefined || v === "") return null;
+      const n = Number(v);
+      return Number.isFinite(n) && n >= 0 ? n : null;
+    };
+    const scores = {};
+    if (raw?.scores && typeof raw.scores === "object") {
+      Object.entries(raw.scores).forEach(([roll, entry]) => {
+        if (!roll) return;
+        scores[String(roll).trim()] = {
+          contest: cleanNumOrNull(entry?.contest),
+          quizzes: cleanNumOrNull(entry?.quizzes),
+          practice: cleanNumOrNull(entry?.practice),
+        };
+      });
+    }
+    return {
+      updatedAt: String(raw?.updatedAt || ""),
+      weights,
+      maxScores,
+      scores,
+    };
+  }
+
+  async function loadScoresData() {
+    if (!APP_CONFIG.readOnly) {
+      const local = loadJSON(STORAGE_KEYS.scores, null);
+      if (local) {
+        state.scoresData = normalizeScores(local);
+        return;
+      }
+    }
+    if (window.location.protocol !== "file:") {
+      try {
+        const resp = await fetch("./data/scores.json", { cache: "no-store" });
+        if (resp.ok) {
+          state.scoresData = normalizeScores(await resp.json());
+          return;
+        }
+      } catch {
+        // Fall through to window.BOOTCAMP_SCORES
+      }
+    }
+    if (window.BOOTCAMP_SCORES) {
+      state.scoresData = normalizeScores(window.BOOTCAMP_SCORES);
+      return;
+    }
+    state.scoresData = normalizeScores({});
+  }
+
+  function saveScoresLocal() {
+    if (APP_CONFIG.readOnly) return;
+    state.scoresData.updatedAt = new Date().toISOString();
+    saveJSON(STORAGE_KEYS.scores, state.scoresData);
+  }
+
+  async function loadQuizzesData() {
+    if (window.location.protocol !== "file:") {
+      try {
+        const resp = await fetch("./data/quizzes.json", { cache: "no-store" });
+        if (resp.ok) {
+          state.quizzesData = await resp.json();
+          return;
+        }
+      } catch {
+        // Fall through to window.BOOTCAMP_QUIZZES
+      }
+    }
+    if (window.BOOTCAMP_QUIZZES) {
+      state.quizzesData = window.BOOTCAMP_QUIZZES;
+    }
+  }
+
+  function getEffectiveMaxScores(rows) {
+    const ms = state.scoresData.maxScores;
+    const autoMax = (getter, fallback) => {
+      let mx = 0;
+      rows.forEach((r) => {
+        const v = getter(r);
+        if (v !== null && v !== undefined && Number.isFinite(v) && v > mx) mx = v;
+      });
+      return mx > 0 ? mx : fallback;
+    };
+    const getS = (roll) => state.scoresData.scores[roll] || {};
+    return {
+      contest: ms.contest > 0 ? ms.contest : autoMax((r) => getS(r.rollNo).contest, 100),
+      quizzes: ms.quizzes > 0 ? ms.quizzes : autoMax((r) => getS(r.rollNo).quizzes, 215),
+      codechef: ms.codechef > 0 ? ms.codechef : autoMax((r) => r.total, 100),
+      practice: ms.practice > 0 ? ms.practice : autoMax((r) => getS(r.rollNo).practice, 100),
+    };
+  }
+
+  function computeOverallRows(scopedRows) {
+    const allRows = scopedRows || derivedRows;
+    const w = state.scoresData.weights;
+    const wSum = w.contest + w.quizzes + w.codechef + w.practice;
+    const normFactor = wSum > 0 ? 100 / wSum : 0;
+    const effMax = getEffectiveMaxScores(derivedRows);
+
+    const calcPct = (val, maxVal) => {
+      if (val === null || val === undefined || maxVal <= 0) return 0;
+      return Math.min(100, Math.max(0, (val / maxVal) * 100));
+    };
+
+    const items = allRows.map((r) => {
+      const sc = state.scoresData.scores[r.rollNo] || {};
+      const contest = sc.contest ?? null;
+      const quizzes = sc.quizzes ?? null;
+      const practice = sc.practice ?? null;
+      const codechef = r.total;
+
+      const pctContest = calcPct(contest, effMax.contest);
+      const pctQuizzes = calcPct(quizzes, effMax.quizzes);
+      const pctCodechef = calcPct(codechef, effMax.codechef);
+      const pctPractice = calcPct(practice, effMax.practice);
+
+      const cContest = (pctContest * w.contest * normFactor) / 100;
+      const cQuizzes = (pctQuizzes * w.quizzes * normFactor) / 100;
+      const cCodechef = (pctCodechef * w.codechef * normFactor) / 100;
+      const cPractice = (pctPractice * w.practice * normFactor) / 100;
+
+      const overallScore = Number((cContest + cQuizzes + cCodechef + cPractice).toFixed(2));
+
+      return {
+        ...r,
+        contest,
+        quizzes,
+        practice,
+        codechef,
+        pctContest,
+        pctQuizzes,
+        pctCodechef,
+        pctPractice,
+        cContest,
+        cQuizzes,
+        cCodechef,
+        cPractice,
+        overallScore,
+        effMax,
+      };
+    });
+
+    // Assign tie-aware overall rank
+    const sorted = [...items].sort((a, b) => b.overallScore - a.overallScore || b.codechef - a.codechef);
+    const rankMap = new Map();
+    sorted.forEach((it, idx) => {
+      if (idx > 0 && it.overallScore === sorted[idx - 1].overallScore) {
+        rankMap.set(it.rollNo, rankMap.get(sorted[idx - 1].rollNo));
+      } else {
+        rankMap.set(it.rollNo, idx + 1);
+      }
+    });
+    return items.map((it) => ({ ...it, overallRank: rankMap.get(it.rollNo) || 0 }));
+  }
+
+  // ---------- Derived Metrics per Selected Week ----------
+  function computeDerivedRows() {
+    const { students, weeks } = state.data;
+    const wi = state.weekIndex;
+    const prevIdx = wi > 0 ? wi - 1 : -1;
+
+    // Overall rank computation (tie-aware: same total -> same rank)
+    const currOrder = [...students].sort((a, b) => (b.totals[wi] ?? 0) - (a.totals[wi] ?? 0));
+    const currRankMap = new Map();
+    currOrder.forEach((s, i) => {
+      const val = s.totals[wi] ?? 0;
+      if (i > 0 && val === (currOrder[i - 1].totals[wi] ?? 0)) {
+        currRankMap.set(s.rollNo, currRankMap.get(currOrder[i - 1].rollNo));
+      } else {
+        currRankMap.set(s.rollNo, i + 1);
+      }
+    });
+
+    const prevRankMap = new Map();
+    if (prevIdx >= 0) {
+      const prevOrder = [...students].sort((a, b) => (b.totals[prevIdx] ?? 0) - (a.totals[prevIdx] ?? 0));
+      prevOrder.forEach((s, i) => {
+        const val = s.totals[prevIdx] ?? 0;
+        if (i > 0 && val === (prevOrder[i - 1].totals[prevIdx] ?? 0)) {
+          prevRankMap.set(s.rollNo, prevRankMap.get(prevOrder[i - 1].rollNo));
+        } else {
+          prevRankMap.set(s.rollNo, i + 1);
+        }
+      });
+    }
+
+    const isLatestWeek = wi === weeks.length - 1;
+
+    derivedRows = students.map((s) => {
+      const total = s.totals[wi] ?? 0;
+      const prevTotal = prevIdx >= 0 ? (s.totals[prevIdx] ?? 0) : total;
+      const delta = prevIdx >= 0 ? Math.max(0, total - prevTotal) : 0;
+
+      const deltas = [];
+      for (let k = 1; k <= wi; k++) {
+        deltas.push(Math.max(0, (s.totals[k] ?? 0) - (s.totals[k - 1] ?? 0)));
+      }
+
+      // Active streak ending at selected week
+      let streak = 0;
+      for (let k = deltas.length - 1; k >= 0; k--) {
+        if (deltas[k] > 0) streak++;
+        else break;
+      }
+
+      // Consecutive zero weeks ending at selected week
+      let inactiveWeeks = 0;
+      for (let k = deltas.length - 1; k >= 0; k--) {
+        if (deltas[k] === 0) inactiveWeeks++;
+        else break;
+      }
+
+      const activeWeeksCount = deltas.filter((d) => d > 0).length;
+      const consistency = deltas.length ? Math.round((activeWeeksCount / deltas.length) * 100) : (total > 0 ? 100 : 0);
+      const bestWeek = deltas.length ? Math.max(...deltas) : 0;
+      const avgPerWeek = deltas.length ? (deltas.reduce((a, b) => a + b, 0) / deltas.length) : 0;
+
+      const rank = currRankMap.get(s.rollNo) || 0;
+      const prevRank = prevIdx >= 0 ? (prevRankMap.get(s.rollNo) || rank) : rank;
+      const rankChange = prevIdx >= 0 ? (prevRank - rank) : 0; // positive = moved up
+
+      const syncError = isLatestWeek && s.status === "error";
+      const missingHandle = !s.handle || s.status === "missing";
+      const xpInfo = computeXP({
+        total,
+        delta,
+        streak,
+        isBaseline: prevIdx < 0,
+        target: state.target,
+      });
+
+      let statusCategory = "active";
+      if (syncError) statusCategory = "error";
+      else if (missingHandle) statusCategory = "missing";
+      else if (prevIdx < 0) statusCategory = total > 0 ? "active" : "zero";
+      else if (inactiveWeeks >= 2) statusCategory = "inactive2";
+      else if (delta === 0) statusCategory = "zero";
+      else if (delta >= state.target) statusCategory = "goal";
+
+      return {
+        ...s,
+        total,
+        prevTotal,
+        delta,
+        deltas,
+        streak,
+        inactiveWeeks,
+        consistency,
+        bestWeek,
+        avgPerWeek,
+        rank,
+        prevRank,
+        rankChange,
+        xp: xpInfo.xp,
+        xpInfo,
+        syncError,
+        missingHandle,
+        statusCategory,
+        milestone: getMilestone(total),
+        pinned: state.pinned.has(s.rollNo),
+      };
+    });
+  }
+
+  function getSectionScopedRows() {
+    if (state.section === "ALL") return derivedRows;
+    return derivedRows.filter((r) => r.section === state.section);
+  }
+
+  function getFilteredRows() {
+    let rows = getSectionScopedRows();
+
+    // Tab scoping
+    if (state.activeTab === "top10") {
+      rows = [...rows].sort((a, b) => b.delta - a.delta || b.total - a.total).slice(0, 10);
+    } else if (state.activeTab === "improved") {
+      rows = [...rows].filter((r) => r.delta > 0).sort((a, b) => b.delta - a.delta || b.rankChange - a.rankChange);
+    } else if (state.activeTab === "inactive") {
+      rows = state.weekIndex === 0
+        ? rows.filter((r) => r.total === 0 && !r.syncError)
+        : rows.filter((r) => r.delta === 0 && !r.syncError && !r.missingHandle);
+    } else if (state.activeTab === "pinned") {
+      rows = rows.filter((r) => r.pinned);
+    }
+
+    // Status chip filter (only on general/list tabs)
+    if (state.status !== "all") {
+      rows = rows.filter((r) => {
+        if (state.status === "active") return state.weekIndex === 0 ? r.total > 0 : r.delta > 0;
+        if (state.status === "goal") return r.delta >= state.target;
+        if (state.status === "zero") return state.weekIndex === 0 ? r.total === 0 : r.delta === 0;
+        if (state.status === "inactive2") return r.inactiveWeeks >= 2;
+        if (state.status === "missing") return r.missingHandle;
+        if (state.status === "error") return r.syncError;
+        return true;
+      });
+    }
+
+    // Search query
+    const q = state.search.trim().toLowerCase();
+    if (q) {
+      rows = rows.filter(
+        (r) =>
+          r.rollNo.toLowerCase().includes(q) ||
+          r.name.toLowerCase().includes(q) ||
+          r.email.toLowerCase().includes(q) ||
+          r.handle.toLowerCase().includes(q)
+      );
+    }
+
+    // Sort
+    const dir = state.sortDir === "desc" ? -1 : 1;
+    rows = [...rows].sort((a, b) => {
+      switch (state.sortKey) {
+        case "rank":
+          return (a.rank - b.rank) * dir || a.rollNo.localeCompare(b.rollNo);
+        case "name":
+          return a.name.localeCompare(b.name) * dir;
+        case "section":
+          return a.section.localeCompare(b.section) * dir || (a.rank - b.rank);
+        case "total":
+          return (a.total - b.total) * dir || a.rollNo.localeCompare(b.rollNo);
+        case "delta":
+          return (a.delta - b.delta) * dir || (b.total - a.total);
+        case "xp":
+          return (a.xp - b.xp) * dir || (b.total - a.total);
+        case "streak":
+          return (a.streak - b.streak) * dir || (b.delta - a.delta);
+        default:
+          return (a.rank - b.rank) * dir;
+      }
+    });
+
+    return rows;
+  }
+
+  // ---------- Populate Controls ----------
+  function populateHeaderControls() {
+    $("cohortTitle").textContent = state.data.cohort || "C Bootcamp Dashboard";
+
+    const syncErrors = derivedRows.filter((r) => r.syncError);
+    const missingHandles = derivedRows.filter((r) => r.missingHandle);
+    const syncBadge = $("syncBadge");
+    if (syncErrors.length > 0 || missingHandles.length > 0) {
+      syncBadge.classList.add("warn");
+      const parts = [];
+      if (syncErrors.length) parts.push(`${syncErrors.length} sync error${syncErrors.length > 1 ? "s" : ""}`);
+      if (missingHandles.length) parts.push(`${missingHandles.length} missing URL${missingHandles.length > 1 ? "s" : ""}`);
+      $("syncText").textContent = `Last synced: ${formatTimestamp(state.data.lastSynced)} (${parts.join(", ")})`;
+    } else {
+      syncBadge.classList.remove("warn");
+      $("syncText").textContent = `Last synced: ${formatTimestamp(state.data.lastSynced)}`;
+    }
+
+    const sourceMap = {
+      sample: "Demo Data",
+      codechef: `CodeChef Live (${state.data.students.length} students)`,
+      imported: "Imported File",
+    };
+    $("sourceBadge").textContent = state.isCustomData
+      ? "Imported (Local)"
+      : (sourceMap[state.data.source] || "No-DB JSON");
+
+    $("resetDataBtn").classList.toggle("hidden", !state.isCustomData);
+
+    // Sync health alert banner
+    const alertEl = $("syncAlert");
+    if ((syncErrors.length > 0 || missingHandles.length > 0) && !state.alertDismissed) {
+      const msgParts = [];
+      if (syncErrors.length > 0) {
+        const sampleRolls = syncErrors.slice(0, 4).map((r) => r.rollNo).join(", ");
+        msgParts.push(`${syncErrors.length} profile${syncErrors.length > 1 ? "s" : ""} failed to fetch (${sampleRolls}${syncErrors.length > 4 ? "…" : ""})`);
+      }
+      if (missingHandles.length > 0) {
+        msgParts.push(`${missingHandles.length} student${missingHandles.length > 1 ? "s have" : " has"} no valid CodeChef URL`);
+      }
+      $("syncAlertText").textContent = `${msgParts.join(" • ")}.`;
+      $("viewErrorsBtn").textContent = syncErrors.length > 0 ? "Filter sync issues" : "Filter missing URLs";
+      $("viewErrorsBtn").dataset.target = syncErrors.length > 0 ? "error" : "missing";
+      alertEl.classList.remove("hidden");
+    } else {
+      alertEl.classList.add("hidden");
+    }
+
+    // Week dropdown
+    const weekSelect = $("weekSelect");
+    const prevSelected = state.weekIndex;
+    weekSelect.innerHTML = "";
+    state.data.weeks.forEach((w, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      const label = idx === state.data.weeks.length - 1
+        ? `Week ${idx + 1} · ${formatDateShort(w)} (Latest)`
+        : `Week ${idx + 1} · ${formatDateShort(w)}`;
+      opt.textContent = label;
+      if (idx === prevSelected) opt.selected = true;
+      weekSelect.appendChild(opt);
+    });
+
+    // Section dropdown
+    const sections = [...new Set(state.data.students.map((s) => s.section))].sort();
+    const secSelect = $("sectionFilter");
+    const keepSec = state.section;
+    secSelect.innerHTML = '<option value="ALL">All Sections</option>';
+    sections.forEach((sec) => {
+      const opt = document.createElement("option");
+      opt.value = sec;
+      opt.textContent = `Section ${sec}`;
+      if (sec === keepSec) opt.selected = true;
+      secSelect.appendChild(opt);
+    });
+
+    $("targetInput").value = state.target;
+
+    // Print meta
+    const wLabel = state.data.weeks[state.weekIndex] || "";
+    $("printTitle").textContent = `${state.data.cohort} — Progress Report`;
+    $("printMeta").textContent = `Snapshot: Week ${state.weekIndex + 1} (${wLabel}) · Section: ${state.section === "ALL" ? "All Sections" : "Section " + state.section} · Weekly Goal: ${state.target} problems`;
+  }
+
+  // ---------- Render KPI Cards ----------
+  function renderKPIs() {
+    const rows = getSectionScopedRows();
+    const isBaseline = state.weekIndex === 0;
+    const n = rows.length || 1;
+    const totalSolved = rows.reduce((sum, r) => sum + r.total, 0);
+    const weeklySolved = rows.reduce((sum, r) => sum + r.delta, 0);
+    const activeCount = isBaseline
+      ? rows.filter((r) => r.total > 0).length
+      : rows.filter((r) => r.delta > 0).length;
+    const goalMetCount = rows.filter((r) => r.delta >= state.target).length;
+    const zeroCount = isBaseline
+      ? rows.filter((r) => r.total === 0 && !r.syncError).length
+      : rows.filter((r) => r.delta === 0 && !r.syncError && !r.missingHandle).length;
+    const missingCount = rows.filter((r) => r.missingHandle).length;
+    const inactive2Count = rows.filter((r) => r.inactiveWeeks >= 2 && !r.syncError && !r.missingHandle).length;
+
+    const mostImproved = isBaseline
+      ? [...rows].sort((a, b) => b.total - a.total)[0]
+      : [...rows].sort((a, b) => b.delta - a.delta || b.rankChange - a.rankChange)[0];
+
+    $("kpiTotalStudents").textContent = rows.length.toLocaleString();
+    $("kpiTotalStudentsSub").textContent = missingCount > 0
+      ? `${rows.length - missingCount} with CodeChef URL · ${missingCount} missing`
+      : (state.section === "ALL"
+        ? `Across ${new Set(rows.map((r) => r.section)).size} section${new Set(rows.map((r) => r.section)).size === 1 ? "" : "s"}`
+        : `Section ${state.section} (of ${derivedRows.length})`);
+
+    $("kpiTotalSolved").textContent = totalSolved.toLocaleString();
+    const fetchedCount = rows.filter((r) => !r.missingHandle).length || 1;
+    const totalXP = rows.reduce((sum, r) => sum + r.xp, 0);
+    $("kpiAvgSolved").textContent = `Avg ${Math.round(totalSolved / fetchedCount)} solved · ⚡ ${totalXP.toLocaleString()} XP`;
+
+    if (isBaseline) {
+      $("kpiWeeklySolved").textContent = "Baseline";
+      $("kpiWeeklySub").textContent = "Sync again next week for deltas";
+      $("kpiGoalBar").style.width = "0%";
+    } else {
+      $("kpiWeeklySolved").textContent = `+${weeklySolved.toLocaleString()}`;
+      const goalPct = Math.round((goalMetCount / n) * 100);
+      $("kpiWeeklySub").textContent = `${goalMetCount} hit goal (${goalPct}% of ${state.target}/wk)`;
+      $("kpiGoalBar").style.width = `${Math.min(100, goalPct)}%`;
+    }
+
+    $("kpiActiveCount").textContent = activeCount.toLocaleString();
+    $("kpiActiveRate").textContent = isBaseline
+      ? `${Math.round((activeCount / n) * 100)}% have solved ≥1`
+      : `${Math.round((activeCount / n) * 100)}% engagement rate`;
+
+    $("kpiInactiveCount").textContent = zeroCount.toLocaleString();
+    $("kpiInactiveSub").textContent = isBaseline
+      ? `${missingCount} missing CodeChef URL`
+      : `${inactive2Count} inactive 2+ weeks`;
+
+    if (mostImproved && (isBaseline ? mostImproved.total > 0 : mostImproved.delta > 0)) {
+      $("kpiMostImprovedName").textContent = mostImproved.name;
+      $("kpiMostImprovedDelta").textContent = isBaseline ? `${mostImproved.total} total` : `+${mostImproved.delta}`;
+      $("kpiMostImprovedMeta").textContent = isBaseline
+        ? `Top solver · ${mostImproved.rollNo}`
+        : `${mostImproved.rollNo} · ${mostImproved.section}`;
+      $("kpiMostImprovedCard").dataset.roll = mostImproved.rollNo;
+    } else {
+      $("kpiMostImprovedName").textContent = "—";
+      $("kpiMostImprovedDelta").textContent = "+0";
+      $("kpiMostImprovedMeta").textContent = "No new solves this week";
+      delete $("kpiMostImprovedCard").dataset.roll;
+    }
+  }
+
+  // ---------- Render Top 3 Podium ----------
+  function renderPodium() {
+    const rows = getSectionScopedRows();
+    const medals = ["🥇", "🥈", "🥉"];
+    let sorted = [];
+    let subText = "";
+
+    if (state.podiumMode === "weekly") {
+      sorted = [...rows].sort((a, b) => b.delta - a.delta || b.total - a.total);
+      subText = "Highest new solves this week";
+    } else if (state.podiumMode === "overall") {
+      sorted = [...rows].sort((a, b) => b.total - a.total || b.delta - a.delta);
+      subText = "All-time highest problems solved";
+    } else if (state.podiumMode === "xp") {
+      sorted = [...rows].sort((a, b) => b.xp - a.xp || b.total - a.total);
+      subText = "Highest XP points earned";
+    } else {
+      sorted = [...rows].sort((a, b) => b.rankChange - a.rankChange || b.delta - a.delta);
+      subText = "Biggest leaderboard rank jump";
+    }
+
+    $("podiumSub").textContent = subText;
+    const top3 = sorted.slice(0, 3);
+    const container = $("podiumContainer");
+
+    if (!top3.length) {
+      container.innerHTML = '<div class="panel-sub">No students in this filter.</div>';
+      return;
+    }
+
+    container.innerHTML = top3
+      .map((s, idx) => {
+        let scoreMain = `+${s.delta}`;
+        let scoreSub = `${s.total} total`;
+        if (state.podiumMode === "overall") {
+          scoreMain = `${s.total}`;
+          scoreSub = `${s.xp.toLocaleString()} XP`;
+        } else if (state.podiumMode === "xp") {
+          scoreMain = `${s.xp.toLocaleString()} XP`;
+          scoreSub = `Lv.${s.xpInfo.level} ${s.xpInfo.title}`;
+        } else if (state.podiumMode === "rankJump") {
+          scoreMain = s.rankChange > 0 ? `▲ ${s.rankChange}` : "—";
+          scoreSub = `Now #${s.rank} (+${s.delta})`;
+        }
+
+        return `
+          <div class="podium-item ${idx === 0 ? "rank-1" : ""}" data-roll="${escapeHtml(s.rollNo)}">
+            <div class="podium-medal">${medals[idx]}</div>
+            <div class="podium-info">
+              <div class="podium-name">${escapeHtml(s.name)}</div>
+              <div class="podium-meta">${escapeHtml(s.rollNo)} · Sec ${escapeHtml(s.section)} · #${s.rank}</div>
+            </div>
+            <div class="podium-score">
+              <strong>${escapeHtml(scoreMain)}</strong>
+              <span>${escapeHtml(scoreSub)}</span>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  // ---------- Render Charts ----------
+  function destroyChart(key) {
+    if (charts[key]) {
+      charts[key].destroy();
+      charts[key] = null;
+    }
+  }
+
+  function renderCharts() {
+    const hasChart = typeof window.Chart !== "undefined";
+    ["weeklyChartFallback", "sectionChartFallback", "distChartFallback"].forEach((id) => {
+      $(id).classList.toggle("hidden", hasChart);
+    });
+    if (!hasChart) return;
+
+    const c = getThemeChartColors();
+    const { weeks } = state.data;
+    const labels = weeks.map((w, idx) => `W${idx + 1} (${formatDateShort(w)})`);
+
+    // 1. Weekly Class Performance Chart
+    const isBaseline = weeks.length <= 1;
+    const effectiveTrendMode = isBaseline ? "total" : state.trendMode;
+    const cohortSeries = [];
+    const sectionSeries = [];
+    for (let i = 0; i < weeks.length; i++) {
+      if (effectiveTrendMode === "total") {
+        cohortSeries.push(state.data.students.reduce((s, st) => s + (st.totals[i] ?? 0), 0));
+        sectionSeries.push(
+          state.data.students
+            .filter((st) => st.section === state.section)
+            .reduce((s, st) => s + (st.totals[i] ?? 0), 0)
+        );
+      } else {
+        const deltaSum = (list) =>
+          i === 0 ? 0 : list.reduce((s, st) => s + Math.max(0, (st.totals[i] ?? 0) - (st.totals[i - 1] ?? 0)), 0);
+        cohortSeries.push(deltaSum(state.data.students));
+        sectionSeries.push(deltaSum(state.data.students.filter((st) => st.section === state.section)));
+      }
+    }
+
+    const startIdx = effectiveTrendMode === "delta" && weeks.length > 1 ? 1 : 0;
+    const trendDatasets = [
+      {
+        label: state.section === "ALL" ? "All Sections" : "Whole Cohort",
+        data: cohortSeries.slice(startIdx),
+        borderColor: c.primary,
+        backgroundColor: c.primaryFill,
+        fill: true,
+        tension: 0.35,
+        borderWidth: 2.5,
+        pointRadius: 4,
+        pointBackgroundColor: c.primary,
+      },
+    ];
+    if (state.section !== "ALL") {
+      trendDatasets.push({
+        label: `Section ${state.section}`,
+        data: sectionSeries.slice(startIdx),
+        borderColor: c.accent,
+        backgroundColor: "transparent",
+        tension: 0.35,
+        borderWidth: 2.5,
+        borderDash: [5, 4],
+        pointRadius: 4,
+        pointBackgroundColor: c.accent,
+      });
+    }
+
+    destroyChart("weekly");
+    charts.weekly = new Chart($("weeklyChart"), {
+      type: "line",
+      data: { labels: labels.slice(startIdx), datasets: trendDatasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: state.section !== "ALL", labels: { color: c.text, boxWidth: 12 } },
+        },
+        scales: {
+          x: { ticks: { color: c.muted }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { color: c.muted }, grid: { color: c.grid } },
+        },
+      },
+    });
+
+    // 2. Section Comparison Bar Chart
+    const sections = [...new Set(derivedRows.map((r) => r.section))].sort();
+    const secAvgTotal = sections.map((sec) => {
+      const list = derivedRows.filter((r) => r.section === sec);
+      return list.length ? Math.round(list.reduce((s, r) => s + r.total, 0) / list.length) : 0;
+    });
+    const secAvgWeekly = sections.map((sec) => {
+      const list = derivedRows.filter((r) => r.section === sec);
+      return list.length ? Number((list.reduce((s, r) => s + r.delta, 0) / list.length).toFixed(1)) : 0;
+    });
+
+    destroyChart("section");
+    charts.section = new Chart($("sectionChart"), {
+      type: "bar",
+      data: {
+        labels: sections.map((s) => `Section ${s}`),
+        datasets: [
+          {
+            label: "Avg Total Solved",
+            data: secAvgTotal,
+            backgroundColor: c.primary,
+            borderRadius: 6,
+            yAxisID: "y",
+          },
+          {
+            label: "Avg Solved This Week",
+            data: secAvgWeekly,
+            backgroundColor: c.success,
+            borderRadius: 6,
+            yAxisID: "y1",
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "bottom", labels: { color: c.text, boxWidth: 12 } },
+        },
+        scales: {
+          x: { ticks: { color: c.text }, grid: { display: false } },
+          y: {
+            beginAtZero: true,
+            position: "left",
+            title: { display: true, text: "Avg Total", color: c.muted, font: { size: 11 } },
+            ticks: { color: c.muted },
+            grid: { color: c.grid },
+          },
+          y1: {
+            beginAtZero: true,
+            position: "right",
+            title: { display: true, text: "Avg Weekly", color: c.muted, font: { size: 11 } },
+            ticks: { color: c.muted },
+            grid: { display: false },
+          },
+        },
+      },
+    });
+
+    // 3. Distribution Chart (Weekly deltas, or Total solved buckets on Day-1 baseline)
+    const scoped = getSectionScopedRows();
+    const useTotalBuckets = state.weekIndex === 0;
+    const buckets = [0, 0, 0, 0];
+    scoped.forEach((r) => {
+      const val = useTotalBuckets ? r.total : r.delta;
+      if (useTotalBuckets) {
+        if (val === 0) buckets[0]++;
+        else if (val <= 10) buckets[1]++;
+        else if (val <= 30) buckets[2]++;
+        else buckets[3]++;
+      } else {
+        if (val === 0) buckets[0]++;
+        else if (val <= 5) buckets[1]++;
+        else if (val <= 15) buckets[2]++;
+        else buckets[3]++;
+      }
+    });
+
+    destroyChart("dist");
+    charts.dist = new Chart($("distChart"), {
+      type: "bar",
+      data: {
+        labels: useTotalBuckets ? ["0", "1–10", "11–30", "31+"] : ["0", "1–5", "6–15", "16+"],
+        datasets: [
+          {
+            label: "Students",
+            data: buckets,
+            backgroundColor: [c.warning, c.accent, c.primary, c.success],
+            borderRadius: 7,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: {
+            title: { display: true, text: useTotalBuckets ? "Total problems solved (baseline)" : "Problems solved this week", color: c.muted, font: { size: 11 } },
+            ticks: { color: c.text },
+            grid: { display: false },
+          },
+          y: {
+            beginAtZero: true,
+            ticks: { precision: 0, color: c.muted },
+            grid: { color: c.grid },
+          },
+        },
+      },
+    });
+  }
+
+  // ---------- Render Table & Tabs ----------
+  function updateTabCounts() {
+    const scoped = getSectionScopedRows();
+    $("countLeaderboard").textContent = scoped.length;
+    $("countInactive").textContent = state.weekIndex === 0
+      ? scoped.filter((r) => r.total === 0 && !r.syncError).length
+      : scoped.filter((r) => r.delta === 0 && !r.syncError && !r.missingHandle).length;
+    $("countPinned").textContent = derivedRows.filter((r) => r.pinned).length;
+    $("countCompare").textContent = state.compare.length;
+  }
+
+  function renderStatusPill(r) {
+    if (r.syncError) {
+      return `<span class="status-pill error" title="${escapeHtml(r.errorMessage)}">⚠ Sync Issue</span>`;
+    }
+    if (r.missingHandle) {
+      return `<span class="status-pill missing" title="${escapeHtml(r.errorMessage || "No CodeChef URL provided")}">No Handle</span>`;
+    }
+    if (state.weekIndex === 0) {
+      return r.total > 0
+        ? `<span class="status-pill active">Tracked</span>`
+        : `<span class="status-pill zero">0 Solved</span>`;
+    }
+    if (r.inactiveWeeks >= 2) {
+      return `<span class="status-pill inactive2">Inactive ${r.inactiveWeeks}w</span>`;
+    }
+    if (r.delta === 0) {
+      return `<span class="status-pill zero">Zero This Wk</span>`;
+    }
+    if (r.delta >= state.target) {
+      return `<span class="status-pill goal">✓ Goal Met</span>`;
+    }
+    return `<span class="status-pill active">Active</span>`;
+  }
+
+  function renderTable() {
+    updateTabCounts();
+
+    const isCompare = state.activeTab === "compare";
+    const isOverall = state.activeTab === "overall";
+    $("overallPanel").classList.toggle("hidden", !isOverall);
+    $("comparePanel").classList.toggle("hidden", !isCompare);
+    $("tableToolbar").classList.toggle("hidden", isCompare || isOverall);
+    $("tableWrapper").classList.toggle("hidden", isCompare || isOverall);
+    $("inactiveActions").classList.toggle("hidden", state.activeTab !== "inactive");
+
+    if (isOverall) {
+      $("emptyState").classList.add("hidden");
+      renderOverallPanel();
+      return;
+    }
+
+    if (isCompare) {
+      $("emptyState").classList.add("hidden");
+      renderComparePanel();
+      return;
+    }
+
+    // Update sort headers
+    document.querySelectorAll("th.sortable").forEach((th) => {
+      th.classList.remove("sort-asc", "sort-desc");
+      if (th.dataset.sort === state.sortKey) {
+        th.classList.add(state.sortDir === "desc" ? "sort-desc" : "sort-asc");
+      }
+    });
+
+    const rows = getFilteredRows();
+    const hasActiveFilter = state.section !== "ALL" || state.status !== "all" || state.search.trim() !== "";
+    $("clearFiltersBtn").classList.toggle("hidden", !hasActiveFilter);
+    $("showingCount").textContent = `Showing ${rows.length} student${rows.length === 1 ? "" : "s"}`;
+
+    const tbody = $("tableBody");
+    if (!rows.length) {
+      tbody.innerHTML = "";
+      $("emptyState").classList.remove("hidden");
+      if (state.activeTab === "pinned" && state.pinned.size === 0) {
+        $("emptyTitle").textContent = "Your watchlist is empty";
+        $("emptySub").textContent = "Click the ★ icon next to any student to pin them here for quick follow-up.";
+      } else {
+        $("emptyTitle").textContent = "No matching students";
+        $("emptySub").textContent = "Try changing your search query, section filter, or status chip.";
+      }
+      return;
+    }
+
+    $("emptyState").classList.add("hidden");
+    const target = Math.max(1, state.target);
+
+    tbody.innerHTML = rows
+      .map((r) => {
+        let rankChangeHtml = '<span class="rank-delta flat">—</span>';
+        if (r.rankChange > 0) rankChangeHtml = `<span class="rank-delta up">▲${r.rankChange}</span>`;
+        else if (r.rankChange < 0) rankChangeHtml = `<span class="rank-delta down">▼${Math.abs(r.rankChange)}</span>`;
+
+        const pct = Math.min(100, Math.round((r.delta / target) * 100));
+        const deltaClass = r.delta === 0 ? "zero" : (r.delta >= target ? "goal" : "pos");
+        const hasNote = Boolean((state.notes[r.rollNo] || "").trim());
+        const checked = state.compare.includes(r.rollNo) ? "checked" : "";
+        const ccUrl = r.handle ? `https://www.codechef.com/users/${encodeURIComponent(r.handle)}` : "#";
+
+        return `
+          <tr class="clickable-row" data-roll="${escapeHtml(r.rollNo)}">
+            <td class="col-check no-print">
+              <input type="checkbox" class="cmp-check" data-roll="${escapeHtml(r.rollNo)}" ${checked} aria-label="Compare ${escapeHtml(r.name)}" />
+            </td>
+            <td class="col-pin no-print">
+              <button type="button" class="pin-btn ${r.pinned ? "pinned" : ""}" data-roll="${escapeHtml(r.rollNo)}" title="${r.pinned ? "Unpin student" : "Pin to watchlist"}">
+                ${r.pinned ? "★" : "☆"}
+              </button>
+            </td>
+            <td>
+              <span class="rank-cell">#${r.rank} ${rankChangeHtml}</span>
+            </td>
+            <td>
+              <div class="student-cell">
+                <div class="student-name">
+                  ${escapeHtml(r.name)}
+                  ${hasNote ? '<span class="note-dot" title="Has saved mentor note"></span>' : ""}
+                </div>
+                <div class="student-sub">
+                  <span>${escapeHtml(r.rollNo)}</span>
+                  <span>·</span>
+                  <span>@${escapeHtml(r.handle || "missing")}</span>
+                </div>
+              </div>
+            </td>
+            <td><span class="sec-badge">${escapeHtml(r.section)}</span></td>
+            <td class="num">
+              <strong>${r.total}</strong>
+              ${r.milestone ? `<span class="milestone-tag">${r.milestone}</span>` : ""}
+              ${r.solvedProblems && r.solvedProblems.length ? `<span class="view-probs-hint">${r.solvedProblems.length} listed</span>` : ""}
+            </td>
+            <td class="num">
+              <div class="delta-wrap">
+                <span class="delta-val ${deltaClass}">+${r.delta}</span>
+                <div class="delta-bar"><span class="${deltaClass}" style="width:${pct}%"></span></div>
+              </div>
+            </td>
+            <td class="num">
+              <div class="xp-cell">
+                <span class="xp-val">⚡ ${r.xp.toLocaleString()}</span>
+                <span class="lv-badge ${r.xpInfo.level >= 5 ? "high" : ""}">Lv.${r.xpInfo.level} ${escapeHtml(r.xpInfo.title)}</span>
+              </div>
+            </td>
+            <td class="num">
+              <span class="streak-badge ${r.streak >= 4 ? "hot" : ""}">
+                ${r.streak >= 2 ? `🔥 ${r.streak}w` : r.streak === 1 ? "1w" : "—"}
+              </span>
+            </td>
+            <td>${renderStatusPill(r)}</td>
+            <td class="no-print">
+              ${r.handle
+                ? `<a class="handle-link" href="${ccUrl}" target="_blank" rel="noopener noreferrer">CodeChef ↗</a>`
+                : '<span class="muted-tag">N/A</span>'}
+            </td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  // ---------- Overall Multi-Leaderboard Panel ----------
+  function syncWeightsUI() {
+    const w = state.scoresData.weights;
+    const ms = state.scoresData.maxScores;
+    const sum = w.contest + w.quizzes + w.codechef + w.practice;
+    const f = sum > 0 ? 100 / sum : 0;
+
+    $("overallWeightSummary").textContent =
+      `Weighted formula: Contest ${w.contest}% · Quizzes ${w.quizzes}% · CodeChef ${w.codechef}% · Practice ${w.practice}%` +
+      (sum !== 100 ? ` (normalized from ${sum}%)` : "");
+
+    const segs = [
+      ["wsContest", "Contest", w.contest],
+      ["wsQuizzes", "Quizzes", w.quizzes],
+      ["wsCodechef", "CodeChef", w.codechef],
+      ["wsPractice", "Practice", w.practice],
+    ];
+    segs.forEach(([id, label, val]) => {
+      const el = $(id);
+      el.style.width = `${(val * f).toFixed(2)}%`;
+      el.textContent = val >= 8 ? `${label} ${val}%` : `${val}%`;
+      el.classList.toggle("hidden", val <= 0);
+    });
+
+    // Update subboard chip labels dynamically
+    const chipLabels = {
+      contest: `Contest (${w.contest}%)`,
+      quizzes: `Quizzes (${w.quizzes}%)`,
+      codechef: `CodeChef (${w.codechef}%)`,
+      practice: `Practice (${w.practice}%)`,
+    };
+    Object.entries(chipLabels).forEach(([key, text]) => {
+      const btn = document.querySelector(`#subboardSwitcher .chip[data-board="${key}"]`);
+      if (btn) btn.textContent = text;
+    });
+
+    $("wContest").value = w.contest;
+    $("wQuizzes").value = w.quizzes;
+    $("wCodechef").value = w.codechef;
+    $("wPractice").value = w.practice;
+
+    $("mContest").value = ms.contest;
+    $("mQuizzes").value = ms.quizzes;
+    $("mCodechef").value = ms.codechef;
+    $("mPractice").value = ms.practice;
+
+    updateWeightTotalStatus();
+  }
+
+  function updateWeightTotalStatus() {
+    const sum =
+      Number($("wContest").value || 0) +
+      Number($("wQuizzes").value || 0) +
+      Number($("wCodechef").value || 0) +
+      Number($("wPractice").value || 0);
+    const el = $("weightTotalStatus");
+    el.textContent = `Total Weight: ${sum}%${sum === 100 ? " ✓" : " (will auto-normalize to 100%)"}`;
+    el.classList.toggle("invalid", sum !== 100);
+  }
+
+  function renderOverallPanel() {
+    syncWeightsUI();
+    const scoped = getSectionScopedRows();
+    let rows = computeOverallRows(scoped);
+
+    // Dynamic notice listing only pillars that still have no scores
+    const w = state.scoresData.weights;
+    const missingPillars = [];
+    if (!rows.some((r) => r.contest !== null)) missingPillars.push(`Contest (${w.contest}%)`);
+    if (!rows.some((r) => r.quizzes !== null)) missingPillars.push(`Quizzes (${w.quizzes}%)`);
+    if (!rows.some((r) => r.practice !== null)) missingPillars.push(`Practice (${w.practice}%)`);
+    const noticeEl = $("overallEmptyNotice");
+    if (missingPillars.length > 0) {
+      const liveParts = [];
+      liveParts.push(`CodeChef (${w.codechef}%)`);
+      if (rows.some((r) => r.quizzes !== null)) liveParts.push(`Quizzes (${w.quizzes}%)`);
+      if (rows.some((r) => r.contest !== null)) liveParts.push(`Contest (${w.contest}%)`);
+      if (rows.some((r) => r.practice !== null)) liveParts.push(`Practice (${w.practice}%)`);
+      noticeEl.innerHTML = `<div class="sync-alert-left"><span>ℹ️</span><span><strong>${escapeHtml(missingPillars.join(", "))}</strong> not published yet — currently showing live <strong>${escapeHtml(liveParts.join(" & "))}</strong> scores.</span></div>`;
+      noticeEl.classList.remove("hidden");
+    } else {
+      noticeEl.classList.add("hidden");
+    }
+
+    const q = state.overallSearch.trim().toLowerCase();
+    if (q) {
+      rows = rows.filter(
+        (r) =>
+          r.rollNo.toLowerCase().includes(q) ||
+          r.name.toLowerCase().includes(q) ||
+          (r.handle || "").toLowerCase().includes(q)
+      );
+    }
+
+    const board = (APP_CONFIG.readOnly && state.overallBoard === "edit") ? "overall" : state.overallBoard;
+    const showQuizBar = board === "quizzes" && Boolean(state.quizzesData && state.quizzesData.quizzes?.length);
+    $("quizControlsBar").classList.toggle("hidden", !showQuizBar);
+    const thead = $("overallTableHead");
+    const tbody = $("overallTableBody");
+    const effMax = getEffectiveMaxScores(derivedRows);
+    const fmt = (v) => (v === null || v === undefined ? "—" : v);
+
+    if (showQuizBar) {
+      renderQuizzesBoard(thead, tbody, q);
+      return;
+    }
+
+    if (board === "edit") {
+      thead.innerHTML = `
+        <tr>
+          <th>Roll No</th>
+          <th>Student</th>
+          <th class="num">CodeChef<br><small style="font-weight:500;">(auto · live)</small></th>
+          <th class="num">Contest<br><small style="font-weight:500;">(/${effMax.contest})</small></th>
+          <th class="num">Quizzes<br><small style="font-weight:500;">(/${effMax.quizzes})</small></th>
+          <th class="num">Practice<br><small style="font-weight:500;">(/${effMax.practice})</small></th>
+          <th class="num">Overall<br><small style="font-weight:500;">(/100)</small></th>
+        </tr>
+      `;
+      const editRows = [...rows].sort((a, b) => a.rollNo.localeCompare(b.rollNo));
+      tbody.innerHTML = editRows
+        .map(
+          (r) => `
+          <tr data-roll="${escapeHtml(r.rollNo)}">
+            <td><span class="mono-badge">${escapeHtml(r.rollNo)}</span></td>
+            <td><strong>${escapeHtml(r.name)}</strong></td>
+            <td class="num"><strong>${r.codechef}</strong></td>
+            <td class="num"><input class="score-input" type="number" min="0" step="any" data-field="contest" data-roll="${escapeHtml(r.rollNo)}" value="${r.contest ?? ""}" placeholder="—" /></td>
+            <td class="num"><input class="score-input" type="number" min="0" step="any" data-field="quizzes" data-roll="${escapeHtml(r.rollNo)}" value="${r.quizzes ?? ""}" placeholder="—" /></td>
+            <td class="num"><input class="score-input" type="number" min="0" step="any" data-field="practice" data-roll="${escapeHtml(r.rollNo)}" value="${r.practice ?? ""}" placeholder="—" /></td>
+            <td class="num overall-score-cell" id="ov-cell-${escapeHtml(r.rollNo)}">${r.overallScore.toFixed(1)}</td>
+          </tr>`
+        )
+        .join("");
+      return;
+    }
+
+    if (board === "overall") {
+      rows.sort((a, b) => a.overallRank - b.overallRank || b.codechef - a.codechef);
+      const w = state.scoresData.weights;
+      thead.innerHTML = `
+        <tr>
+          <th>Rank</th>
+          <th>Student</th>
+          <th class="num">Contest<br><small style="font-weight:500;">(${w.contest}%)</small></th>
+          <th class="num">Quizzes<br><small style="font-weight:500;">(${w.quizzes}%)</small></th>
+          <th class="num">CodeChef<br><small style="font-weight:500;">(${w.codechef}%)</small></th>
+          <th class="num">Practice<br><small style="font-weight:500;">(${w.practice}%)</small></th>
+          <th class="num">Overall (/100)</th>
+        </tr>
+      `;
+      tbody.innerHTML = rows
+        .map(
+          (r) => `
+          <tr class="clickable-row" data-roll="${escapeHtml(r.rollNo)}">
+            <td><strong>#${r.overallRank}</strong></td>
+            <td>
+              <div class="student-cell">
+                <div class="student-name">${escapeHtml(r.name)}</div>
+                <div class="student-sub">${escapeHtml(r.rollNo)}</div>
+              </div>
+            </td>
+            <td class="num">${fmt(r.contest)}</td>
+            <td class="num">${fmt(r.quizzes)}</td>
+            <td class="num"><strong>${r.codechef}</strong></td>
+            <td class="num">${fmt(r.practice)}</td>
+            <td class="num">
+              <div class="overall-score-cell">${r.overallScore.toFixed(1)}</div>
+              <div class="contrib-bar" title="Contest ${r.cContest.toFixed(1)} | Quizzes ${r.cQuizzes.toFixed(1)} | CodeChef ${r.cCodechef.toFixed(1)} | Practice ${r.cPractice.toFixed(1)}">
+                <span class="c-contest" style="width:${r.cContest.toFixed(1)}%"></span>
+                <span class="c-quizzes" style="width:${r.cQuizzes.toFixed(1)}%"></span>
+                <span class="c-codechef" style="width:${r.cCodechef.toFixed(1)}%"></span>
+                <span class="c-practice" style="width:${r.cPractice.toFixed(1)}%"></span>
+              </div>
+            </td>
+          </tr>`
+        )
+        .join("");
+      return;
+    }
+
+    // Individual pillar leaderboard (contest, codechef, quizzes, practice)
+    const meta = {
+      contest: { title: "Contest Score", key: "contest", pctKey: "pctContest", contribKey: "cContest", weight: state.scoresData.weights.contest, max: effMax.contest },
+      quizzes: { title: "Quizzes Score", key: "quizzes", pctKey: "pctQuizzes", contribKey: "cQuizzes", weight: state.scoresData.weights.quizzes, max: effMax.quizzes },
+      codechef: { title: "CodeChef Solved", key: "codechef", pctKey: "pctCodechef", contribKey: "cCodechef", weight: state.scoresData.weights.codechef, max: effMax.codechef },
+      practice: { title: "Practice Problems", key: "practice", pctKey: "pctPractice", contribKey: "cPractice", weight: state.scoresData.weights.practice, max: effMax.practice },
+    }[board];
+
+    rows.sort((a, b) => {
+      const av = a[meta.key] ?? -1;
+      const bv = b[meta.key] ?? -1;
+      return bv - av || b.overallScore - a.overallScore;
+    });
+
+    thead.innerHTML = `
+      <tr>
+        <th>Rank</th>
+        <th>Student</th>
+        <th class="num">${meta.title} <small style="font-weight:500;">(/${meta.max})</small></th>
+        <th class="num">Normalized %</th>
+        <th class="num">Weighted Pts <small style="font-weight:500;">(/${meta.weight})</small></th>
+        <th class="num">Overall (/100)</th>
+      </tr>
+    `;
+
+    let lastVal = null;
+    let lastRank = 0;
+    tbody.innerHTML = rows
+      .map((r, i) => {
+        const val = r[meta.key];
+        const rank = val === null ? "—" : (i > 0 && val === lastVal ? lastRank : (lastRank = i + 1));
+        lastVal = val;
+        return `
+          <tr class="clickable-row" data-roll="${escapeHtml(r.rollNo)}">
+            <td><strong>${rank === "—" ? "—" : `#${rank}`}</strong></td>
+            <td>
+              <div class="student-cell">
+                <div class="student-name">${escapeHtml(r.name)}</div>
+                <div class="student-sub">${escapeHtml(r.rollNo)}</div>
+              </div>
+            </td>
+            <td class="num"><strong>${fmt(val)}</strong></td>
+            <td class="num">${r[meta.pctKey].toFixed(1)}%</td>
+            <td class="num"><strong>+${r[meta.contribKey].toFixed(1)}</strong></td>
+            <td class="num overall-score-cell">${r.overallScore.toFixed(1)}</td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  function renderQuizzesBoard(thead, tbody, searchQuery) {
+    const qd = state.quizzesData;
+    const quizList = qd.quizzes || [];
+
+    // Populate quiz day dropdown once (or when quiz count changes)
+    const sel = $("quizDaySelect");
+    if (sel.options.length !== quizList.length + 1) {
+      const keep = state.quizDay;
+      sel.innerHTML = `<option value="ALL">All ${quizList.length} Days Combined (${qd.totalPossible} Qs)</option>`;
+      quizList.forEach((qz) => {
+        const opt = document.createElement("option");
+        opt.value = qz.id;
+        opt.textContent = `${qz.label} (${qz.totalQuestions} Qs · ${qz.participants} players)`;
+        if (qz.id === keep) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    $("quizIncludeGuests").checked = state.quizIncludeGuests;
+
+    const filterFn = (item) => {
+      if (!state.quizIncludeGuests && !item.isRoster) return false;
+      if (!searchQuery) return true;
+      return (
+        (item.name || "").toLowerCase().includes(searchQuery) ||
+        (item.rollNo || "").toLowerCase().includes(searchQuery)
+      );
+    };
+
+    // Single-day Quizizz leaderboard
+    if (state.quizDay !== "ALL") {
+      const dayQuiz = quizList.find((qz) => qz.id === state.quizDay);
+      if (!dayQuiz) {
+        state.quizDay = "ALL";
+        renderQuizzesBoard(thead, tbody, searchQuery);
+        return;
+      }
+      const results = (dayQuiz.results || []).filter(filterFn);
+      $("quizSummaryMeta").textContent = `${dayQuiz.startedAt} · ${dayQuiz.totalQuestions} Questions · ${results.length} shown`;
+
+      thead.innerHTML = `
+        <tr>
+          <th>Rank</th>
+          <th>Student</th>
+          <th class="num">Correct (/${dayQuiz.totalQuestions})</th>
+          <th class="num">Accuracy</th>
+          <th class="num">Quiz Score</th>
+          <th class="num">Time Taken</th>
+        </tr>
+      `;
+      tbody.innerHTML = results
+        .map(
+          (p) => `
+          <tr ${p.rollNo ? `class="clickable-row" data-roll="${escapeHtml(p.rollNo)}"` : ""}>
+            <td><strong>#${p.rank}</strong></td>
+            <td>
+              <div class="student-cell">
+                <div class="student-name">
+                  ${escapeHtml(p.name)}
+                  ${!p.isRoster ? '<span class="guest-tag">Guest</span>' : ""}
+                </div>
+                <div class="student-sub">${escapeHtml(p.rollNo || "Not in CodeChef roster")}</div>
+              </div>
+            </td>
+            <td class="num"><strong>${p.correct}</strong>/${p.total}</td>
+            <td class="num">${Number(p.accuracy).toFixed(0)}%</td>
+            <td class="num">${Number(p.score).toLocaleString()}</td>
+            <td class="num" style="color:var(--text-muted);">${escapeHtml(p.time || "—")}</td>
+          </tr>`
+        )
+        .join("");
+      return;
+    }
+
+    // Combined All-Days Quiz Leaderboard
+    const combined = (qd.students || []).filter(filterFn);
+    // Re-rank cleanly when guests are toggled off
+    let lastC = null;
+    let lastS = null;
+    let lastR = 0;
+    const ranked = combined.map((s, idx) => {
+      const rank = (idx > 0 && s.totalCorrect === lastC && s.totalScore === lastS) ? lastR : (lastR = idx + 1);
+      lastC = s.totalCorrect;
+      lastS = s.totalScore;
+      return { ...s, displayRank: rank };
+    });
+
+    $("quizSummaryMeta").textContent = `${qd.totalQuizzes} Quizzes · ${qd.totalPossible} Total Questions · ${ranked.length} shown`;
+
+    thead.innerHTML = `
+      <tr>
+        <th>Rank</th>
+        <th>Student</th>
+        <th class="num">Days</th>
+        ${quizList.map((qz) => `<th class="num" title="${escapeHtml(qz.startedAt)} (${qz.totalQuestions} Qs)">${escapeHtml(qz.label)}</th>`).join("")}
+        <th class="num">Total<br><small style="font-weight:500;">(/${qd.totalPossible})</small></th>
+        <th class="num">Overall %</th>
+        <th class="num">Avg Acc</th>
+        <th class="num">Quiz Score</th>
+      </tr>
+    `;
+
+    tbody.innerHTML = ranked
+      .map((s) => {
+        const dayCells = quizList
+          .map((qz) => {
+            const entry = s.byQuiz?.[qz.id];
+            if (!entry || (entry.correct === 0 && entry.score === 0 && entry.accuracy === 0)) {
+              return `<td class="num quiz-cell absent">—</td>`;
+            }
+            const pct = entry.total ? (entry.correct / entry.total) * 100 : 0;
+            const cls = pct >= 75 ? "high" : pct >= 50 ? "mid" : "low";
+            return `<td class="num quiz-cell ${cls}" title="Rank #${entry.rank} · ${entry.accuracy}% · ${entry.time}">${entry.correct}/${entry.total}</td>`;
+          })
+          .join("");
+
+        return `
+          <tr ${s.rollNo ? `class="clickable-row" data-roll="${escapeHtml(s.rollNo)}"` : ""}>
+            <td><strong>#${s.displayRank}</strong></td>
+            <td>
+              <div class="student-cell">
+                <div class="student-name">
+                  ${escapeHtml(s.name)}
+                  ${!s.isRoster ? '<span class="guest-tag">Guest</span>' : ""}
+                </div>
+                <div class="student-sub">${escapeHtml(s.rollNo || "Not in CodeChef roster")}</div>
+              </div>
+            </td>
+            <td class="num"><strong>${s.attended}</strong>/${qd.totalQuizzes}</td>
+            ${dayCells}
+            <td class="num overall-score-cell">${s.totalCorrect}</td>
+            <td class="num"><strong>${Number(s.overallPct).toFixed(1)}%</strong></td>
+            <td class="num">${Number(s.avgAccuracy).toFixed(1)}%</td>
+            <td class="num">${Number(s.totalScore).toLocaleString()}</td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  function renderModalPillars(rollNo) {
+    const el = $("modalPillars");
+    if (!el) return;
+    const item = computeOverallRows(derivedRows).find((x) => x.rollNo === rollNo);
+    if (!item) {
+      el.innerHTML = "";
+      return;
+    }
+    const w = state.scoresData.weights;
+    const fmt = (v) => (v === null || v === undefined ? "—" : v);
+    el.innerHTML = `
+      <div class="pillar-box"><span>Contest (${w.contest}%)</span><strong>${fmt(item.contest)}</strong><small>+${item.cContest.toFixed(1)} pts</small></div>
+      <div class="pillar-box"><span>Quizzes (${w.quizzes}%)</span><strong>${fmt(item.quizzes)}</strong><small>+${item.cQuizzes.toFixed(1)} pts</small></div>
+      <div class="pillar-box"><span>CodeChef (${w.codechef}%)</span><strong>${item.codechef}</strong><small>+${item.cCodechef.toFixed(1)} pts</small></div>
+      <div class="pillar-box"><span>Practice (${w.practice}%)</span><strong>${fmt(item.practice)}</strong><small>+${item.cPractice.toFixed(1)} pts</small></div>
+      <div class="pillar-box overall-box"><span>Overall #${item.overallRank}</span><strong>${item.overallScore.toFixed(1)}</strong><small>out of 100</small></div>
+    `;
+  }
+
+  function downloadScoresTemplate() {
+    const headers = ["rollNo", "name", "contest", "quizzes", "practice"];
+    const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const rows = derivedRows.map((r) => {
+      const sc = state.scoresData.scores[r.rollNo] || {};
+      return [r.rollNo, r.name, sc.contest ?? "", sc.quizzes ?? "", sc.practice ?? ""].map(cell).join(",");
+    });
+    const csv = [headers.join(","), ...rows].join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+    a.download = "bootcamp_scores_template.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast("Downloaded CSV template for all students");
+  }
+
+  function handleScoresImport(file) {
+    if (APP_CONFIG.readOnly || !file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const text = String(reader.result || "");
+        let importedCount = 0;
+        if (file.name.toLowerCase().endsWith(".json")) {
+          const parsed = JSON.parse(text);
+          state.scoresData = normalizeScores(parsed);
+          importedCount = Object.keys(state.scoresData.scores).length;
+        } else {
+          const lines = text.replace(/\r/g, "").split("\n").filter((l) => l.trim());
+          if (lines.length < 2) throw new Error("CSV has no data rows.");
+          const splitLine = (line) => {
+            const out = []; let cur = ""; let q = false;
+            for (let i = 0; i < line.length; i++) {
+              const ch = line[i];
+              if (ch === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
+              else if (ch === "," && !q) { out.push(cur.trim()); cur = ""; }
+              else cur += ch;
+            }
+            out.push(cur.trim());
+            return out;
+          };
+          const hdr = splitLine(lines[0]).map((h) => h.toLowerCase());
+          const idxOf = (...names) => hdr.findIndex((h) => names.some((n) => h.includes(n)));
+          const iRoll = idxOf("rollno", "roll_no", "roll");
+          if (iRoll === -1) throw new Error("CSV needs a 'rollNo' column.");
+          const iCon = idxOf("contest");
+          const iQuiz = idxOf("quiz");
+          const iPrac = idxOf("practice");
+          const toNum = (v) => {
+            if (v === undefined || v === "") return null;
+            const n = Number(v);
+            return Number.isFinite(n) && n >= 0 ? n : null;
+          };
+          lines.slice(1).forEach((line) => {
+            const c = splitLine(line);
+            const roll = (c[iRoll] || "").trim();
+            if (!roll) return;
+            const prev = state.scoresData.scores[roll] || {};
+            state.scoresData.scores[roll] = {
+              contest: iCon >= 0 ? toNum(c[iCon]) : (prev.contest ?? null),
+              quizzes: iQuiz >= 0 ? toNum(c[iQuiz]) : (prev.quizzes ?? null),
+              practice: iPrac >= 0 ? toNum(c[iPrac]) : (prev.practice ?? null),
+            };
+            importedCount++;
+          });
+        }
+        saveScoresLocal();
+        renderOverallPanel();
+        if (state.modalRoll) renderModalPillars(state.modalRoll);
+        showToast(`Imported scores for ${importedCount} students`);
+      } catch (err) {
+        showToast(`Scores import failed: ${err.message}`);
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function exportScoresJson() {
+    saveScoresLocal();
+    const blob = new Blob([JSON.stringify(state.scoresData, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "scores.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast("Downloaded scores.json — replace data/scores.json to save permanently");
+  }
+
+  // ---------- Compare Panel ----------
+  function renderComparePanel() {
+    const selected = state.compare
+      .map((roll) => derivedRows.find((r) => r.rollNo === roll))
+      .filter(Boolean);
+
+    $("compareEmpty").classList.toggle("hidden", selected.length > 0);
+    $("compareContent").classList.toggle("hidden", selected.length === 0);
+    if (!selected.length) {
+      destroyChart("compare");
+      return;
+    }
+
+    $("compareSelectedPills").innerHTML = selected
+      .map(
+        (s, i) => `
+        <span class="cmp-pill">
+          <span class="cmp-swatch" style="background:${COMPARE_COLORS[i % COMPARE_COLORS.length]}"></span>
+          <span>${escapeHtml(s.name)} (${escapeHtml(s.rollNo)})</span>
+          <button type="button" class="cmp-remove" data-roll="${escapeHtml(s.rollNo)}" title="Remove">×</button>
+        </span>`
+      )
+      .join("");
+
+    // Metrics table
+    $("compareTable").innerHTML = `
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Sec</th>
+          <th class="num">Rank</th>
+          <th class="num">Total</th>
+          <th class="num">XP</th>
+          <th class="num">This Week</th>
+          <th class="num">Best Week</th>
+          <th class="num">Streak</th>
+          <th class="num">Consistency</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${selected
+          .map(
+            (s) => `
+          <tr>
+            <td><strong>${escapeHtml(s.name)}</strong> <span class="muted-tag">${escapeHtml(s.rollNo)}</span></td>
+            <td><span class="sec-badge">${escapeHtml(s.section)}</span></td>
+            <td class="num">#${s.rank}</td>
+            <td class="num"><strong>${s.total}</strong></td>
+            <td class="num"><span class="xp-val">⚡ ${s.xp.toLocaleString()}</span></td>
+            <td class="num">+${s.delta}</td>
+            <td class="num">+${s.bestWeek}</td>
+            <td class="num">${s.streak}w</td>
+            <td class="num">${s.consistency}%</td>
+          </tr>`
+          )
+          .join("")}
+      </tbody>
+    `;
+
+    const hasChart = typeof window.Chart !== "undefined";
+    $("compareChartFallback").classList.toggle("hidden", hasChart);
+    if (!hasChart) return;
+
+    const c = getThemeChartColors();
+    const labels = state.data.weeks.slice(0, state.weekIndex + 1).map((w, idx) => `W${idx + 1} (${formatDateShort(w)})`);
+
+    destroyChart("compare");
+    charts.compare = new Chart($("compareChart"), {
+      type: "line",
+      data: {
+        labels,
+        datasets: selected.map((s, i) => ({
+          label: `${s.name} (${s.rollNo})`,
+          data: s.totals.slice(0, state.weekIndex + 1),
+          borderColor: COMPARE_COLORS[i % COMPARE_COLORS.length],
+          backgroundColor: "transparent",
+          tension: 0.3,
+          borderWidth: 2.5,
+          pointRadius: 4,
+        })),
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: { legend: { position: "bottom", labels: { color: c.text } } },
+        scales: {
+          x: { ticks: { color: c.muted }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { color: c.muted }, grid: { color: c.grid } },
+        },
+      },
+    });
+  }
+
+  // ---------- Student Detail Modal ----------
+  function openStudentModal(rollNo) {
+    const r = derivedRows.find((s) => s.rollNo === rollNo);
+    if (!r) return;
+    state.modalRoll = rollNo;
+
+    $("modalRoll").textContent = r.rollNo;
+    $("modalSection").textContent = r.section;
+    $("modalSyncPill").innerHTML = renderStatusPill(r);
+    $("modalName").textContent = r.name;
+    $("modalEmail").textContent = r.email || "";
+
+    const link = $("modalHandleLink");
+    if (r.handle) {
+      link.textContent = `codechef.com/users/${r.handle}${r.rating ? ` · Rating ${r.rating}` : ""} ↗`;
+      link.href = `https://www.codechef.com/users/${encodeURIComponent(r.handle)}`;
+      link.classList.remove("hidden");
+    } else {
+      link.classList.add("hidden");
+    }
+
+    $("modalPinBtn").textContent = r.pinned ? "★ Pinned" : "☆ Pin";
+
+    const errBox = $("modalErrorBox");
+    if (r.syncError) {
+      errBox.textContent = `⚠️ Sync Error: ${r.errorMessage || "Unable to fetch CodeChef profile."}`;
+      errBox.classList.remove("hidden");
+    } else {
+      errBox.classList.add("hidden");
+    }
+
+    $("mkRank").textContent = `#${r.rank}`;
+    $("mkRankChange").textContent =
+      r.rankChange > 0 ? `▲ Up ${r.rankChange}` : r.rankChange < 0 ? `▼ Down ${Math.abs(r.rankChange)}` : "No change";
+    $("mkTotal").textContent = r.total;
+    $("mkMilestone").textContent = r.milestone ? `Badge: ${r.milestone} solved` : `${50 - r.total > 0 ? 50 - r.total + " to 50+" : ""}`;
+    $("mkDelta").textContent = `+${r.delta}`;
+    $("mkGoalStatus").textContent = r.delta >= state.target ? `✓ Hit goal (${state.target})` : `Goal: ${state.target}/wk`;
+    $("mkStreak").textContent = `${r.streak}w`;
+    $("mkConsistency").textContent = `${r.consistency}% weeks active`;
+    $("mkBest").textContent = `+${r.bestWeek}`;
+    $("mkAvg").textContent = `Avg ${r.avgPerWeek.toFixed(1)}/w`;
+
+    // XP & Level card
+    const xi = r.xpInfo;
+    const lvBadge = $("mxLevelBadge");
+    lvBadge.textContent = `Lv. ${xi.level}`;
+    lvBadge.classList.toggle("high", xi.level >= 5);
+    $("mxTitle").textContent = xi.title;
+    $("mxTotalXp").textContent = `⚡ ${xi.xp.toLocaleString()} XP`;
+    $("mxNextLabel").textContent = xi.nextLevel
+      ? `${xi.xpToNext.toLocaleString()} XP to Lv. ${xi.nextLevel}`
+      : "Max level reached!";
+    $("mxBarFill").style.width = `${xi.progressPct}%`;
+
+    const chips = [`+${xi.baseXP} from ${r.total} solved`];
+    if (xi.deltaXP > 0) chips.push(`+${xi.deltaXP} new solves bonus`);
+    if (xi.streakXP > 0) chips.push(`+${xi.streakXP} streak (${r.streak}w)`);
+    if (xi.goalXP > 0) chips.push(`+${xi.goalXP} goal met`);
+    if (xi.milestoneXP > 0) chips.push(`+${xi.milestoneXP} milestones (${xi.milestonesHit.join(", ")})`);
+    $("mxBreakdown").innerHTML = chips.map((c) => `<span class="xp-chip">${escapeHtml(c)}</span>`).join("");
+
+    renderModalPillars(r.rollNo);
+
+    // Breakdown table (newest first)
+    const rowsHtml = [];
+    for (let i = state.weekIndex; i >= 0; i--) {
+      const val = r.totals[i] ?? 0;
+      const d = i > 0 ? Math.max(0, val - (r.totals[i - 1] ?? 0)) : null;
+      rowsHtml.push(`
+        <tr>
+          <td>Week ${i + 1} · ${escapeHtml(formatDateShort(state.data.weeks[i]))}</td>
+          <td class="num"><strong>${val}</strong></td>
+          <td class="num">${d === null ? "—" : `<span class="delta-val ${d === 0 ? "zero" : "pos"}">+${d}</span>`}</td>
+        </tr>
+      `);
+    }
+    $("modalHistoryBody").innerHTML = rowsHtml.join("");
+
+    $("modalNote").value = state.notes[r.rollNo] || "";
+    $("noteSavedStatus").textContent = "";
+
+    state.modalProbMode = "all";
+    state.modalProbSearch = "";
+    $("modalProbSearch").value = "";
+    document.querySelectorAll("#modalProbFilter .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === "all"));
+    renderModalProblems();
+
+    $("studentModal").classList.remove("hidden");
+    renderModalChart();
+  }
+
+  function getFilteredModalProblems(r) {
+    if (!r) return [];
+    let list = r.solvedProblems || [];
+    if (state.modalProbMode === "100") {
+      list = list.filter((p) => p.score === 100);
+    }
+    const q = state.modalProbSearch.trim().toLowerCase();
+    if (q) {
+      list = list.filter(
+        (p) =>
+          p.code.toLowerCase().includes(q) ||
+          (p.lang || "").toLowerCase().includes(q) ||
+          (p.time || "").toLowerCase().includes(q)
+      );
+    }
+    return list;
+  }
+
+  function renderModalProblems() {
+    const r = derivedRows.find((s) => s.rollNo === state.modalRoll);
+    if (!r) return;
+    const all = r.solvedProblems || [];
+    const score100Count = all.filter((p) => p.score === 100).length;
+    const acCount = all.length - score100Count;
+    const partialExcl = (r.partialOnly || []).length;
+
+    const metaParts = [];
+    if (all.length === 0) {
+      metaParts.push(r.missingHandle ? "No CodeChef handle provided" : "No 100%/AC problems fetched yet");
+    } else {
+      metaParts.push(`${all.length} verified (${score100Count} scored 100${acCount ? `, ${acCount} binary AC` : ""})`);
+      if (partialExcl > 0) metaParts.push(`${partialExcl} partial-only excluded`);
+      if (r.total > all.length) metaParts.push(`profile shows ${r.total}; older solves may be outside CodeChef's recent history`);
+    }
+    $("modalProblemsMeta").textContent = metaParts.join(" · ");
+
+    const list = getFilteredModalProblems(r);
+    const body = $("modalProblemsBody");
+    if (!list.length) {
+      body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:18px;">${
+        all.length ? "No problems match your filter." : "No verified 100%/AC problems available for this student."
+      }</td></tr>`;
+      return;
+    }
+
+    body.innerHTML = list
+      .map((p, idx) => {
+        const scoreBadge = p.score === 100
+          ? `<span class="score-pill">100</span>`
+          : `<span class="score-pill ac" title="Binary-judged classic problem (Accepted, no subtask score)">AC</span>`;
+        const safeUrl = escapeHtml(p.url || `https://www.codechef.com/problems/${encodeURIComponent(p.code)}`);
+        const solHtml = p.solutionUrl
+          ? `<a class="handle-link" href="${escapeHtml(p.solutionUrl)}" target="_blank" rel="noopener noreferrer">View ↗</a>`
+          : '<span class="muted-tag">—</span>';
+        return `
+          <tr>
+            <td style="color:var(--text-muted);">${idx + 1}</td>
+            <td><a class="handle-link prob-code" href="${safeUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.code)}</a></td>
+            <td>${scoreBadge}</td>
+            <td><span class="lang-pill">${escapeHtml(p.lang || "—")}</span></td>
+            <td style="color:var(--text-muted);white-space:nowrap;">${escapeHtml(p.time || "—")}</td>
+            <td>${solHtml}</td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  function renderModalChart() {
+    const r = derivedRows.find((s) => s.rollNo === state.modalRoll);
+    if (!r) return;
+
+    const hasChart = typeof window.Chart !== "undefined";
+    $("studentChartFallback").classList.toggle("hidden", hasChart);
+    if (!hasChart) return;
+
+    const c = getThemeChartColors();
+    const isTotal = state.modalChartMode === "total";
+    const labels = [];
+    const values = [];
+
+    for (let i = isTotal ? 0 : 1; i <= state.weekIndex; i++) {
+      labels.push(`W${i + 1} (${formatDateShort(state.data.weeks[i])})`);
+      values.push(isTotal ? (r.totals[i] ?? 0) : Math.max(0, (r.totals[i] ?? 0) - (r.totals[i - 1] ?? 0)));
+    }
+
+    destroyChart("student");
+    charts.student = new Chart($("studentChart"), {
+      type: isTotal ? "line" : "bar",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: isTotal ? "Cumulative Solved" : "Weekly Solved",
+            data: values,
+            borderColor: c.primary,
+            backgroundColor: isTotal ? c.primaryFill : c.success,
+            fill: isTotal,
+            tension: 0.3,
+            borderWidth: 2.5,
+            borderRadius: 6,
+            pointRadius: 4,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: c.muted }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { precision: 0, color: c.muted }, grid: { color: c.grid } },
+        },
+      },
+    });
+  }
+
+  function closeModal() {
+    state.modalRoll = null;
+    $("studentModal").classList.add("hidden");
+    destroyChart("student");
+  }
+
+  // ---------- Pin / Compare Actions ----------
+  function togglePin(rollNo) {
+    if (APP_CONFIG.readOnly) return;
+    if (state.pinned.has(rollNo)) {
+      state.pinned.delete(rollNo);
+      showToast(`Removed ${rollNo} from watchlist`);
+    } else {
+      state.pinned.add(rollNo);
+      showToast(`Pinned ${rollNo} to watchlist`);
+    }
+    saveJSON(STORAGE_KEYS.pinned, [...state.pinned]);
+    computeDerivedRows();
+    renderTable();
+    if (state.modalRoll === rollNo) {
+      $("modalPinBtn").textContent = state.pinned.has(rollNo) ? "★ Pinned" : "☆ Pin";
+    }
+  }
+
+  function toggleCompare(rollNo, checked) {
+    if (checked) {
+      if (state.compare.includes(rollNo)) return;
+      if (state.compare.length >= 3) {
+        showToast("You can compare up to 3 students at once.");
+        renderTable();
+        return;
+      }
+      state.compare.push(rollNo);
+    } else {
+      state.compare = state.compare.filter((r) => r !== rollNo);
+    }
+    updateTabCounts();
+    if (state.activeTab === "compare") renderComparePanel();
+  }
+
+  // ---------- Copy Helpers for Inactive Students ----------
+  async function copyToClipboard(text, successMsg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(successMsg);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast(successMsg);
+    }
+  }
+
+  // ---------- Export Excel (with offline CSV fallback) ----------
+  function exportReport() {
+    const weekDate = state.data.weeks[state.weekIndex] || "latest";
+    const fileBase = `C_Bootcamp_Progress_${weekDate}`;
+    const scoped = getSectionScopedRows();
+    const filtered = getFilteredRows();
+    const inactive = scoped.filter((r) => r.delta === 0 && !r.syncError);
+
+    const toRowObj = (r) => ({
+      Rank: r.rank,
+      "Rank Change": r.rankChange,
+      "Roll No": r.rollNo,
+      Name: r.name,
+      Email: r.email || "",
+      Section: r.section,
+      "CodeChef Handle": r.handle,
+      "CodeChef Rating": r.rating ?? "",
+      "Total Solved": r.total,
+      "Weekly Solved": r.delta,
+      "XP Points": r.xp,
+      Level: r.xpInfo.level,
+      "Rank Title": r.xpInfo.title,
+      "Streak (Weeks)": r.streak,
+      "Inactive Weeks": r.inactiveWeeks,
+      "Consistency (%)": r.consistency,
+      "Status": r.syncError
+        ? "Sync Issue"
+        : r.missingHandle
+          ? "No Handle"
+          : state.weekIndex === 0
+            ? (r.total > 0 ? "Tracked" : "0 Solved")
+            : r.inactiveWeeks >= 2
+              ? `Inactive ${r.inactiveWeeks}w`
+              : r.delta === 0
+                ? "Zero This Week"
+                : r.delta >= state.target
+                  ? "Goal Met"
+                  : "Active",
+      "Mentor Note": state.notes[r.rollNo] || "",
+    });
+
+    if (typeof window.XLSX !== "undefined") {
+      const wb = XLSX.utils.book_new();
+
+      const totalSolved = scoped.reduce((s, r) => s + r.total, 0);
+      const weeklySolved = scoped.reduce((s, r) => s + r.delta, 0);
+      const activeCount = scoped.filter((r) => r.delta > 0).length;
+      const summary = [
+        { Metric: "Cohort", Value: state.data.cohort },
+        { Metric: "Snapshot Week", Value: `Week ${state.weekIndex + 1} (${weekDate})` },
+        { Metric: "Section Filter", Value: state.section === "ALL" ? "All Sections" : `Section ${state.section}` },
+        { Metric: "Total Students", Value: scoped.length },
+        { Metric: "Total Problems Solved", Value: totalSolved },
+        { Metric: "Total Cohort XP", Value: scoped.reduce((s, r) => s + r.xp, 0) },
+        { Metric: "Average Problems / Student", Value: scoped.length ? Math.round(totalSolved / scoped.length) : 0 },
+        { Metric: "Weekly Problems Solved", Value: weeklySolved },
+        { Metric: "Active Students This Week", Value: activeCount },
+        { Metric: "Zero New Solves", Value: inactive.length },
+        { Metric: "Weekly Target Goal", Value: state.target },
+        { Metric: "Last Synced", Value: state.data.lastSynced },
+      ];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summary), "Summary");
+
+      const leaderboard = [...scoped].sort((a, b) => a.rank - b.rank).map(toRowObj);
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(leaderboard), "CodeChef Leaderboard");
+
+      const overallSheet = computeOverallRows(scoped)
+        .sort((a, b) => a.overallRank - b.overallRank || b.codechef - a.codechef)
+        .map((r) => ({
+          "Overall Rank": r.overallRank,
+          "Roll No": r.rollNo,
+          Name: r.name,
+          Email: r.email || "",
+          [`Contest (/${r.effMax.contest})`]: r.contest ?? "",
+          [`Quizzes (/${r.effMax.quizzes})`]: r.quizzes ?? "",
+          [`CodeChef (/${r.effMax.codechef})`]: r.codechef,
+          [`Practice (/${r.effMax.practice})`]: r.practice ?? "",
+          "Contest Pts": Number(r.cContest.toFixed(2)),
+          "Quizzes Pts": Number(r.cQuizzes.toFixed(2)),
+          "CodeChef Pts": Number(r.cCodechef.toFixed(2)),
+          "Practice Pts": Number(r.cPractice.toFixed(2)),
+          "Overall Score (/100)": r.overallScore,
+        }));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(overallSheet), "Overall Leaderboard");
+
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(inactive.map(toRowObj)), "Zero New Solves");
+
+      const historyRows = scoped.map((r) => {
+        const obj = { "Roll No": r.rollNo, Name: r.name, Section: r.section, Handle: r.handle };
+        state.data.weeks.slice(0, state.weekIndex + 1).forEach((w, idx) => {
+          obj[`W${idx + 1} (${w})`] = r.totals[idx] ?? 0;
+        });
+        return obj;
+      });
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(historyRows), "Weekly History");
+
+      const solvedRows = [];
+      scoped.forEach((r) => {
+        (r.solvedProblems || []).forEach((p) => {
+          solvedRows.push({
+            "Roll No": r.rollNo,
+            Name: r.name,
+            Handle: r.handle,
+            "Problem Code": p.code,
+            Score: p.score === 100 ? 100 : "AC",
+            Language: p.lang || "",
+            "Solved At": p.time || "",
+            "Problem URL": p.url || "",
+          });
+        });
+      });
+      if (solvedRows.length) {
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(solvedRows), "Solved Problems");
+      }
+
+      if (state.quizzesData && Array.isArray(state.quizzesData.students)) {
+        const qList = state.quizzesData.quizzes || [];
+        const quizRows = state.quizzesData.students.map((s) => {
+          const row = {
+            Rank: s.rank,
+            "Roll No": s.rollNo || "Guest",
+            Name: s.name,
+            "In Roster": s.isRoster ? "Yes" : "No",
+            "Days Attended": `${s.attended}/${state.quizzesData.totalQuizzes}`,
+          };
+          qList.forEach((qz) => {
+            const e = s.byQuiz?.[qz.id];
+            row[`${qz.label} (/${qz.totalQuestions})`] = e ? e.correct : "";
+          });
+          row[`Total Correct (/${state.quizzesData.totalPossible})`] = s.totalCorrect;
+          row["Overall %"] = s.overallPct;
+          row["Avg Accuracy %"] = s.avgAccuracy;
+          row["Total Quiz Score"] = s.totalScore;
+          return row;
+        });
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(quizRows), "Daily Quizzes");
+      }
+
+      if (state.activeTab !== "leaderboard" || state.search || state.status !== "all") {
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(filtered.map(toRowObj)), "Current View");
+      }
+
+      XLSX.writeFile(wb, `${fileBase}.xlsx`);
+      showToast(`Downloaded ${fileBase}.xlsx (multi-sheet Excel)`);
+      return;
+    }
+
+    // Fallback CSV if SheetJS CDN is unavailable offline
+    const rows = filtered.map(toRowObj);
+    const headers = Object.keys(rows[0] || { "Roll No": "", Name: "" });
+    const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const csv = [headers.join(","), ...rows.map((r) => headers.map((h) => csvCell(r[h])).join(","))].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${fileBase}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast(`Downloaded ${fileBase}.csv (Excel library offline)`);
+  }
+
+  // ---------- Import CSV / JSON ----------
+  function parseCsvText(text) {
+    const lines = text.replace(/\r/g, "").split("\n").filter((l) => l.trim());
+    if (lines.length < 2) throw new Error("CSV file has no data rows.");
+
+    const splitLine = (line) => {
+      const out = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          out.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    };
+
+    const headers = splitLine(lines[0]).map((h) => h.toLowerCase());
+    const findIdx = (...names) => headers.findIndex((h) => names.includes(h));
+
+    const iRoll = findIdx("rollno", "roll_no", "roll no", "roll");
+    const iName = findIdx("name", "student name", "student");
+    const iSec = findIdx("section", "sec", "class");
+    const iHandle = findIdx("handle", "codechef", "codechef handle", "username");
+    const iTotal = findIdx("total", "total solved", "solved", "problems");
+    const iPrev = findIdx("prev", "previous", "prev_total", "previous solved");
+
+    if (iRoll === -1) throw new Error("CSV must include a 'rollNo' column.");
+
+    const today = new Date().toISOString().slice(0, 10);
+    const weekCols = headers
+      .map((h, idx) => ({ h, idx }))
+      .filter(({ h }) => /^w\d+/.test(h) || /^\d{4}-\d{2}-\d{2}$/.test(h));
+
+    const students = lines.slice(1).map((line) => {
+      const cols = splitLine(line);
+      let totals;
+      if (weekCols.length) {
+        totals = weekCols.map(({ idx }) => Number(cols[idx] || 0));
+      } else {
+        const t = iTotal >= 0 ? Number(cols[iTotal] || 0) : 0;
+        const p = iPrev >= 0 ? Number(cols[iPrev] || 0) : t;
+        totals = iPrev >= 0 ? [p, t] : [t];
+      }
+      return {
+        rollNo: cols[iRoll] || "",
+        name: (iName >= 0 ? cols[iName] : cols[iRoll]) || "",
+        section: (iSec >= 0 ? cols[iSec] : "A") || "A",
+        handle: (iHandle >= 0 ? cols[iHandle] : "") || "",
+        status: "ok",
+        totals,
+      };
+    }).filter((s) => s.rollNo);
+
+    const weeks = weekCols.length
+      ? weekCols.map(({ h }) => h)
+      : (iPrev >= 0 ? ["Previous", today] : [today]);
+
+    return {
+      cohort: "Imported C Bootcamp Dataset",
+      lastSynced: new Date().toISOString(),
+      source: "imported",
+      weeks,
+      students,
+    };
+  }
+
+  function handleFileImport(file) {
+    if (APP_CONFIG.readOnly || !file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const text = String(reader.result || "");
+        const parsed = file.name.toLowerCase().endsWith(".csv")
+          ? parseCsvText(text)
+          : JSON.parse(text);
+        const normalized = normalizeDataset(parsed);
+        state.data = normalized;
+        state.isCustomData = true;
+        state.weekIndex = normalized.weeks.length - 1;
+        state.section = "ALL";
+        state.compare = [];
+        state.alertDismissed = false;
+        saveJSON(STORAGE_KEYS.customData, normalized);
+        refreshAll();
+        showToast(`Imported ${normalized.students.length} students from ${file.name}`);
+      } catch (err) {
+        showToast(`Import failed: ${err.message}`);
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  // ---------- Full Refresh ----------
+  function refreshAll() {
+    computeDerivedRows();
+    populateHeaderControls();
+    renderKPIs();
+    renderPodium();
+    renderCharts();
+    renderTable();
+  }
+
+  // ---------- Event Bindings ----------
+  function bindEvents() {
+    $("themeToggle").addEventListener("click", () => {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+    });
+
+    $("weekSelect").addEventListener("change", (e) => {
+      state.weekIndex = Number(e.target.value);
+      refreshAll();
+    });
+
+    $("targetInput").addEventListener("change", (e) => {
+      if (APP_CONFIG.readOnly) {
+        e.target.value = state.target;
+        return;
+      }
+      const v = Math.max(1, Math.min(100, Number(e.target.value) || 5));
+      state.target = v;
+      e.target.value = v;
+      saveJSON(STORAGE_KEYS.target, v);
+      computeDerivedRows();
+      renderKPIs();
+      renderTable();
+      showToast(`Weekly goal updated to ${v} problems`);
+    });
+
+    $("sectionFilter").addEventListener("change", (e) => {
+      state.section = e.target.value;
+      refreshAll();
+    });
+
+    $("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderTable();
+    });
+
+    $("statusChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      state.status = btn.dataset.status;
+      document.querySelectorAll("#statusChips .chip").forEach((c) => c.classList.toggle("active", c === btn));
+      renderTable();
+    });
+
+    $("clearFiltersBtn").addEventListener("click", () => {
+      state.section = "ALL";
+      state.status = "all";
+      state.search = "";
+      $("sectionFilter").value = "ALL";
+      $("searchInput").value = "";
+      document.querySelectorAll("#statusChips .chip").forEach((c) => c.classList.toggle("active", c.dataset.status === "all"));
+      refreshAll();
+    });
+
+    // Tabs
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        state.activeTab = tab.dataset.tab;
+        document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === tab));
+        if (state.activeTab === "top10" || state.activeTab === "improved") {
+          state.sortKey = "delta";
+          state.sortDir = "desc";
+        } else if (state.activeTab === "leaderboard") {
+          state.sortKey = "rank";
+          state.sortDir = "asc";
+        }
+        renderTable();
+      });
+    });
+
+    // Sortable headers
+    document.querySelectorAll("th.sortable").forEach((th) => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (state.sortKey === key) {
+          state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+        } else {
+          state.sortKey = key;
+          state.sortDir = key === "name" || key === "section" || key === "rank" ? "asc" : "desc";
+        }
+        renderTable();
+      });
+    });
+
+    // KPI shortcuts
+    $("kpiInactiveCard").addEventListener("click", () => {
+      document.querySelector('.tab[data-tab="inactive"]').click();
+      $("studentsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    $("kpiMostImprovedCard").addEventListener("click", () => {
+      const roll = $("kpiMostImprovedCard").dataset.roll;
+      if (roll) openStudentModal(roll);
+    });
+
+    // Sync alert banner actions
+    $("viewErrorsBtn").addEventListener("click", () => {
+      const targetStatus = $("viewErrorsBtn").dataset.target || "error";
+      state.activeTab = "leaderboard";
+      state.status = targetStatus;
+      document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === "leaderboard"));
+      document.querySelectorAll("#statusChips .chip").forEach((c) => c.classList.toggle("active", c.dataset.status === targetStatus));
+      renderTable();
+      $("studentsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    $("dismissAlertBtn").addEventListener("click", () => {
+      state.alertDismissed = true;
+      $("syncAlert").classList.add("hidden");
+    });
+
+    // Podium toggle & clicks
+    $("podiumToggle").addEventListener("click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      state.podiumMode = btn.dataset.mode;
+      document.querySelectorAll("#podiumToggle .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderPodium();
+    });
+
+    $("podiumContainer").addEventListener("click", (e) => {
+      const item = e.target.closest(".podium-item");
+      if (item && item.dataset.roll) openStudentModal(item.dataset.roll);
+    });
+
+    // Trend toggle
+    $("trendToggle").addEventListener("click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      state.trendMode = btn.dataset.mode;
+      document.querySelectorAll("#trendToggle .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderCharts();
+    });
+
+    // Table delegation
+    $("tableBody").addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const pinBtn = e.target.closest(".pin-btn");
+      if (pinBtn) {
+        togglePin(pinBtn.dataset.roll);
+        return;
+      }
+      const cmp = e.target.closest(".cmp-check");
+      if (cmp) {
+        toggleCompare(cmp.dataset.roll, cmp.checked);
+        return;
+      }
+      const row = e.target.closest("tr.clickable-row");
+      if (row && row.dataset.roll) {
+        openStudentModal(row.dataset.roll);
+      }
+    });
+
+    // Compare actions
+    $("backToLeaderboardBtn").addEventListener("click", () => {
+      document.querySelector('.tab[data-tab="leaderboard"]').click();
+    });
+
+    $("clearCompareBtn").addEventListener("click", () => {
+      state.compare = [];
+      updateTabCounts();
+      renderComparePanel();
+    });
+
+    $("compareSelectedPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cmp-remove");
+      if (!btn) return;
+      toggleCompare(btn.dataset.roll, false);
+    });
+
+    // Copy inactive list / reminder message
+    $("copyRollsBtn").addEventListener("click", () => {
+      const rows = getFilteredRows();
+      if (!rows.length) return showToast("No inactive students in current filter.");
+      copyToClipboard(rows.map((r) => r.rollNo).join(", "), `Copied ${rows.length} roll numbers`);
+    });
+
+    $("copyMessageBtn").addEventListener("click", () => {
+      const rows = getFilteredRows();
+      if (!rows.length) return showToast("No inactive students in current filter.");
+      const weekLabel = formatDateShort(state.data.weeks[state.weekIndex]);
+      const list = rows.slice(0, 40).map((r) => `• ${r.rollNo} - ${r.name} (Sec ${r.section})`).join("\n");
+      const extra = rows.length > 40 ? `\n…and ${rows.length - 40} more` : "";
+      const msg =
+        `Hi everyone,\n\nQuick reminder for the C Bootcamp (${weekLabel} check-in): the following ${rows.length} students have 0 new CodeChef problems solved this week.\n\n${list}${extra}\n\nPlease try to solve at least ${state.target} problems before the next sync. Reach out if you're stuck!`;
+      copyToClipboard(msg, `Copied reminder message for ${rows.length} students`);
+    });
+
+    // Export / Print / Import
+    $("exportBtn").addEventListener("click", exportReport);
+    $("printBtn").addEventListener("click", () => window.print());
+    $("importBtn").addEventListener("click", () => $("fileInput").click());
+    $("fileInput").addEventListener("change", (e) => {
+      handleFileImport(e.target.files?.[0]);
+      e.target.value = "";
+    });
+
+    $("resetDataBtn").addEventListener("click", async () => {
+      localStorage.removeItem(STORAGE_KEYS.customData);
+      state.isCustomData = false;
+      state.compare = [];
+      state.section = "ALL";
+      state.alertDismissed = false;
+      await loadInitialData();
+      state.weekIndex = state.data.weeks.length - 1;
+      refreshAll();
+      showToast("Reverted to default repository dataset");
+    });
+
+    // Overall Multi-Leaderboard events
+    $("toggleWeightsBtn").addEventListener("click", () => {
+      $("weightsEditor").classList.toggle("hidden");
+    });
+    ["wContest", "wQuizzes", "wCodechef", "wPractice"].forEach((id) => {
+      $(id).addEventListener("input", updateWeightTotalStatus);
+    });
+    $("resetWeightsBtn").addEventListener("click", () => {
+      if (APP_CONFIG.readOnly) return;
+      state.scoresData.weights = { ...DEFAULT_WEIGHTS };
+      state.scoresData.maxScores = { ...DEFAULT_MAX_SCORES };
+      saveScoresLocal();
+      renderOverallPanel();
+      showToast("Reset weights to 35 / 25 / 20 / 20");
+    });
+    $("applyWeightsBtn").addEventListener("click", () => {
+      if (APP_CONFIG.readOnly) return;
+      state.scoresData.weights = {
+        contest: Math.max(0, Number($("wContest").value) || 0),
+        quizzes: Math.max(0, Number($("wQuizzes").value) || 0),
+        codechef: Math.max(0, Number($("wCodechef").value) || 0),
+        practice: Math.max(0, Number($("wPractice").value) || 0),
+      };
+      state.scoresData.maxScores = {
+        contest: Math.max(0, Number($("mContest").value) || 0),
+        quizzes: Math.max(0, Number($("mQuizzes").value) || 0),
+        codechef: Math.max(0, Number($("mCodechef").value) || 0),
+        practice: Math.max(0, Number($("mPractice").value) || 0),
+      };
+      saveScoresLocal();
+      renderOverallPanel();
+      $("weightsEditor").classList.add("hidden");
+      showToast("Updated weights & max scores");
+    });
+
+    $("subboardSwitcher").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      if (APP_CONFIG.readOnly && btn.dataset.board === "edit") return;
+      state.overallBoard = btn.dataset.board;
+      document.querySelectorAll("#subboardSwitcher .chip").forEach((c) => c.classList.toggle("active", c === btn));
+      renderOverallPanel();
+    });
+
+    $("overallSearchInput").addEventListener("input", (e) => {
+      state.overallSearch = e.target.value;
+      renderOverallPanel();
+    });
+
+    $("quizDaySelect").addEventListener("change", (e) => {
+      state.quizDay = e.target.value;
+      renderOverallPanel();
+    });
+
+    $("quizIncludeGuests").addEventListener("change", (e) => {
+      state.quizIncludeGuests = e.target.checked;
+      renderOverallPanel();
+    });
+
+    $("overallTableBody").addEventListener("input", (e) => {
+      if (APP_CONFIG.readOnly) return;
+      const inp = e.target.closest(".score-input");
+      if (!inp) return;
+      const roll = inp.dataset.roll;
+      const field = inp.dataset.field;
+      const raw = inp.value.trim();
+      const val = raw === "" ? null : Math.max(0, Number(raw));
+      if (!state.scoresData.scores[roll]) {
+        state.scoresData.scores[roll] = { contest: null, quizzes: null, practice: null };
+      }
+      state.scoresData.scores[roll][field] = Number.isFinite(val) ? val : null;
+      saveScoresLocal();
+      // Live update that student's overall score cell without losing input focus
+      const updated = computeOverallRows(derivedRows).find((x) => x.rollNo === roll);
+      const cell = $(`ov-cell-${roll}`);
+      if (updated && cell) cell.textContent = updated.overallScore.toFixed(1);
+    });
+
+    $("overallTableBody").addEventListener("click", (e) => {
+      if (e.target.closest("input") || e.target.closest("a")) return;
+      const row = e.target.closest("tr.clickable-row");
+      if (row && row.dataset.roll) openStudentModal(row.dataset.roll);
+    });
+
+    $("dlScoresTplBtn").addEventListener("click", downloadScoresTemplate);
+    $("importScoresBtn").addEventListener("click", () => $("scoresFileInput").click());
+    $("scoresFileInput").addEventListener("change", (e) => {
+      handleScoresImport(e.target.files?.[0]);
+      e.target.value = "";
+    });
+    $("exportScoresJsonBtn").addEventListener("click", exportScoresJson);
+
+    // XP Rules modal
+    $("xpRulesBtn").addEventListener("click", () => {
+      $("xpTiersList").innerHTML = XP_LEVELS.map((t, idx) => {
+        const next = XP_LEVELS[idx + 1];
+        const range = next ? `${t.min.toLocaleString()}–${(next.min - 1).toLocaleString()} XP` : `${t.min.toLocaleString()}+ XP`;
+        return `<div class="xp-tier"><span><strong>Lv.${t.level}</strong> ${escapeHtml(t.title)}</span><small>${range}</small></div>`;
+      }).join("");
+      $("xpRulesModal").classList.remove("hidden");
+    });
+    $("closeXpModalBtn").addEventListener("click", () => $("xpRulesModal").classList.add("hidden"));
+    $("xpRulesModal").addEventListener("click", (e) => {
+      if (e.target === $("xpRulesModal")) $("xpRulesModal").classList.add("hidden");
+    });
+
+    // Modal events
+    $("closeModalBtn").addEventListener("click", closeModal);
+    $("studentModal").addEventListener("click", (e) => {
+      if (e.target === $("studentModal")) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (state.modalRoll) closeModal();
+        $("xpRulesModal").classList.add("hidden");
+      }
+    });
+
+    $("modalPinBtn").addEventListener("click", () => {
+      if (state.modalRoll) togglePin(state.modalRoll);
+    });
+
+    $("modalChartToggle").addEventListener("click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      state.modalChartMode = btn.dataset.mode;
+      document.querySelectorAll("#modalChartToggle .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderModalChart();
+    });
+
+    $("modalProbFilter").addEventListener("click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      state.modalProbMode = btn.dataset.mode;
+      document.querySelectorAll("#modalProbFilter .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderModalProblems();
+    });
+
+    $("modalProbSearch").addEventListener("input", (e) => {
+      state.modalProbSearch = e.target.value;
+      renderModalProblems();
+    });
+
+    $("copyProblemsBtn").addEventListener("click", () => {
+      const r = derivedRows.find((s) => s.rollNo === state.modalRoll);
+      const list = getFilteredModalProblems(r);
+      if (!list.length) return showToast("No solved problems to copy.");
+      const text = `${r.rollNo} - ${r.name} (${list.length} solved, 100/AC only):\n` +
+        list.map((p) => `${p.code} (${p.score === 100 ? "100" : "AC"}${p.lang ? ", " + p.lang : ""})`).join("\n");
+      copyToClipboard(text, `Copied ${list.length} solved problem(s)`);
+    });
+
+    $("saveNoteBtn").addEventListener("click", () => {
+      if (APP_CONFIG.readOnly || !state.modalRoll) return;
+      const text = $("modalNote").value.trim();
+      if (text) state.notes[state.modalRoll] = text;
+      else delete state.notes[state.modalRoll];
+      saveJSON(STORAGE_KEYS.notes, state.notes);
+      $("noteSavedStatus").textContent = "Saved to browser ✓";
+      renderTable();
+      showToast(`Saved note for ${state.modalRoll}`);
+    });
+  }
+
+  // ---------- Read-Only Student Mode & Inspect Deterrent ----------
+  function applyReadOnlyMode() {
+    const ro = APP_CONFIG.readOnly;
+    document.body.classList.toggle("read-only", ro);
+    $("readOnlyBadge").classList.toggle("hidden", !ro);
+    $("targetInput").disabled = ro;
+    $("targetInput").readOnly = ro;
+    $("modalBottomGrid").classList.toggle("single-col", ro);
+    if (ro) {
+      $("footerInfo").textContent = "Read-only student view — data updates automatically via scheduled sync.";
+      if (state.activeTab === "pinned") state.activeTab = "leaderboard";
+      if (state.overallBoard === "edit") state.overallBoard = "overall";
+    }
+  }
+
+  function installInspectProtection() {
+    if (!APP_CONFIG.blockInspect) return;
+
+    const notify = () => showToast("Inspect & editing are disabled in student view.");
+
+    // Block right-click context menu ("Inspect", "View page source", etc.)
+    document.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      notify();
+    });
+
+    // Block common DevTools & view-source shortcuts (Windows/Linux & macOS)
+    document.addEventListener("keydown", (e) => {
+      const key = (e.key || "").toUpperCase();
+      const ctrlOrMeta = e.ctrlKey || e.metaKey;
+      const isF12 = e.key === "F12" || e.keyCode === 123;
+      const isDevToolsShortcut = ctrlOrMeta && e.shiftKey && (key === "I" || key === "J" || key === "C");
+      const isMacDevTools = e.metaKey && e.altKey && (key === "I" || key === "J" || key === "C" || key === "U");
+      const isViewSource = ctrlOrMeta && !e.shiftKey && key === "U";
+      const isSavePage = ctrlOrMeta && !e.shiftKey && key === "S";
+
+      if (isF12 || isDevToolsShortcut || isMacDevTools || isViewSource || isSavePage) {
+        e.preventDefault();
+        e.stopPropagation();
+        notify();
+        return false;
+      }
+      return true;
+    }, true);
+  }
+
+  // ---------- Bootstrap ----------
+  async function init() {
+    applyReadOnlyMode();
+    installInspectProtection();
+    applyTheme(state.theme);
+    bindEvents();
+    try {
+      await loadInitialData();
+      await loadScoresData();
+      await loadQuizzesData();
+      state.weekIndex = Math.max(0, state.data.weeks.length - 1);
+      if (state.data.weeks.length <= 1) {
+        state.podiumMode = "overall";
+        state.trendMode = "total";
+        document.querySelectorAll("#podiumToggle .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === "overall"));
+        document.querySelectorAll("#trendToggle .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === "total"));
+      }
+      refreshAll();
+    } catch (err) {
+      $("syncText").textContent = "Failed to load dataset";
+      showToast(err.message);
+      console.error(err);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

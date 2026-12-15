@@ -1,0 +1,37 @@
+name: Sync CodeChef Progress
+
+on:
+  schedule:
+    # Runs automatically every 24 hours at 18:00 UTC (23:30 IST)
+    - cron: "0 18 * * *"
+  workflow_dispatch: # Allows manual trigger from the GitHub Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run CodeChef sync script
+        run: python scripts/sync.py --delay 2.5
+
+      - name: Commit updated snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history.json data/history.js
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore: sync CodeChef progress ($(date -u +%Y-%m-%d))"
+            git push
+          fi

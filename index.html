@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C Bootcamp — CodeChef Progress Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="read-only">
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h1 id="cohortTitle">C Bootcamp Dashboard</h1>
+          <div class="brand-meta">
+            <span id="syncBadge" class="sync-badge">
+              <span class="dot"></span>
+              <span id="syncText">Loading data…</span>
+            </span>
+            <span class="meta-sep">•</span>
+            <span id="sourceBadge" class="source-pill">No-DB JSON</span>
+            <span id="readOnlyBadge" class="source-pill readonly-pill hidden">🔒 Student View (Read-Only)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="control-pill" title="Select snapshot week to inspect historical progress">
+          <span class="control-label">Week</span>
+          <select id="weekSelect" aria-label="Select snapshot week"></select>
+        </label>
+
+        <label class="control-pill target-pill" title="Set weekly problem target (saved in browser)">
+          <span class="control-label">Goal</span>
+          <input id="targetInput" type="number" min="1" max="100" value="5" aria-label="Weekly target problems" />
+        </label>
+
+        <button id="xpRulesBtn" class="btn btn-secondary" type="button" title="View XP points formula and levels">
+          <span>⚡</span>
+          <span class="hide-sm">XP Rules</span>
+        </button>
+
+        <button id="importBtn" class="btn btn-secondary" type="button" title="Import custom CSV or JSON data">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span class="hide-sm">Import</span>
+        </button>
+        <input id="fileInput" type="file" accept=".json,.csv" hidden />
+
+        <button id="resetDataBtn" class="btn btn-ghost hidden" type="button" title="Revert to default repository dataset">
+          Reset Data
+        </button>
+
+        <button id="printBtn" class="btn btn-secondary" type="button" title="Print or save PDF report">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span class="hide-sm">Print</span>
+        </button>
+
+        <button id="exportBtn" class="btn btn-primary" type="button" title="Download multi-sheet Excel report">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Export Excel</span>
+        </button>
+
+        <button id="themeToggle" class="btn-icon" type="button" aria-label="Toggle dark or light theme" title="Toggle theme">
+          <svg id="iconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="iconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sync Health Alert Banner -->
+    <div id="syncAlert" class="sync-alert hidden" role="status">
+      <div class="sync-alert-left">
+        <span class="alert-icon">⚠️</span>
+        <span id="syncAlertText"></span>
+      </div>
+      <div class="sync-alert-actions">
+        <button id="viewErrorsBtn" class="btn-link" type="button">Filter sync issues</button>
+        <button id="dismissAlertBtn" class="btn-link muted" type="button">Dismiss</button>
+      </div>
+    </div>
+
+    <!-- Print-only header -->
+    <div class="print-header">
+      <h2 id="printTitle">C Bootcamp — Progress Report</h2>
+      <p id="printMeta"></p>
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Key metrics">
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Total Students</span>
+          <span class="kpi-icon blue">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </span>
+        </div>
+        <div class="kpi-value" id="kpiTotalStudents">0</div>
+        <div class="kpi-sub" id="kpiTotalStudentsSub">All sections</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Total Solved</span>
+          <span class="kpi-icon indigo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </span>
+        </div>
+        <div class="kpi-value" id="kpiTotalSolved">0</div>
+        <div class="kpi-sub" id="kpiAvgSolved">Avg 0 / student</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Weekly Progress</span>
+          <span class="kpi-icon green">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+          </span>
+        </div>
+        <div class="kpi-value" id="kpiWeeklySolved">+0</div>
+        <div class="kpi-sub" id="kpiWeeklySub">0% hit weekly goal</div>
+        <div class="mini-progress"><div id="kpiGoalBar" class="mini-progress-fill"></div></div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Active This Week</span>
+          <span class="kpi-icon teal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+          </span>
+        </div>
+        <div class="kpi-value" id="kpiActiveCount">0</div>
+        <div class="kpi-sub" id="kpiActiveRate">0% engagement rate</div>
+      </article>
+
+      <article class="kpi-card clickable" id="kpiInactiveCard" title="Click to view students with zero new solves">
+        <div class="kpi-top">
+          <span class="kpi-label">Zero New Solves</span>
+          <span class="kpi-icon amber">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          </span>
+        </div>
+        <div class="kpi-value warn-text" id="kpiInactiveCount">0</div>
+        <div class="kpi-sub" id="kpiInactiveSub">0 inactive 2+ weeks</div>
+      </article>
+
+      <article class="kpi-card clickable highlight-card" id="kpiMostImprovedCard" title="Click to inspect student profile">
+        <div class="kpi-top">
+          <span class="kpi-label">🔥 Most Improved</span>
+          <span class="kpi-badge-delta" id="kpiMostImprovedDelta">+0</span>
+        </div>
+        <div class="kpi-value-sm" id="kpiMostImprovedName">—</div>
+        <div class="kpi-sub" id="kpiMostImprovedMeta">No data yet</div>
+      </article>
+    </section>
+
+    <!-- Spotlight Podium & Charts Grid -->
+    <section class="analytics-grid">
+      <!-- Top 3 Podium -->
+      <article class="panel podium-panel">
+        <div class="panel-header">
+          <div>
+            <h2>🏆 Top 3 Spotlight</h2>
+            <p class="panel-sub" id="podiumSub">Highest solves this week</p>
+          </div>
+          <div class="segmented" id="podiumToggle">
+            <button type="button" class="seg-btn active" data-mode="weekly">Week</button>
+            <button type="button" class="seg-btn" data-mode="overall">Total</button>
+            <button type="button" class="seg-btn" data-mode="xp">XP</button>
+            <button type="button" class="seg-btn" data-mode="rankJump">Jump</button>
+          </div>
+        </div>
+        <div id="podiumContainer" class="podium-list"></div>
+      </article>
+
+      <!-- Weekly Class Performance Trend -->
+      <article class="panel chart-panel span-2">
+        <div class="panel-header">
+          <div>
+            <h2>📊 Weekly Class Performance</h2>
+            <p class="panel-sub">New problems solved per week (cohort vs selected section)</p>
+          </div>
+          <div class="segmented" id="trendToggle">
+            <button type="button" class="seg-btn active" data-mode="delta">Weekly Solved</button>
+            <button type="button" class="seg-btn" data-mode="total">Cumulative</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="weeklyChart"></canvas>
+          <div class="chart-fallback hidden" id="weeklyChartFallback">Charts require Chart.js (unavailable offline).</div>
+        </div>
+      </article>
+
+      <!-- Section Comparison -->
+      <article class="panel chart-panel span-2">
+        <div class="panel-header">
+          <div>
+            <h2>Section Comparison</h2>
+            <p class="panel-sub">Average solved per student &amp; weekly output by section</p>
+          </div>
+        </div>
+        <div class="chart-wrap chart-wrap-sm">
+          <canvas id="sectionChart"></canvas>
+          <div class="chart-fallback hidden" id="sectionChartFallback">Charts require Chart.js (unavailable offline).</div>
+        </div>
+      </article>
+
+      <!-- Activity Distribution -->
+      <article class="panel chart-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Weekly Distribution</h2>
+            <p class="panel-sub">Students grouped by problems solved</p>
+          </div>
+        </div>
+        <div class="chart-wrap chart-wrap-sm">
+          <canvas id="distChart"></canvas>
+          <div class="chart-fallback hidden" id="distChartFallback">Charts require Chart.js (unavailable offline).</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Main Students Table Section -->
+    <section class="panel table-panel" id="studentsSection">
+      <!-- Tabs -->
+      <div class="tabs-bar">
+        <div class="tabs" role="tablist" aria-label="Student views">
+          <button class="tab" role="tab" data-tab="overall" type="button">
+            🏅 Overall Leaderboard
+          </button>
+          <button class="tab active" role="tab" data-tab="leaderboard" type="button">
+            CodeChef <span class="tab-count" id="countLeaderboard">0</span>
+          </button>
+          <button class="tab" role="tab" data-tab="top10" type="button">
+            🏆 Top 10 of the Week
+          </button>
+          <button class="tab" role="tab" data-tab="improved" type="button">
+            🔥 Most Improved
+          </button>
+          <button class="tab" role="tab" data-tab="inactive" type="button">
+            ⚠️ Zero New Solves <span class="tab-count warn" id="countInactive">0</span>
+          </button>
+          <button class="tab" role="tab" data-tab="pinned" type="button">
+            ★ Watchlist <span class="tab-count" id="countPinned">0</span>
+          </button>
+          <button class="tab" role="tab" data-tab="compare" type="button">
+            Compare <span class="tab-count" id="countCompare">0</span>
+          </button>
+        </div>
+
+        <div class="tab-actions" id="inactiveActions">
+          <button id="copyRollsBtn" class="btn btn-secondary btn-sm" type="button" title="Copy roll numbers of inactive students">
+            Copy Roll Nos
+          </button>
+          <button id="copyMessageBtn" class="btn btn-secondary btn-sm" type="button" title="Copy ready-to-paste WhatsApp/email reminder">
+            Copy Reminder
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Toolbar (shown on list tabs) -->
+      <div class="toolbar" id="tableToolbar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search roll number, name, email, or handle…" autocomplete="off" />
+        </div>
+
+        <div class="filter-group">
+          <select id="sectionFilter" class="select-input" aria-label="Filter by section">
+            <option value="ALL">All Sections</option>
+          </select>
+
+          <div class="chip-row" id="statusChips" aria-label="Status filter">
+            <button type="button" class="chip active" data-status="all">All</button>
+            <button type="button" class="chip" data-status="active">Active</button>
+            <button type="button" class="chip" data-status="goal">Goal Met</button>
+            <button type="button" class="chip" data-status="zero">Zero This Week</button>
+            <button type="button" class="chip" data-status="inactive2">Inactive 2+w</button>
+            <button type="button" class="chip" data-status="missing">No Handle</button>
+            <button type="button" class="chip" data-status="error">Sync Issue</button>
+          </div>
+        </div>
+
+        <div class="toolbar-meta">
+          <span id="showingCount">Showing 0 students</span>
+          <button id="clearFiltersBtn" class="btn-link hidden" type="button">Clear filters</button>
+        </div>
+      </div>
+
+      <!-- Overall Multi-Leaderboard Panel -->
+      <div id="overallPanel" class="overall-panel hidden">
+        <div class="overall-top">
+          <div>
+            <h3 class="overall-heading">Overall Combined Leaderboard</h3>
+            <p class="panel-sub" id="overallWeightSummary">
+              Weighted formula: Contest 35% · Quizzes 25% · CodeChef 20% · Practice 20%
+            </p>
+          </div>
+          <div class="overall-actions">
+            <button id="toggleWeightsBtn" class="btn btn-secondary btn-sm" type="button">⚙ Weights / Max</button>
+            <button id="dlScoresTplBtn" class="btn btn-secondary btn-sm" type="button" title="Download pre-filled CSV with all student roll numbers">CSV Template</button>
+            <button id="importScoresBtn" class="btn btn-secondary btn-sm" type="button" title="Import Contest, Quizzes & Practice CSV/JSON">Import Scores</button>
+            <input id="scoresFileInput" type="file" accept=".csv,.json" hidden />
+            <button id="exportScoresJsonBtn" class="btn btn-primary btn-sm" type="button" title="Download data/scores.json to save permanently in repo">Save scores.json</button>
+          </div>
+        </div>
+
+        <!-- Weight Legend Pills -->
+        <div class="weight-bar" aria-label="Weight breakdown">
+          <div class="weight-seg contest" id="wsContest" style="width:35%">Contest 35%</div>
+          <div class="weight-seg quizzes" id="wsQuizzes" style="width:25%">Quizzes 25%</div>
+          <div class="weight-seg codechef" id="wsCodechef" style="width:20%">CodeChef 20%</div>
+          <div class="weight-seg practice" id="wsPractice" style="width:20%">Practice 20%</div>
+        </div>
+
+        <!-- Collapsible Weights & Max Scores Editor -->
+        <div id="weightsEditor" class="weights-editor hidden">
+          <div class="weights-grid">
+            <div class="we-col">
+              <label>Contest Weight (%)</label>
+              <input id="wContest" type="number" min="0" max="100" step="1" />
+              <label class="sub-lbl">Max Score (0 = auto)</label>
+              <input id="mContest" type="number" min="0" step="any" />
+            </div>
+            <div class="we-col">
+              <label>Quizzes Weight (%)</label>
+              <input id="wQuizzes" type="number" min="0" max="100" step="1" />
+              <label class="sub-lbl">Max Score (0 = auto)</label>
+              <input id="mQuizzes" type="number" min="0" step="any" />
+            </div>
+            <div class="we-col">
+              <label>CodeChef Weight (%)</label>
+              <input id="wCodechef" type="number" min="0" max="100" step="1" />
+              <label class="sub-lbl">Max Solved (0 = auto)</label>
+              <input id="mCodechef" type="number" min="0" step="any" />
+            </div>
+            <div class="we-col">
+              <label>Practice Weight (%)</label>
+              <input id="wPractice" type="number" min="0" max="100" step="1" />
+              <label class="sub-lbl">Max Score (0 = auto)</label>
+              <input id="mPractice" type="number" min="0" step="any" />
+            </div>
+          </div>
+          <div class="weights-footer">
+            <span id="weightTotalStatus" class="weight-status">Total Weight: 100%</span>
+            <div class="weights-btns">
+              <button id="resetWeightsBtn" class="btn btn-ghost btn-sm" type="button">Reset Defaults</button>
+              <button id="applyWeightsBtn" class="btn btn-primary btn-sm" type="button">Apply</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="overallEmptyNotice" class="sync-alert hidden">
+          <div class="sync-alert-left">
+            <span>ℹ️</span>
+            <span>Only <strong>CodeChef (20%) &amp; Quizzes (25%)</strong> have live scores right now. Contest (35%) and Practice (20%) scores are pending.</span>
+          </div>
+        </div>
+
+        <!-- Sub-Leaderboard Switcher -->
+        <div class="subboard-bar">
+          <div class="chip-row" id="subboardSwitcher">
+            <button type="button" class="chip active" data-board="overall">🏅 Overall (100%)</button>
+            <button type="button" class="chip" data-board="contest">Contest (35%)</button>
+            <button type="button" class="chip" data-board="quizzes">Quizzes (25%)</button>
+            <button type="button" class="chip" data-board="codechef">CodeChef (20%)</button>
+            <button type="button" class="chip" data-board="practice">Practice (20%)</button>
+            <button type="button" class="chip" data-board="edit">✏️ Enter Scores</button>
+          </div>
+          <div class="search-box overall-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input id="overallSearchInput" type="search" placeholder="Filter by roll no or name…" autocomplete="off" />
+          </div>
+        </div>
+
+        <div id="quizControlsBar" class="quiz-controls hidden">
+          <div class="quiz-controls-left">
+            <label class="control-pill">
+              <span class="control-label">Quiz Day</span>
+              <select id="quizDaySelect" aria-label="Select quiz day">
+                <option value="ALL">All Days Combined</option>
+              </select>
+            </label>
+            <label class="quiz-guest-toggle">
+              <input id="quizIncludeGuests" type="checkbox" checked />
+              <span>Include extra / guest participants</span>
+            </label>
+          </div>
+          <span class="panel-sub" id="quizSummaryMeta"></span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table compact-table" id="overallTable">
+            <thead id="overallTableHead"></thead>
+            <tbody id="overallTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Compare View Panel -->
+      <div id="comparePanel" class="compare-panel hidden">
+        <div class="compare-empty" id="compareEmpty">
+          <p>Select up to <strong>3 students</strong> using the checkboxes in the leaderboard to compare their weekly progress side by side.</p>
+          <button id="backToLeaderboardBtn" class="btn btn-secondary btn-sm" type="button">Go to Leaderboard</button>
+        </div>
+        <div id="compareContent" class="hidden">
+          <div class="compare-header">
+            <div id="compareSelectedPills" class="compare-pills"></div>
+            <button id="clearCompareBtn" class="btn btn-ghost btn-sm" type="button">Clear selection</button>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="compareChart"></canvas>
+            <div class="chart-fallback hidden" id="compareChartFallback">Charts require Chart.js (unavailable offline).</div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table compact-table" id="compareTable"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Table -->
+      <div class="table-scroll" id="tableWrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="col-check no-print" title="Select up to 3 to compare">Cmp</th>
+              <th class="col-pin no-print" title="Pin to watchlist">★</th>
+              <th class="sortable" data-sort="rank">Rank <span class="sort-ind"></span></th>
+              <th class="sortable" data-sort="name">Student <span class="sort-ind"></span></th>
+              <th class="sortable" data-sort="section">Sec <span class="sort-ind"></span></th>
+              <th class="sortable num" data-sort="total">Total Solved <span class="sort-ind"></span></th>
+              <th class="sortable num" data-sort="delta">Weekly <span class="sort-ind"></span></th>
+              <th class="sortable num" data-sort="xp">XP / Level <span class="sort-ind"></span></th>
+              <th class="sortable num" data-sort="streak">Streak <span class="sort-ind"></span></th>
+              <th>Status</th>
+              <th class="no-print">Profile</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">🔍</div>
+        <h3 id="emptyTitle">No matching students</h3>
+        <p id="emptySub">Try changing your search query, section filter, or status chip.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Data stored as static JSON snapshots (<code>data/history.json</code>) — zero database required.</span>
+      <span id="footerInfo">Preferences, watchlist, and mentor notes are saved locally in your browser.</span>
+    </footer>
+  </div>
+
+  <!-- Student Detail Modal -->
+  <div id="studentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">
+            <span id="modalRoll" class="mono-badge"></span>
+            <span id="modalSection" class="sec-badge"></span>
+            <span id="modalSyncPill"></span>
+          </div>
+          <h2 id="modalName">Student Name</h2>
+          <div id="modalEmail" class="modal-email"></div>
+          <a id="modalHandleLink" href="#" target="_blank" rel="noopener noreferrer" class="handle-link"></a>
+        </div>
+        <div class="modal-head-actions">
+          <button id="modalPinBtn" class="btn btn-secondary btn-sm" type="button">★ Pin</button>
+          <button id="closeModalBtn" class="btn-icon" type="button" aria-label="Close modal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="modalErrorBox" class="sync-alert modal-alert hidden"></div>
+
+      <div class="modal-kpis">
+        <div class="mkpi"><span>Rank</span><strong id="mkRank">—</strong><small id="mkRankChange"></small></div>
+        <div class="mkpi"><span>Total Solved</span><strong id="mkTotal">0</strong><small id="mkMilestone"></small></div>
+        <div class="mkpi"><span>This Week</span><strong id="mkDelta">+0</strong><small id="mkGoalStatus"></small></div>
+        <div class="mkpi"><span>Active Streak</span><strong id="mkStreak">0w</strong><small id="mkConsistency">0% active</small></div>
+        <div class="mkpi"><span>Best Week</span><strong id="mkBest">+0</strong><small id="mkAvg">Avg 0/w</small></div>
+      </div>
+
+      <div class="xp-card" id="modalXpCard">
+        <div class="xp-card-top">
+          <div class="xp-card-title">
+            <span class="lv-badge" id="mxLevelBadge">Lv. 1</span>
+            <strong id="mxTitle">Novice</strong>
+            <span class="xp-total-pill" id="mxTotalXp">0 XP</span>
+          </div>
+          <span class="xp-next-label" id="mxNextLabel">0 / 150 XP to Lv. 2</span>
+        </div>
+        <div class="xp-bar"><div class="xp-bar-fill" id="mxBarFill"></div></div>
+        <div class="xp-breakdown" id="mxBreakdown"></div>
+      </div>
+
+      <div class="modal-pillars" id="modalPillars"></div>
+
+      <div class="modal-section">
+        <div class="panel-header compact">
+          <h3>Progress History</h3>
+          <div class="segmented" id="modalChartToggle">
+            <button type="button" class="seg-btn active" data-mode="total">Cumulative</button>
+            <button type="button" class="seg-btn" data-mode="delta">Weekly</button>
+          </div>
+        </div>
+        <div class="chart-wrap chart-wrap-modal">
+          <canvas id="studentChart"></canvas>
+          <div class="chart-fallback hidden" id="studentChartFallback">Charts require Chart.js (unavailable offline).</div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="panel-header compact">
+          <div>
+            <h3>Solved Problems <span class="muted-tag">(score 100 / AC only — partial excluded)</span></h3>
+            <p class="panel-sub" id="modalProblemsMeta">Loading solved problems…</p>
+          </div>
+          <div class="modal-prob-actions">
+            <div class="segmented" id="modalProbFilter">
+              <button type="button" class="seg-btn active" data-mode="all">100 / AC</button>
+              <button type="button" class="seg-btn" data-mode="100">Score 100</button>
+            </div>
+            <button id="copyProblemsBtn" class="btn btn-secondary btn-sm" type="button" title="Copy solved problem codes">
+              Copy List
+            </button>
+          </div>
+        </div>
+        <div class="modal-prob-search">
+          <input id="modalProbSearch" type="search" placeholder="Filter problems by code or language (e.g. FLOW, SESO, C)…" autocomplete="off" />
+        </div>
+        <div class="table-scroll modal-problems-scroll">
+          <table class="data-table compact-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Problem</th>
+                <th>Score</th>
+                <th>Lang</th>
+                <th>Solved At</th>
+                <th>Solution</th>
+              </tr>
+            </thead>
+            <tbody id="modalProblemsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-grid" id="modalBottomGrid">
+        <div class="modal-section">
+          <h3>Week-by-Week Breakdown</h3>
+          <div class="table-scroll modal-history-scroll">
+            <table class="data-table compact-table">
+              <thead>
+                <tr><th>Week</th><th class="num">Total</th><th class="num">Delta</th></tr>
+              </thead>
+              <tbody id="modalHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="modal-section" id="mentorNoteSection">
+          <h3>Mentor Note <span class="muted-tag">(saved locally)</span></h3>
+          <textarea id="modalNote" rows="5" placeholder="Add follow-up notes, strengths, or action items for this student…"></textarea>
+          <div class="note-actions">
+            <span id="noteSavedStatus" class="note-saved"></span>
+            <button id="saveNoteBtn" class="btn btn-primary btn-sm" type="button">Save Note</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- XP Rules Modal -->
+  <div id="xpRulesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="xpRulesTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="xpRulesTitle">⚡ XP Points &amp; Levels</h2>
+          <p class="panel-sub">Only verified 100-score / AC problems count — zero XP for partial attempts.</p>
+        </div>
+        <button id="closeXpModalBtn" class="btn-icon" type="button" aria-label="Close XP rules">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="xp-rules-grid">
+        <div class="xp-rule"><strong>+10 XP</strong><span>Per solved problem (100% / AC only)</span></div>
+        <div class="xp-rule"><strong>+5 XP</strong><span>Bonus per new solve in latest sync</span></div>
+        <div class="xp-rule"><strong>+25 XP</strong><span>Per active streak sync (when streak ≥ 2)</span></div>
+        <div class="xp-rule"><strong>+50 XP</strong><span>Bonus for hitting your weekly/sync goal</span></div>
+        <div class="xp-rule"><strong>+50 / +100 / +200 / +300 XP</strong><span>Milestones at 25 / 50 / 100 / 150 solved</span></div>
+      </div>
+
+      <h3 class="xp-levels-heading">Level Tiers</h3>
+      <div class="xp-tiers" id="xpTiersList"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Offline-safe JSON fallbacks so index.html works via file:// too -->
+  <script src="data/history.js"></script>
+  <script src="data/scores.js"></script>
+  <script src="data/quizzes.js"></script>
+  <!-- Lightweight CDN libs (graceful fallback built in if offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
