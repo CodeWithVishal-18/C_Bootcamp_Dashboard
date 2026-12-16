@@ -37,7 +37,7 @@
     practice: 100,
   };
 
-  const COMPARE_COLORS = ["#4f46e5", "#0ea5e9", "#10b981"];
+  const COMPARE_COLORS = ["#a855f7", "#22d3ee", "#34d399"];
 
   const XP_LEVELS = [
     { level: 1, title: "Novice", min: 0 },
@@ -101,7 +101,7 @@
     isCustomData: false,
     weekIndex: 0,
     target: loadJSON(STORAGE_KEYS.target, 5),
-    theme: localStorage.getItem(STORAGE_KEYS.theme) || "light",
+    theme: localStorage.getItem(STORAGE_KEYS.theme) || "dark",
     pinned: new Set(loadJSON(STORAGE_KEYS.pinned, [])),
     notes: loadJSON(STORAGE_KEYS.notes, {}),
     compare: [],
@@ -212,15 +212,15 @@
   function getThemeChartColors() {
     const dark = state.theme === "dark";
     return {
-      text: dark ? "#cbd5e1" : "#475569",
-      muted: dark ? "#94a3b8" : "#64748b",
-      grid: dark ? "rgba(148, 163, 184, 0.14)" : "rgba(15, 23, 42, 0.08)",
-      primary: dark ? "#818cf8" : "#4f46e5",
-      primaryFill: dark ? "rgba(129, 140, 248, 0.18)" : "rgba(79, 70, 229, 0.12)",
-      accent: dark ? "#38bdf8" : "#0ea5e9",
-      success: dark ? "#34d399" : "#059669",
-      warning: dark ? "#fbbf24" : "#d97706",
-      danger: dark ? "#f87171" : "#dc2626",
+      text: dark ? "#e2e8f0" : "#1e1b4b",
+      muted: dark ? "#a5b4fc" : "#64748b",
+      grid: dark ? "rgba(167, 139, 250, 0.14)" : "rgba(109, 40, 217, 0.08)",
+      primary: dark ? "#a855f7" : "#7c3aed",
+      primaryFill: dark ? "rgba(168, 85, 247, 0.22)" : "rgba(124, 58, 237, 0.14)",
+      accent: dark ? "#22d3ee" : "#06b6d4",
+      success: dark ? "#34d399" : "#10b981",
+      warning: dark ? "#fbbf24" : "#f59e0b",
+      danger: dark ? "#fb7185" : "#e11d48",
     };
   }
 
