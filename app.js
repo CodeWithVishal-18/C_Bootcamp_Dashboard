@@ -15,7 +15,7 @@
   });
 
   const STORAGE_KEYS = {
-    theme: "cb_theme_v1",
+    theme: "cb_theme_v2",
     target: "cb_weekly_target_v1",
     pinned: "cb_pinned_rolls_v1",
     notes: "cb_mentor_notes_v1",
@@ -101,7 +101,7 @@
     isCustomData: false,
     weekIndex: 0,
     target: loadJSON(STORAGE_KEYS.target, 5),
-    theme: localStorage.getItem(STORAGE_KEYS.theme) || "dark",
+    theme: localStorage.getItem(STORAGE_KEYS.theme) || "light",
     pinned: new Set(loadJSON(STORAGE_KEYS.pinned, [])),
     notes: loadJSON(STORAGE_KEYS.notes, {}),
     compare: [],
