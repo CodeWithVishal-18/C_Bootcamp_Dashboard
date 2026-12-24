@@ -1,6 +1,6 @@
 // Auto-generated fallback so index.html works via file:// without CORS errors.
 window.BOOTCAMP_QUIZZES = {
-  "updatedAt": "2026-12-24T00:35:42+05:30",
+  "updatedAt": "2026-12-24T09:46:33+05:30",
   "totalQuizzes": 8,
   "totalPossible": 215,
   "quizzes": [
@@ -2286,9 +2286,9 @@ window.BOOTCAMP_QUIZZES = {
         },
         {
           "rank": 14,
-          "rollNo": null,
-          "name": "POLIMERA RISHITHA",
-          "isRoster": false,
+          "rollNo": "2503A52619",
+          "name": "G.Krushitha Reddy",
+          "isRoster": true,
           "correct": 28,
           "total": 39,
           "accuracy": 72.0,
@@ -4019,6 +4019,85 @@ window.BOOTCAMP_QUIZZES = {
       "rank": 8
     },
     {
+      "rollNo": "2503A52619",
+      "name": "G.Krushitha Reddy",
+      "isRoster": true,
+      "attended": 8,
+      "totalCorrect": 158,
+      "totalPossible": 215,
+      "overallPct": 73.5,
+      "avgAccuracy": 73.5,
+      "totalScore": 141760,
+      "totalTimeSec": 2619,
+      "byQuiz": {
+        "q1_2026-12-14": {
+          "correct": 15,
+          "total": 20,
+          "accuracy": 75.0,
+          "score": 12450,
+          "rank": 21,
+          "time": "00:04:58"
+        },
+        "q2_2026-12-15": {
+          "correct": 11,
+          "total": 19,
+          "accuracy": 58.0,
+          "score": 8340,
+          "rank": 17,
+          "time": "00:05:47"
+        },
+        "q3_2026-12-16": {
+          "correct": 19,
+          "total": 21,
+          "accuracy": 90.0,
+          "score": 16960,
+          "rank": 4,
+          "time": "00:03:20"
+        },
+        "q4_2026-12-17": {
+          "correct": 18,
+          "total": 29,
+          "accuracy": 62.0,
+          "score": 16900,
+          "rank": 23,
+          "time": "00:04:03"
+        },
+        "q5_2026-12-18": {
+          "correct": 22,
+          "total": 29,
+          "accuracy": 76.0,
+          "score": 19340,
+          "rank": 15,
+          "time": "00:05:20"
+        },
+        "q6_2026-12-21": {
+          "correct": 28,
+          "total": 39,
+          "accuracy": 72.0,
+          "score": 25490,
+          "rank": 14,
+          "time": "00:09:16"
+        },
+        "q7_2026-12-22": {
+          "correct": 20,
+          "total": 29,
+          "accuracy": 69.0,
+          "score": 17400,
+          "rank": 17,
+          "time": "00:07:12"
+        },
+        "q8_2026-12-23": {
+          "correct": 25,
+          "total": 29,
+          "accuracy": 86.0,
+          "score": 24880,
+          "rank": 8,
+          "time": "00:03:43"
+        }
+      },
+      "rank": 9
+    },
+    {
       "rollNo": "2503A52298",
       "name": "ILI SRINIDHI",
       "isRoster": true,
@@ -4095,7 +4174,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:04:12"
         }
       },
-      "rank": 9
+      "rank": 10
     },
     {
       "rollNo": "2503A52869",
@@ -4166,7 +4245,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:03:46"
         }
       },
-      "rank": 10
+      "rank": 11
     },
     {
       "rollNo": "2503A52291",
@@ -4237,7 +4316,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:04:44"
         }
       },
-      "rank": 11
+      "rank": 12
     },
     {
       "rollNo": "2503A52027",
@@ -4316,7 +4395,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:03:17"
         }
       },
-      "rank": 12
+      "rank": 13
     },
     {
       "rollNo": "2503A51698",
@@ -4387,7 +4466,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:05:04"
         }
       },
-      "rank": 13
+      "rank": 14
     },
     {
       "rollNo": "2503A52856",
@@ -4466,7 +4545,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:06:36"
         }
       },
-      "rank": 14
+      "rank": 15
     },
     {
       "rollNo": "2503A52348",
@@ -4545,7 +4624,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:05:57"
         }
       },
-      "rank": 15
+      "rank": 16
     },
     {
       "rollNo": "2503A53036",
@@ -4624,7 +4703,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:03:58"
         }
       },
-      "rank": 16
+      "rank": 17
     },
     {
       "rollNo": "2503A52618",
@@ -4695,7 +4774,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:04:08"
         }
       },
-      "rank": 17
+      "rank": 18
     },
     {
       "rollNo": "2503A52307",
@@ -4766,7 +4845,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:04:21"
         }
       },
-      "rank": 18
+      "rank": 19
     },
     {
       "rollNo": "2503A52612",
@@ -4845,7 +4924,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:04:44"
         }
       },
-      "rank": 19
+      "rank": 20
     },
     {
       "rollNo": "2503A52791",
@@ -4914,77 +4993,6 @@ window.BOOTCAMP_QUIZZES = {
           "score": 23820,
           "rank": 10,
           "time": "00:04:53"
-        }
-      },
-      "rank": 20
-    },
-    {
-      "rollNo": "2503A52619",
-      "name": "G.Krushitha Reddy",
-      "isRoster": true,
-      "attended": 7,
-      "totalCorrect": 130,
-      "totalPossible": 215,
-      "overallPct": 60.5,
-      "avgAccuracy": 73.7,
-      "totalScore": 116270,
-      "totalTimeSec": 2063,
-      "byQuiz": {
-        "q1_2026-12-14": {
-          "correct": 15,
-          "total": 20,
-          "accuracy": 75.0,
-          "score": 12450,
-          "rank": 21,
-          "time": "00:04:58"
-        },
-        "q2_2026-12-15": {
-          "correct": 11,
-          "total": 19,
-          "accuracy": 58.0,
-          "score": 8340,
-          "rank": 17,
-          "time": "00:05:47"
-        },
-        "q3_2026-12-16": {
-          "correct": 19,
-          "total": 21,
-          "accuracy": 90.0,
-          "score": 16960,
-          "rank": 4,
-          "time": "00:03:20"
-        },
-        "q4_2026-12-17": {
-          "correct": 18,
-          "total": 29,
-          "accuracy": 62.0,
-          "score": 16900,
-          "rank": 23,
-          "time": "00:04:03"
-        },
-        "q5_2026-12-18": {
-          "correct": 22,
-          "total": 29,
-          "accuracy": 76.0,
-          "score": 19340,
-          "rank": 15,
-          "time": "00:05:20"
-        },
-        "q7_2026-12-22": {
-          "correct": 20,
-          "total": 29,
-          "accuracy": 69.0,
-          "score": 17400,
-          "rank": 17,
-          "time": "00:07:12"
-        },
-        "q8_2026-12-23": {
-          "correct": 25,
-          "total": 29,
-          "accuracy": 86.0,
-          "score": 24880,
-          "rank": 8,
-          "time": "00:03:43"
         }
       },
       "rank": 21
@@ -6297,29 +6305,6 @@ window.BOOTCAMP_QUIZZES = {
     },
     {
       "rollNo": null,
-      "name": "POLIMERA RISHITHA",
-      "isRoster": false,
-      "attended": 1,
-      "totalCorrect": 28,
-      "totalPossible": 215,
-      "overallPct": 13.0,
-      "avgAccuracy": 72.0,
-      "totalScore": 25490,
-      "totalTimeSec": 556,
-      "byQuiz": {
-        "q6_2026-12-21": {
-          "correct": 28,
-          "total": 39,
-          "accuracy": 72.0,
-          "score": 25490,
-          "rank": 14,
-          "time": "00:09:16"
-        }
-      },
-      "rank": 44
-    },
-    {
-      "rollNo": null,
       "name": "Niharika",
       "isRoster": false,
       "attended": 1,
@@ -6339,7 +6324,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:11:51"
         }
       },
-      "rank": 45
+      "rank": 44
     },
     {
       "rollNo": null,
@@ -6370,7 +6355,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:04:13"
         }
       },
-      "rank": 46
+      "rank": 45
     },
     {
       "rollNo": "2503A52920",
@@ -6401,7 +6386,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:05:35"
         }
       },
-      "rank": 47
+      "rank": 46
     },
     {
       "rollNo": "2503A51544",
@@ -6424,7 +6409,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:04:01"
         }
       },
-      "rank": 48
+      "rank": 47
     },
     {
       "rollNo": null,
@@ -6447,7 +6432,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:05:22"
         }
       },
-      "rank": 49
+      "rank": 48
     },
     {
       "rollNo": "2503A51510",
@@ -6470,7 +6455,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:04:45"
         }
       },
-      "rank": 50
+      "rank": 49
     },
     {
       "rollNo": "2503A52919",
@@ -6493,7 +6478,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:05:48"
         }
       },
-      "rank": 51
+      "rank": 50
     },
     {
       "rollNo": null,
@@ -6516,7 +6501,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:06:09"
         }
       },
-      "rank": 52
+      "rank": 51
     },
     {
       "rollNo": "2503A52906",
@@ -6539,7 +6524,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:03:37"
         }
       },
-      "rank": 53
+      "rank": 52
     },
     {
       "rollNo": null,
@@ -6562,7 +6547,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:06:16"
         }
       },
-      "rank": 54
+      "rank": 53
     },
     {
       "rollNo": null,
@@ -6585,7 +6570,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:06:16"
         }
       },
-      "rank": 55
+      "rank": 54
     },
     {
       "rollNo": null,
@@ -6616,7 +6601,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:00:41"
         }
       },
-      "rank": 56
+      "rank": 55
     },
     {
       "rollNo": null,
@@ -6639,7 +6624,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:00:00"
         }
       },
-      "rank": 57
+      "rank": 56
     }
   ]
 };

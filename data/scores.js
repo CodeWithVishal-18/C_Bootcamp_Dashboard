@@ -1,6 +1,6 @@
 // Auto-generated fallback so index.html works via file:// without CORS errors.
 window.BOOTCAMP_SCORES = {
-  "updatedAt": "2026-12-24T00:35:42+05:30",
+  "updatedAt": "2026-12-24T09:46:33+05:30",
   "weights": {
     "contest": 35,
     "quizzes": 25,
@@ -51,7 +51,7 @@ window.BOOTCAMP_SCORES = {
     },
     "2503A52619": {
       "contest": null,
-      "quizzes": 130,
+      "quizzes": 158,
       "practice": null
     },
     "2503A52291": {

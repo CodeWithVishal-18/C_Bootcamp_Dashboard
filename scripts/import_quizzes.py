@@ -57,6 +57,7 @@ EXACT_ALIASES: Dict[str, str] = {
     "krushitha": "2503A52619",
     "ganta reddy": "2503A52619",
     "ganta krushitha reddy": "2503A52619",
+    "polimera rishitha": "2503A52619",
     # G.Tejaswini
     "gaddamidi tejaswini": "2503A52291",
     # Soma Likith
