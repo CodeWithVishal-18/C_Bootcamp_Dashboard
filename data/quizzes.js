@@ -1,8 +1,8 @@
 // Auto-generated fallback so index.html works via file:// without CORS errors.
 window.BOOTCAMP_QUIZZES = {
-  "updatedAt": "2026-12-24T09:46:33+05:30",
-  "totalQuizzes": 8,
-  "totalPossible": 215,
+  "updatedAt": "2026-12-24T22:24:46+05:30",
+  "totalQuizzes": 9,
+  "totalPossible": 245,
   "quizzes": [
     {
       "id": "q1_2026-12-14",
@@ -3383,6 +3383,401 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:06:15"
         }
       ]
+    },
+    {
+      "id": "q9_2026-12-24",
+      "date": "2026-12-24",
+      "label": "24 Dec",
+      "startedAt": "Thu 24 Dec 2026,02:57 PM",
+      "totalQuestions": 30,
+      "participants": 35,
+      "results": [
+        {
+          "rank": 1,
+          "rollNo": "2503A52619",
+          "name": "G.Krushitha Reddy",
+          "isRoster": true,
+          "correct": 27,
+          "total": 30,
+          "accuracy": 90.0,
+          "score": 26500,
+          "time": "00:05:23"
+        },
+        {
+          "rank": 2,
+          "rollNo": "2503A51193",
+          "name": "Nida Noorin",
+          "isRoster": true,
+          "correct": 27,
+          "total": 30,
+          "accuracy": 90.0,
+          "score": 25990,
+          "time": "00:05:31"
+        },
+        {
+          "rank": 3,
+          "rollNo": "2503A51309",
+          "name": "Bachu Tharuni sai",
+          "isRoster": true,
+          "correct": 27,
+          "total": 30,
+          "accuracy": 90.0,
+          "score": 25250,
+          "time": "00:05:03"
+        },
+        {
+          "rank": 4,
+          "rollNo": "2503A52869",
+          "name": "Pritam Kumar",
+          "isRoster": true,
+          "correct": 27,
+          "total": 30,
+          "accuracy": 90.0,
+          "score": 25200,
+          "time": "00:05:45"
+        },
+        {
+          "rank": 5,
+          "rollNo": "2503A52371",
+          "name": "K.Beebi Fathima",
+          "isRoster": true,
+          "correct": 26,
+          "total": 30,
+          "accuracy": 87.0,
+          "score": 25190,
+          "time": "00:04:33"
+        },
+        {
+          "rank": 6,
+          "rollNo": "2503A53049",
+          "name": "Polisetti Vikas Charan",
+          "isRoster": true,
+          "correct": 26,
+          "total": 30,
+          "accuracy": 87.0,
+          "score": 24950,
+          "time": "00:03:33"
+        },
+        {
+          "rank": 7,
+          "rollNo": "2503A51698",
+          "name": "Nitish Kumar Ishar",
+          "isRoster": true,
+          "correct": 26,
+          "total": 30,
+          "accuracy": 87.0,
+          "score": 22500,
+          "time": "00:07:18"
+        },
+        {
+          "rank": 8,
+          "rollNo": "2503A52291",
+          "name": "G.Tejaswini",
+          "isRoster": true,
+          "correct": 25,
+          "total": 30,
+          "accuracy": 83.0,
+          "score": 24240,
+          "time": "00:05:38"
+        },
+        {
+          "rank": 9,
+          "rollNo": "2503A51518",
+          "name": "A.ShravikaReddy",
+          "isRoster": true,
+          "correct": 25,
+          "total": 30,
+          "accuracy": 83.0,
+          "score": 23550,
+          "time": "00:05:48"
+        },
+        {
+          "rank": 10,
+          "rollNo": "2503A51140",
+          "name": "Mallam Ashwitha",
+          "isRoster": true,
+          "correct": 25,
+          "total": 30,
+          "accuracy": 83.0,
+          "score": 22990,
+          "time": "00:05:36"
+        },
+        {
+          "rank": 10,
+          "rollNo": "2503A51208",
+          "name": "Chittem. Yogi",
+          "isRoster": true,
+          "correct": 25,
+          "total": 30,
+          "accuracy": 83.0,
+          "score": 22990,
+          "time": "00:06:00"
+        },
+        {
+          "rank": 12,
+          "rollNo": "2503A51532",
+          "name": "Podari Deekshitha",
+          "isRoster": true,
+          "correct": 24,
+          "total": 30,
+          "accuracy": 80.0,
+          "score": 23180,
+          "time": "00:05:06"
+        },
+        {
+          "rank": 13,
+          "rollNo": "2503A52307",
+          "name": "VOLETI SPOORTHI",
+          "isRoster": true,
+          "correct": 24,
+          "total": 30,
+          "accuracy": 80.0,
+          "score": 21530,
+          "time": "00:05:40"
+        },
+        {
+          "rank": 14,
+          "rollNo": "2503A52856",
+          "name": "P.Vaishnavi",
+          "isRoster": true,
+          "correct": 24,
+          "total": 30,
+          "accuracy": 80.0,
+          "score": 20600,
+          "time": "00:07:28"
+        },
+        {
+          "rank": 15,
+          "rollNo": "2503A52088",
+          "name": "MADIREDDY SAI CHARAN",
+          "isRoster": true,
+          "correct": 23,
+          "total": 30,
+          "accuracy": 77.0,
+          "score": 22760,
+          "time": "00:06:13"
+        },
+        {
+          "rank": 16,
+          "rollNo": "2503A52209",
+          "name": "Mohammad Sameer",
+          "isRoster": true,
+          "correct": 23,
+          "total": 30,
+          "accuracy": 77.0,
+          "score": 21600,
+          "time": "00:04:24"
+        },
+        {
+          "rank": 17,
+          "rollNo": "2503A52310",
+          "name": "Mohammad afnan ahmed khan",
+          "isRoster": true,
+          "correct": 22,
+          "total": 30,
+          "accuracy": 73.0,
+          "score": 20810,
+          "time": "00:05:49"
+        },
+        {
+          "rank": 18,
+          "rollNo": "2503A51037",
+          "name": "Syed Rehanuddin",
+          "isRoster": true,
+          "correct": 22,
+          "total": 30,
+          "accuracy": 73.0,
+          "score": 20780,
+          "time": "00:05:06"
+        },
+        {
+          "rank": 19,
+          "rollNo": "2503A52164",
+          "name": "Bandari Charanteja",
+          "isRoster": true,
+          "correct": 22,
+          "total": 30,
+          "accuracy": 73.0,
+          "score": 19890,
+          "time": "00:05:58"
+        },
+        {
+          "rank": 20,
+          "rollNo": "2503A52298",
+          "name": "ILI SRINIDHI",
+          "isRoster": true,
+          "correct": 22,
+          "total": 30,
+          "accuracy": 73.0,
+          "score": 18940,
+          "time": "00:06:57"
+        },
+        {
+          "rank": 21,
+          "rollNo": "2503A51365",
+          "name": "SAFA MAHVEEN",
+          "isRoster": true,
+          "correct": 21,
+          "total": 30,
+          "accuracy": 70.0,
+          "score": 20480,
+          "time": "00:05:02"
+        },
+        {
+          "rank": 22,
+          "rollNo": "2503A52222",
+          "name": "Mohammad Arsalaan khan",
+          "isRoster": true,
+          "correct": 21,
+          "total": 30,
+          "accuracy": 70.0,
+          "score": 19890,
+          "time": "00:07:43"
+        },
+        {
+          "rank": 23,
+          "rollNo": "2503A52379",
+          "name": "Sanjana Jajamraju",
+          "isRoster": true,
+          "correct": 21,
+          "total": 30,
+          "accuracy": 70.0,
+          "score": 18670,
+          "time": "00:05:24"
+        },
+        {
+          "rank": 24,
+          "rollNo": "2503A52027",
+          "name": "Ch.Thanmay",
+          "isRoster": true,
+          "correct": 21,
+          "total": 30,
+          "accuracy": 70.0,
+          "score": 18490,
+          "time": "00:05:04"
+        },
+        {
+          "rank": 25,
+          "rollNo": "2503A52618",
+          "name": "ARSHIYA TASNEEM",
+          "isRoster": true,
+          "correct": 21,
+          "total": 30,
+          "accuracy": 70.0,
+          "score": 18440,
+          "time": "00:05:11"
+        },
+        {
+          "rank": 26,
+          "rollNo": "2503A51003",
+          "name": "Soma Likith",
+          "isRoster": true,
+          "correct": 21,
+          "total": 30,
+          "accuracy": 70.0,
+          "score": 18120,
+          "time": "00:06:00"
+        },
+        {
+          "rank": 27,
+          "rollNo": "2503A52348",
+          "name": "GOKA RACHANASRI",
+          "isRoster": true,
+          "correct": 21,
+          "total": 30,
+          "accuracy": 70.0,
+          "score": 18100,
+          "time": "00:06:28"
+        },
+        {
+          "rank": 28,
+          "rollNo": "2503A51117",
+          "name": "G.Amruthavarshini",
+          "isRoster": true,
+          "correct": 20,
+          "total": 30,
+          "accuracy": 67.0,
+          "score": 17580,
+          "time": "00:05:47"
+        },
+        {
+          "rank": 29,
+          "rollNo": "2503A51304",
+          "name": "MOHD MUZAFFAR UDDIN",
+          "isRoster": true,
+          "correct": 20,
+          "total": 30,
+          "accuracy": 67.0,
+          "score": 16790,
+          "time": "00:08:08"
+        },
+        {
+          "rank": 30,
+          "rollNo": null,
+          "name": "REDDABOINA SAI CHARANYA",
+          "isRoster": false,
+          "correct": 19,
+          "total": 30,
+          "accuracy": 63.0,
+          "score": 16690,
+          "time": "00:05:26"
+        },
+        {
+          "rank": 31,
+          "rollNo": "2503A52540",
+          "name": "Mula Siri Chandana",
+          "isRoster": true,
+          "correct": 18,
+          "total": 30,
+          "accuracy": 60.0,
+          "score": 15920,
+          "time": "00:05:29"
+        },
+        {
+          "rank": 32,
+          "rollNo": "2503A52352",
+          "name": "SANGA ANUSHA",
+          "isRoster": true,
+          "correct": 17,
+          "total": 30,
+          "accuracy": 57.0,
+          "score": 14960,
+          "time": "00:06:18"
+        },
+        {
+          "rank": 33,
+          "rollNo": "2503A52538",
+          "name": "SOMU RAJKUMAR",
+          "isRoster": true,
+          "correct": 17,
+          "total": 30,
+          "accuracy": 57.0,
+          "score": 13360,
+          "time": "00:08:16"
+        },
+        {
+          "rank": 34,
+          "rollNo": "2503A52791",
+          "name": "AASRITHA MARTHA",
+          "isRoster": true,
+          "correct": 16,
+          "total": 30,
+          "accuracy": 53.0,
+          "score": 14200,
+          "time": "00:05:04"
+        },
+        {
+          "rank": 35,
+          "rollNo": "2503A54028",
+          "name": "PERKARI HIMANK RAO",
+          "isRoster": true,
+          "correct": 16,
+          "total": 30,
+          "accuracy": 53.0,
+          "score": 13840,
+          "time": "00:04:59"
+        }
+      ]
     }
   ],
   "students": [
@@ -3390,13 +3785,13 @@ window.BOOTCAMP_QUIZZES = {
       "rollNo": "2503A51140",
       "name": "Mallam Ashwitha",
       "isRoster": true,
-      "attended": 8,
-      "totalCorrect": 181,
-      "totalPossible": 215,
-      "overallPct": 84.2,
-      "avgAccuracy": 83.9,
-      "totalScore": 167260,
-      "totalTimeSec": 2575,
+      "attended": 9,
+      "totalCorrect": 206,
+      "totalPossible": 245,
+      "overallPct": 84.1,
+      "avgAccuracy": 83.8,
+      "totalScore": 190250,
+      "totalTimeSec": 2911,
       "byQuiz": {
         "q1_2026-12-14": {
           "correct": 18,
@@ -3461,6 +3856,14 @@ window.BOOTCAMP_QUIZZES = {
           "score": 28280,
           "rank": 3,
           "time": "00:03:32"
+        },
+        "q9_2026-12-24": {
+          "correct": 25,
+          "total": 30,
+          "accuracy": 83.0,
+          "score": 22990,
+          "rank": 10,
+          "time": "00:05:36"
         }
       },
       "rank": 1
@@ -3469,13 +3872,13 @@ window.BOOTCAMP_QUIZZES = {
       "rollNo": "2503A51532",
       "name": "Podari Deekshitha",
       "isRoster": true,
-      "attended": 8,
-      "totalCorrect": 178,
-      "totalPossible": 215,
-      "overallPct": 82.8,
-      "avgAccuracy": 82.0,
-      "totalScore": 166740,
-      "totalTimeSec": 2464,
+      "attended": 9,
+      "totalCorrect": 202,
+      "totalPossible": 245,
+      "overallPct": 82.4,
+      "avgAccuracy": 81.8,
+      "totalScore": 189920,
+      "totalTimeSec": 2770,
       "byQuiz": {
         "q1_2026-12-14": {
           "correct": 15,
@@ -3540,100 +3943,29 @@ window.BOOTCAMP_QUIZZES = {
           "score": 25510,
           "rank": 5,
           "time": "00:03:04"
+        },
+        "q9_2026-12-24": {
+          "correct": 24,
+          "total": 30,
+          "accuracy": 80.0,
+          "score": 23180,
+          "rank": 12,
+          "time": "00:05:06"
         }
       },
       "rank": 2
     },
     {
-      "rollNo": "2503A51003",
-      "name": "Soma Likith",
-      "isRoster": true,
-      "attended": 8,
-      "totalCorrect": 170,
-      "totalPossible": 215,
-      "overallPct": 79.1,
-      "avgAccuracy": 78.8,
-      "totalScore": 155950,
-      "totalTimeSec": 2271,
-      "byQuiz": {
-        "q1_2026-12-14": {
-          "correct": 18,
-          "total": 20,
-          "accuracy": 90.0,
-          "score": 16770,
-          "rank": 3,
-          "time": "00:03:28"
-        },
-        "q2_2026-12-15": {
-          "correct": 13,
-          "total": 19,
-          "accuracy": 68.0,
-          "score": 10280,
-          "rank": 1,
-          "time": "00:05:16"
-        },
-        "q3_2026-12-16": {
-          "correct": 15,
-          "total": 21,
-          "accuracy": 71.0,
-          "score": 12460,
-          "rank": 23,
-          "time": "00:04:06"
-        },
-        "q4_2026-12-17": {
-          "correct": 20,
-          "total": 29,
-          "accuracy": 69.0,
-          "score": 17680,
-          "rank": 20,
-          "time": "00:04:43"
-        },
-        "q5_2026-12-18": {
-          "correct": 25,
-          "total": 29,
-          "accuracy": 86.0,
-          "score": 23710,
-          "rank": 1,
-          "time": "00:04:42"
-        },
-        "q6_2026-12-21": {
-          "correct": 30,
-          "total": 39,
-          "accuracy": 77.0,
-          "score": 29970,
-          "rank": 7,
-          "time": "00:05:50"
-        },
-        "q7_2026-12-22": {
-          "correct": 24,
-          "total": 29,
-          "accuracy": 83.0,
-          "score": 22020,
-          "rank": 5,
-          "time": "00:05:47"
-        },
-        "q8_2026-12-23": {
-          "correct": 25,
-          "total": 29,
-          "accuracy": 86.0,
-          "score": 23060,
-          "rank": 11,
-          "time": "00:03:59"
-        }
-      },
-      "rank": 3
-    },
-    {
       "rollNo": "2503A51518",
       "name": "A.ShravikaReddy",
       "isRoster": true,
-      "attended": 8,
-      "totalCorrect": 170,
-      "totalPossible": 215,
-      "overallPct": 79.1,
-      "avgAccuracy": 79.4,
-      "totalScore": 149940,
-      "totalTimeSec": 2549,
+      "attended": 9,
+      "totalCorrect": 195,
+      "totalPossible": 245,
+      "overallPct": 79.6,
+      "avgAccuracy": 79.8,
+      "totalScore": 173490,
+      "totalTimeSec": 2897,
       "byQuiz": {
         "q1_2026-12-14": {
           "correct": 16,
@@ -3698,179 +4030,116 @@ window.BOOTCAMP_QUIZZES = {
           "score": 24970,
           "rank": 7,
           "time": "00:03:18"
+        },
+        "q9_2026-12-24": {
+          "correct": 25,
+          "total": 30,
+          "accuracy": 83.0,
+          "score": 23550,
+          "rank": 9,
+          "time": "00:05:48"
         }
       },
-      "rank": 4
+      "rank": 3
     },
     {
-      "rollNo": "2503A52164",
-      "name": "Bandari Charanteja",
+      "rollNo": "2503A51003",
+      "name": "Soma Likith",
       "isRoster": true,
-      "attended": 8,
-      "totalCorrect": 165,
-      "totalPossible": 215,
-      "overallPct": 76.7,
-      "avgAccuracy": 76.9,
-      "totalScore": 145220,
-      "totalTimeSec": 2680,
+      "attended": 9,
+      "totalCorrect": 191,
+      "totalPossible": 245,
+      "overallPct": 78.0,
+      "avgAccuracy": 77.8,
+      "totalScore": 174070,
+      "totalTimeSec": 2631,
       "byQuiz": {
         "q1_2026-12-14": {
-          "correct": 17,
+          "correct": 18,
           "total": 20,
-          "accuracy": 85.0,
-          "score": 13490,
-          "rank": 10,
-          "time": "00:05:21"
+          "accuracy": 90.0,
+          "score": 16770,
+          "rank": 3,
+          "time": "00:03:28"
         },
         "q2_2026-12-15": {
-          "correct": 11,
+          "correct": 13,
           "total": 19,
-          "accuracy": 58.0,
-          "score": 7850,
-          "rank": 20,
-          "time": "00:06:48"
+          "accuracy": 68.0,
+          "score": 10280,
+          "rank": 1,
+          "time": "00:05:16"
         },
         "q3_2026-12-16": {
-          "correct": 20,
+          "correct": 15,
           "total": 21,
-          "accuracy": 95.0,
-          "score": 16660,
-          "rank": 3,
-          "time": "00:04:25"
+          "accuracy": 71.0,
+          "score": 12460,
+          "rank": 23,
+          "time": "00:04:06"
         },
         "q4_2026-12-17": {
           "correct": 20,
           "total": 29,
           "accuracy": 69.0,
-          "score": 17540,
-          "rank": 21,
-          "time": "00:05:26"
+          "score": 17680,
+          "rank": 20,
+          "time": "00:04:43"
         },
         "q5_2026-12-18": {
-          "correct": 21,
+          "correct": 25,
           "total": 29,
-          "accuracy": 72.0,
-          "score": 18420,
-          "rank": 20,
-          "time": "00:05:08"
+          "accuracy": 86.0,
+          "score": 23710,
+          "rank": 1,
+          "time": "00:04:42"
         },
         "q6_2026-12-21": {
-          "correct": 29,
+          "correct": 30,
           "total": 39,
-          "accuracy": 74.0,
-          "score": 27600,
-          "rank": 10,
-          "time": "00:08:16"
+          "accuracy": 77.0,
+          "score": 29970,
+          "rank": 7,
+          "time": "00:05:50"
         },
         "q7_2026-12-22": {
-          "correct": 23,
-          "total": 29,
-          "accuracy": 79.0,
-          "score": 20220,
-          "rank": 8,
-          "time": "00:05:24"
-        },
-        "q8_2026-12-23": {
           "correct": 24,
           "total": 29,
           "accuracy": 83.0,
-          "score": 23440,
-          "rank": 12,
-          "time": "00:03:52"
-        }
-      },
-      "rank": 5
-    },
-    {
-      "rollNo": "2503A51208",
-      "name": "Chittem. Yogi",
-      "isRoster": true,
-      "attended": 8,
-      "totalCorrect": 164,
-      "totalPossible": 215,
-      "overallPct": 76.3,
-      "avgAccuracy": 75.0,
-      "totalScore": 147510,
-      "totalTimeSec": 2718,
-      "byQuiz": {
-        "q1_2026-12-14": {
-          "correct": 14,
-          "total": 20,
-          "accuracy": 70.0,
-          "score": 11220,
-          "rank": 25,
-          "time": "00:04:53"
-        },
-        "q2_2026-12-15": {
-          "correct": 10,
-          "total": 19,
-          "accuracy": 53.0,
-          "score": 7570,
-          "rank": 23,
-          "time": "00:06:09"
-        },
-        "q3_2026-12-16": {
-          "correct": 17,
-          "total": 21,
-          "accuracy": 81.0,
-          "score": 13410,
-          "rank": 15,
-          "time": "00:05:00"
-        },
-        "q4_2026-12-17": {
-          "correct": 22,
-          "total": 29,
-          "accuracy": 76.0,
-          "score": 19220,
-          "rank": 14,
+          "score": 22020,
+          "rank": 5,
           "time": "00:05:47"
         },
-        "q5_2026-12-18": {
-          "correct": 24,
-          "total": 29,
-          "accuracy": 83.0,
-          "score": 24180,
-          "rank": 2,
-          "time": "00:05:17"
-        },
-        "q6_2026-12-21": {
-          "correct": 32,
-          "total": 39,
-          "accuracy": 82.0,
-          "score": 31350,
-          "rank": 2,
-          "time": "00:07:40"
-        },
-        "q7_2026-12-22": {
-          "correct": 22,
-          "total": 29,
-          "accuracy": 76.0,
-          "score": 19790,
-          "rank": 9,
-          "time": "00:05:51"
-        },
         "q8_2026-12-23": {
-          "correct": 23,
+          "correct": 25,
           "total": 29,
-          "accuracy": 79.0,
-          "score": 20770,
-          "rank": 19,
-          "time": "00:04:41"
+          "accuracy": 86.0,
+          "score": 23060,
+          "rank": 11,
+          "time": "00:03:59"
+        },
+        "q9_2026-12-24": {
+          "correct": 21,
+          "total": 30,
+          "accuracy": 70.0,
+          "score": 18120,
+          "rank": 26,
+          "time": "00:06:00"
         }
       },
-      "rank": 6
+      "rank": 4
     },
     {
       "rollNo": "2503A51193",
       "name": "Nida Noorin",
       "isRoster": true,
-      "attended": 8,
-      "totalCorrect": 164,
-      "totalPossible": 215,
-      "overallPct": 76.3,
-      "avgAccuracy": 75.2,
-      "totalScore": 145400,
-      "totalTimeSec": 3173,
+      "attended": 9,
+      "totalCorrect": 191,
+      "totalPossible": 245,
+      "overallPct": 78.0,
+      "avgAccuracy": 76.9,
+      "totalScore": 171390,
+      "totalTimeSec": 3504,
       "byQuiz": {
         "q1_2026-12-14": {
           "correct": 16,
@@ -3935,21 +4204,116 @@ window.BOOTCAMP_QUIZZES = {
           "score": 25360,
           "rank": 6,
           "time": "00:04:51"
+        },
+        "q9_2026-12-24": {
+          "correct": 27,
+          "total": 30,
+          "accuracy": 90.0,
+          "score": 25990,
+          "rank": 2,
+          "time": "00:05:31"
         }
       },
-      "rank": 7
+      "rank": 5
+    },
+    {
+      "rollNo": "2503A51208",
+      "name": "Chittem. Yogi",
+      "isRoster": true,
+      "attended": 9,
+      "totalCorrect": 189,
+      "totalPossible": 245,
+      "overallPct": 77.1,
+      "avgAccuracy": 75.9,
+      "totalScore": 170500,
+      "totalTimeSec": 3078,
+      "byQuiz": {
+        "q1_2026-12-14": {
+          "correct": 14,
+          "total": 20,
+          "accuracy": 70.0,
+          "score": 11220,
+          "rank": 25,
+          "time": "00:04:53"
+        },
+        "q2_2026-12-15": {
+          "correct": 10,
+          "total": 19,
+          "accuracy": 53.0,
+          "score": 7570,
+          "rank": 23,
+          "time": "00:06:09"
+        },
+        "q3_2026-12-16": {
+          "correct": 17,
+          "total": 21,
+          "accuracy": 81.0,
+          "score": 13410,
+          "rank": 15,
+          "time": "00:05:00"
+        },
+        "q4_2026-12-17": {
+          "correct": 22,
+          "total": 29,
+          "accuracy": 76.0,
+          "score": 19220,
+          "rank": 14,
+          "time": "00:05:47"
+        },
+        "q5_2026-12-18": {
+          "correct": 24,
+          "total": 29,
+          "accuracy": 83.0,
+          "score": 24180,
+          "rank": 2,
+          "time": "00:05:17"
+        },
+        "q6_2026-12-21": {
+          "correct": 32,
+          "total": 39,
+          "accuracy": 82.0,
+          "score": 31350,
+          "rank": 2,
+          "time": "00:07:40"
+        },
+        "q7_2026-12-22": {
+          "correct": 22,
+          "total": 29,
+          "accuracy": 76.0,
+          "score": 19790,
+          "rank": 9,
+          "time": "00:05:51"
+        },
+        "q8_2026-12-23": {
+          "correct": 23,
+          "total": 29,
+          "accuracy": 79.0,
+          "score": 20770,
+          "rank": 19,
+          "time": "00:04:41"
+        },
+        "q9_2026-12-24": {
+          "correct": 25,
+          "total": 30,
+          "accuracy": 83.0,
+          "score": 22990,
+          "rank": 10,
+          "time": "00:06:00"
+        }
+      },
+      "rank": 6
     },
     {
       "rollNo": "2503A51309",
       "name": "Bachu Tharuni sai",
       "isRoster": true,
-      "attended": 8,
-      "totalCorrect": 160,
-      "totalPossible": 215,
-      "overallPct": 74.4,
-      "avgAccuracy": 74.2,
-      "totalScore": 140400,
-      "totalTimeSec": 2766,
+      "attended": 9,
+      "totalCorrect": 187,
+      "totalPossible": 245,
+      "overallPct": 76.3,
+      "avgAccuracy": 76.0,
+      "totalScore": 165650,
+      "totalTimeSec": 3069,
       "byQuiz": {
         "q1_2026-12-14": {
           "correct": 16,
@@ -4014,6 +4378,101 @@ window.BOOTCAMP_QUIZZES = {
           "score": 24530,
           "rank": 9,
           "time": "00:03:37"
+        },
+        "q9_2026-12-24": {
+          "correct": 27,
+          "total": 30,
+          "accuracy": 90.0,
+          "score": 25250,
+          "rank": 3,
+          "time": "00:05:03"
+        }
+      },
+      "rank": 7
+    },
+    {
+      "rollNo": "2503A52164",
+      "name": "Bandari Charanteja",
+      "isRoster": true,
+      "attended": 9,
+      "totalCorrect": 187,
+      "totalPossible": 245,
+      "overallPct": 76.3,
+      "avgAccuracy": 76.4,
+      "totalScore": 165110,
+      "totalTimeSec": 3038,
+      "byQuiz": {
+        "q1_2026-12-14": {
+          "correct": 17,
+          "total": 20,
+          "accuracy": 85.0,
+          "score": 13490,
+          "rank": 10,
+          "time": "00:05:21"
+        },
+        "q2_2026-12-15": {
+          "correct": 11,
+          "total": 19,
+          "accuracy": 58.0,
+          "score": 7850,
+          "rank": 20,
+          "time": "00:06:48"
+        },
+        "q3_2026-12-16": {
+          "correct": 20,
+          "total": 21,
+          "accuracy": 95.0,
+          "score": 16660,
+          "rank": 3,
+          "time": "00:04:25"
+        },
+        "q4_2026-12-17": {
+          "correct": 20,
+          "total": 29,
+          "accuracy": 69.0,
+          "score": 17540,
+          "rank": 21,
+          "time": "00:05:26"
+        },
+        "q5_2026-12-18": {
+          "correct": 21,
+          "total": 29,
+          "accuracy": 72.0,
+          "score": 18420,
+          "rank": 20,
+          "time": "00:05:08"
+        },
+        "q6_2026-12-21": {
+          "correct": 29,
+          "total": 39,
+          "accuracy": 74.0,
+          "score": 27600,
+          "rank": 10,
+          "time": "00:08:16"
+        },
+        "q7_2026-12-22": {
+          "correct": 23,
+          "total": 29,
+          "accuracy": 79.0,
+          "score": 20220,
+          "rank": 8,
+          "time": "00:05:24"
+        },
+        "q8_2026-12-23": {
+          "correct": 24,
+          "total": 29,
+          "accuracy": 83.0,
+          "score": 23440,
+          "rank": 12,
+          "time": "00:03:52"
+        },
+        "q9_2026-12-24": {
+          "correct": 22,
+          "total": 30,
+          "accuracy": 73.0,
+          "score": 19890,
+          "rank": 19,
+          "time": "00:05:58"
         }
       },
       "rank": 8
@@ -4022,13 +4481,13 @@ window.BOOTCAMP_QUIZZES = {
       "rollNo": "2503A52619",
       "name": "G.Krushitha Reddy",
       "isRoster": true,
-      "attended": 8,
-      "totalCorrect": 158,
-      "totalPossible": 215,
-      "overallPct": 73.5,
-      "avgAccuracy": 73.5,
-      "totalScore": 141760,
-      "totalTimeSec": 2619,
+      "attended": 9,
+      "totalCorrect": 185,
+      "totalPossible": 245,
+      "overallPct": 75.5,
+      "avgAccuracy": 75.3,
+      "totalScore": 168260,
+      "totalTimeSec": 2942,
       "byQuiz": {
         "q1_2026-12-14": {
           "correct": 15,
@@ -4093,21 +4552,108 @@ window.BOOTCAMP_QUIZZES = {
           "score": 24880,
           "rank": 8,
           "time": "00:03:43"
+        },
+        "q9_2026-12-24": {
+          "correct": 27,
+          "total": 30,
+          "accuracy": 90.0,
+          "score": 26500,
+          "rank": 1,
+          "time": "00:05:23"
         }
       },
       "rank": 9
     },
     {
+      "rollNo": "2503A52869",
+      "name": "Pritam Kumar",
+      "isRoster": true,
+      "attended": 8,
+      "totalCorrect": 177,
+      "totalPossible": 245,
+      "overallPct": 72.2,
+      "avgAccuracy": 80.4,
+      "totalScore": 170360,
+      "totalTimeSec": 2225,
+      "byQuiz": {
+        "q1_2026-12-14": {
+          "correct": 14,
+          "total": 20,
+          "accuracy": 70.0,
+          "score": 12020,
+          "rank": 23,
+          "time": "00:02:28"
+        },
+        "q2_2026-12-15": {
+          "correct": 10,
+          "total": 19,
+          "accuracy": 53.0,
+          "score": 7680,
+          "rank": 21,
+          "time": "00:05:18"
+        },
+        "q3_2026-12-16": {
+          "correct": 18,
+          "total": 21,
+          "accuracy": 86.0,
+          "score": 15210,
+          "rank": 6,
+          "time": "00:04:09"
+        },
+        "q4_2026-12-17": {
+          "correct": 28,
+          "total": 29,
+          "accuracy": 97.0,
+          "score": 30730,
+          "rank": 1,
+          "time": "00:03:19"
+        },
+        "q5_2026-12-18": {
+          "correct": 20,
+          "total": 29,
+          "accuracy": 69.0,
+          "score": 17680,
+          "rank": 22,
+          "time": "00:05:21"
+        },
+        "q6_2026-12-21": {
+          "correct": 33,
+          "total": 39,
+          "accuracy": 85.0,
+          "score": 33290,
+          "rank": 1,
+          "time": "00:06:59"
+        },
+        "q8_2026-12-23": {
+          "correct": 27,
+          "total": 29,
+          "accuracy": 93.0,
+          "score": 28550,
+          "rank": 2,
+          "time": "00:03:46"
+        },
+        "q9_2026-12-24": {
+          "correct": 27,
+          "total": 30,
+          "accuracy": 90.0,
+          "score": 25200,
+          "rank": 4,
+          "time": "00:05:45"
+        }
+      },
+      "rank": 10
+    },
+    {
       "rollNo": "2503A52298",
       "name": "ILI SRINIDHI",
       "isRoster": true,
-      "attended": 8,
-      "totalCorrect": 154,
-      "totalPossible": 215,
-      "overallPct": 71.6,
-      "avgAccuracy": 70.1,
-      "totalScore": 135330,
-      "totalTimeSec": 2891,
+      "attended": 9,
+      "totalCorrect": 176,
+      "totalPossible": 245,
+      "overallPct": 71.8,
+      "avgAccuracy": 70.4,
+      "totalScore": 154270,
+      "totalTimeSec": 3308,
       "byQuiz": {
         "q1_2026-12-14": {
           "correct": 12,
@@ -4172,77 +4718,14 @@ window.BOOTCAMP_QUIZZES = {
           "score": 19110,
           "rank": 27,
           "time": "00:04:12"
-        }
-      },
-      "rank": 10
-    },
-    {
-      "rollNo": "2503A52869",
-      "name": "Pritam Kumar",
-      "isRoster": true,
-      "attended": 7,
-      "totalCorrect": 150,
-      "totalPossible": 215,
-      "overallPct": 69.8,
-      "avgAccuracy": 79.0,
-      "totalScore": 145160,
-      "totalTimeSec": 1880,
-      "byQuiz": {
-        "q1_2026-12-14": {
-          "correct": 14,
-          "total": 20,
-          "accuracy": 70.0,
-          "score": 12020,
-          "rank": 23,
-          "time": "00:02:28"
         },
-        "q2_2026-12-15": {
-          "correct": 10,
-          "total": 19,
-          "accuracy": 53.0,
-          "score": 7680,
-          "rank": 21,
-          "time": "00:05:18"
-        },
-        "q3_2026-12-16": {
-          "correct": 18,
-          "total": 21,
-          "accuracy": 86.0,
-          "score": 15210,
-          "rank": 6,
-          "time": "00:04:09"
-        },
-        "q4_2026-12-17": {
-          "correct": 28,
-          "total": 29,
-          "accuracy": 97.0,
-          "score": 30730,
-          "rank": 1,
-          "time": "00:03:19"
-        },
-        "q5_2026-12-18": {
-          "correct": 20,
-          "total": 29,
-          "accuracy": 69.0,
-          "score": 17680,
-          "rank": 22,
-          "time": "00:05:21"
-        },
-        "q6_2026-12-21": {
-          "correct": 33,
-          "total": 39,
-          "accuracy": 85.0,
-          "score": 33290,
-          "rank": 1,
-          "time": "00:06:59"
-        },
-        "q8_2026-12-23": {
-          "correct": 27,
-          "total": 29,
-          "accuracy": 93.0,
-          "score": 28550,
-          "rank": 2,
-          "time": "00:03:46"
+        "q9_2026-12-24": {
+          "correct": 22,
+          "total": 30,
+          "accuracy": 73.0,
+          "score": 18940,
+          "rank": 20,
+          "time": "00:06:57"
         }
       },
       "rank": 11
@@ -4251,13 +4734,13 @@ window.BOOTCAMP_QUIZZES = {
       "rollNo": "2503A52291",
       "name": "G.Tejaswini",
       "isRoster": true,
-      "attended": 7,
-      "totalCorrect": 150,
-      "totalPossible": 215,
-      "overallPct": 69.8,
-      "avgAccuracy": 77.1,
-      "totalScore": 133240,
-      "totalTimeSec": 2782,
+      "attended": 8,
+      "totalCorrect": 175,
+      "totalPossible": 245,
+      "overallPct": 71.4,
+      "avgAccuracy": 77.9,
+      "totalScore": 157480,
+      "totalTimeSec": 3120,
       "byQuiz": {
         "q2_2026-12-15": {
           "correct": 13,
@@ -4314,100 +4797,29 @@ window.BOOTCAMP_QUIZZES = {
           "score": 26910,
           "rank": 4,
           "time": "00:04:44"
+        },
+        "q9_2026-12-24": {
+          "correct": 25,
+          "total": 30,
+          "accuracy": 83.0,
+          "score": 24240,
+          "rank": 8,
+          "time": "00:05:38"
         }
       },
       "rank": 12
     },
     {
-      "rollNo": "2503A52027",
-      "name": "Ch.Thanmay",
-      "isRoster": true,
-      "attended": 8,
-      "totalCorrect": 149,
-      "totalPossible": 215,
-      "overallPct": 69.3,
-      "avgAccuracy": 70.0,
-      "totalScore": 132670,
-      "totalTimeSec": 2734,
-      "byQuiz": {
-        "q1_2026-12-14": {
-          "correct": 18,
-          "total": 20,
-          "accuracy": 90.0,
-          "score": 15160,
-          "rank": 5,
-          "time": "00:03:41"
-        },
-        "q2_2026-12-15": {
-          "correct": 9,
-          "total": 19,
-          "accuracy": 47.0,
-          "score": 6640,
-          "rank": 32,
-          "time": "00:06:19"
-        },
-        "q3_2026-12-16": {
-          "correct": 16,
-          "total": 21,
-          "accuracy": 76.0,
-          "score": 12410,
-          "rank": 21,
-          "time": "00:05:39"
-        },
-        "q4_2026-12-17": {
-          "correct": 22,
-          "total": 29,
-          "accuracy": 76.0,
-          "score": 20530,
-          "rank": 12,
-          "time": "00:04:48"
-        },
-        "q5_2026-12-18": {
-          "correct": 18,
-          "total": 29,
-          "accuracy": 62.0,
-          "score": 15300,
-          "rank": 25,
-          "time": "00:05:13"
-        },
-        "q6_2026-12-21": {
-          "correct": 21,
-          "total": 39,
-          "accuracy": 54.0,
-          "score": 18880,
-          "rank": 34,
-          "time": "00:10:12"
-        },
-        "q7_2026-12-22": {
-          "correct": 18,
-          "total": 29,
-          "accuracy": 62.0,
-          "score": 15090,
-          "rank": 27,
-          "time": "00:06:25"
-        },
-        "q8_2026-12-23": {
-          "correct": 27,
-          "total": 29,
-          "accuracy": 93.0,
-          "score": 28660,
-          "rank": 1,
-          "time": "00:03:17"
-        }
-      },
-      "rank": 13
-    },
-    {
       "rollNo": "2503A51698",
       "name": "Nitish Kumar Ishar",
       "isRoster": true,
-      "attended": 7,
-      "totalCorrect": 149,
-      "totalPossible": 215,
-      "overallPct": 69.3,
-      "avgAccuracy": 74.4,
-      "totalScore": 131770,
-      "totalTimeSec": 2762,
+      "attended": 8,
+      "totalCorrect": 175,
+      "totalPossible": 245,
+      "overallPct": 71.4,
+      "avgAccuracy": 76.0,
+      "totalScore": 154270,
+      "totalTimeSec": 3200,
       "byQuiz": {
         "q2_2026-12-15": {
           "correct": 7,
@@ -4464,21 +4876,29 @@ window.BOOTCAMP_QUIZZES = {
           "score": 22950,
           "rank": 13,
           "time": "00:05:04"
+        },
+        "q9_2026-12-24": {
+          "correct": 26,
+          "total": 30,
+          "accuracy": 87.0,
+          "score": 22500,
+          "rank": 7,
+          "time": "00:07:18"
         }
       },
-      "rank": 14
+      "rank": 13
     },
     {
       "rollNo": "2503A52856",
       "name": "P.Vaishnavi",
       "isRoster": true,
-      "attended": 8,
-      "totalCorrect": 149,
-      "totalPossible": 215,
-      "overallPct": 69.3,
-      "avgAccuracy": 67.0,
-      "totalScore": 128140,
-      "totalTimeSec": 3461,
+      "attended": 9,
+      "totalCorrect": 173,
+      "totalPossible": 245,
+      "overallPct": 70.6,
+      "avgAccuracy": 68.4,
+      "totalScore": 148740,
+      "totalTimeSec": 3909,
       "byQuiz": {
         "q1_2026-12-14": {
           "correct": 10,
@@ -4543,6 +4963,101 @@ window.BOOTCAMP_QUIZZES = {
           "score": 20670,
           "rank": 20,
           "time": "00:06:36"
+        },
+        "q9_2026-12-24": {
+          "correct": 24,
+          "total": 30,
+          "accuracy": 80.0,
+          "score": 20600,
+          "rank": 14,
+          "time": "00:07:28"
+        }
+      },
+      "rank": 14
+    },
+    {
+      "rollNo": "2503A52027",
+      "name": "Ch.Thanmay",
+      "isRoster": true,
+      "attended": 9,
+      "totalCorrect": 170,
+      "totalPossible": 245,
+      "overallPct": 69.4,
+      "avgAccuracy": 70.0,
+      "totalScore": 151160,
+      "totalTimeSec": 3038,
+      "byQuiz": {
+        "q1_2026-12-14": {
+          "correct": 18,
+          "total": 20,
+          "accuracy": 90.0,
+          "score": 15160,
+          "rank": 5,
+          "time": "00:03:41"
+        },
+        "q2_2026-12-15": {
+          "correct": 9,
+          "total": 19,
+          "accuracy": 47.0,
+          "score": 6640,
+          "rank": 32,
+          "time": "00:06:19"
+        },
+        "q3_2026-12-16": {
+          "correct": 16,
+          "total": 21,
+          "accuracy": 76.0,
+          "score": 12410,
+          "rank": 21,
+          "time": "00:05:39"
+        },
+        "q4_2026-12-17": {
+          "correct": 22,
+          "total": 29,
+          "accuracy": 76.0,
+          "score": 20530,
+          "rank": 12,
+          "time": "00:04:48"
+        },
+        "q5_2026-12-18": {
+          "correct": 18,
+          "total": 29,
+          "accuracy": 62.0,
+          "score": 15300,
+          "rank": 25,
+          "time": "00:05:13"
+        },
+        "q6_2026-12-21": {
+          "correct": 21,
+          "total": 39,
+          "accuracy": 54.0,
+          "score": 18880,
+          "rank": 34,
+          "time": "00:10:12"
+        },
+        "q7_2026-12-22": {
+          "correct": 18,
+          "total": 29,
+          "accuracy": 62.0,
+          "score": 15090,
+          "rank": 27,
+          "time": "00:06:25"
+        },
+        "q8_2026-12-23": {
+          "correct": 27,
+          "total": 29,
+          "accuracy": 93.0,
+          "score": 28660,
+          "rank": 1,
+          "time": "00:03:17"
+        },
+        "q9_2026-12-24": {
+          "correct": 21,
+          "total": 30,
+          "accuracy": 70.0,
+          "score": 18490,
+          "rank": 24,
+          "time": "00:05:04"
         }
       },
       "rank": 15
@@ -4551,13 +5066,13 @@ window.BOOTCAMP_QUIZZES = {
       "rollNo": "2503A52348",
       "name": "GOKA RACHANASRI",
       "isRoster": true,
-      "attended": 8,
-      "totalCorrect": 143,
-      "totalPossible": 215,
-      "overallPct": 66.5,
-      "avgAccuracy": 66.2,
-      "totalScore": 120180,
-      "totalTimeSec": 3461,
+      "attended": 9,
+      "totalCorrect": 164,
+      "totalPossible": 245,
+      "overallPct": 66.9,
+      "avgAccuracy": 66.7,
+      "totalScore": 138280,
+      "totalTimeSec": 3849,
       "byQuiz": {
         "q1_2026-12-14": {
           "correct": 13,
@@ -4622,9 +5137,562 @@ window.BOOTCAMP_QUIZZES = {
           "score": 19670,
           "rank": 25,
           "time": "00:05:57"
+        },
+        "q9_2026-12-24": {
+          "correct": 21,
+          "total": 30,
+          "accuracy": 70.0,
+          "score": 18100,
+          "rank": 27,
+          "time": "00:06:28"
         }
       },
       "rank": 16
+    },
+    {
+      "rollNo": "2503A52618",
+      "name": "ARSHIYA TASNEEM",
+      "isRoster": true,
+      "attended": 8,
+      "totalCorrect": 159,
+      "totalPossible": 245,
+      "overallPct": 64.9,
+      "avgAccuracy": 70.6,
+      "totalScore": 141290,
+      "totalTimeSec": 2848,
+      "byQuiz": {
+        "q2_2026-12-15": {
+          "correct": 10,
+          "total": 19,
+          "accuracy": 53.0,
+          "score": 7450,
+          "rank": 25,
+          "time": "00:06:32"
+        },
+        "q3_2026-12-16": {
+          "correct": 17,
+          "total": 21,
+          "accuracy": 81.0,
+          "score": 14550,
+          "rank": 8,
+          "time": "00:04:09"
+        },
+        "q4_2026-12-17": {
+          "correct": 22,
+          "total": 29,
+          "accuracy": 76.0,
+          "score": 19100,
+          "rank": 16,
+          "time": "00:05:54"
+        },
+        "q5_2026-12-18": {
+          "correct": 22,
+          "total": 29,
+          "accuracy": 76.0,
+          "score": 20560,
+          "rank": 12,
+          "time": "00:05:39"
+        },
+        "q6_2026-12-21": {
+          "correct": 25,
+          "total": 39,
+          "accuracy": 64.0,
+          "score": 22830,
+          "rank": 24,
+          "time": "00:09:04"
+        },
+        "q7_2026-12-22": {
+          "correct": 19,
+          "total": 29,
+          "accuracy": 66.0,
+          "score": 16840,
+          "rank": 22,
+          "time": "00:06:51"
+        },
+        "q8_2026-12-23": {
+          "correct": 23,
+          "total": 29,
+          "accuracy": 79.0,
+          "score": 21520,
+          "rank": 18,
+          "time": "00:04:08"
+        },
+        "q9_2026-12-24": {
+          "correct": 21,
+          "total": 30,
+          "accuracy": 70.0,
+          "score": 18440,
+          "rank": 25,
+          "time": "00:05:11"
+        }
+      },
+      "rank": 17
+    },
+    {
+      "rollNo": "2503A52307",
+      "name": "VOLETI SPOORTHI",
+      "isRoster": true,
+      "attended": 8,
+      "totalCorrect": 159,
+      "totalPossible": 245,
+      "overallPct": 64.9,
+      "avgAccuracy": 73.4,
+      "totalScore": 138790,
+      "totalTimeSec": 2500,
+      "byQuiz": {
+        "q1_2026-12-14": {
+          "correct": 17,
+          "total": 20,
+          "accuracy": 85.0,
+          "score": 14120,
+          "rank": 8,
+          "time": "00:03:52"
+        },
+        "q2_2026-12-15": {
+          "correct": 10,
+          "total": 19,
+          "accuracy": 53.0,
+          "score": 7510,
+          "rank": 24,
+          "time": "00:05:40"
+        },
+        "q3_2026-12-16": {
+          "correct": 16,
+          "total": 21,
+          "accuracy": 76.0,
+          "score": 12940,
+          "rank": 19,
+          "time": "00:04:19"
+        },
+        "q4_2026-12-17": {
+          "correct": 22,
+          "total": 29,
+          "accuracy": 76.0,
+          "score": 19340,
+          "rank": 13,
+          "time": "00:05:06"
+        },
+        "q5_2026-12-18": {
+          "correct": 23,
+          "total": 29,
+          "accuracy": 79.0,
+          "score": 20860,
+          "rank": 9,
+          "time": "00:05:09"
+        },
+        "q6_2026-12-21": {
+          "correct": 27,
+          "total": 39,
+          "accuracy": 69.0,
+          "score": 24600,
+          "rank": 18,
+          "time": "00:07:33"
+        },
+        "q8_2026-12-23": {
+          "correct": 20,
+          "total": 29,
+          "accuracy": 69.0,
+          "score": 17890,
+          "rank": 29,
+          "time": "00:04:21"
+        },
+        "q9_2026-12-24": {
+          "correct": 24,
+          "total": 30,
+          "accuracy": 80.0,
+          "score": 21530,
+          "rank": 13,
+          "time": "00:05:40"
+        }
+      },
+      "rank": 18
+    },
+    {
+      "rollNo": "2503A52371",
+      "name": "K.Beebi Fathima",
+      "isRoster": true,
+      "attended": 7,
+      "totalCorrect": 155,
+      "totalPossible": 245,
+      "overallPct": 63.3,
+      "avgAccuracy": 78.7,
+      "totalScore": 144160,
+      "totalTimeSec": 2025,
+      "byQuiz": {
+        "q1_2026-12-14": {
+          "correct": 16,
+          "total": 20,
+          "accuracy": 80.0,
+          "score": 13700,
+          "rank": 11,
+          "time": "00:03:17"
+        },
+        "q3_2026-12-16": {
+          "correct": 15,
+          "total": 21,
+          "accuracy": 71.0,
+          "score": 13350,
+          "rank": 22,
+          "time": "00:03:10"
+        },
+        "q4_2026-12-17": {
+          "correct": 25,
+          "total": 29,
+          "accuracy": 86.0,
+          "score": 23760,
+          "rank": 2,
+          "time": "00:05:20"
+        },
+        "q6_2026-12-21": {
+          "correct": 28,
+          "total": 39,
+          "accuracy": 72.0,
+          "score": 25580,
+          "rank": 13,
+          "time": "00:08:59"
+        },
+        "q7_2026-12-22": {
+          "correct": 23,
+          "total": 29,
+          "accuracy": 79.0,
+          "score": 20860,
+          "rank": 7,
+          "time": "00:05:55"
+        },
+        "q8_2026-12-23": {
+          "correct": 22,
+          "total": 29,
+          "accuracy": 76.0,
+          "score": 21720,
+          "rank": 21,
+          "time": "00:02:31"
+        },
+        "q9_2026-12-24": {
+          "correct": 26,
+          "total": 30,
+          "accuracy": 87.0,
+          "score": 25190,
+          "rank": 5,
+          "time": "00:04:33"
+        }
+      },
+      "rank": 19
+    },
+    {
+      "rollNo": "2503A52791",
+      "name": "AASRITHA MARTHA",
+      "isRoster": true,
+      "attended": 8,
+      "totalCorrect": 148,
+      "totalPossible": 245,
+      "overallPct": 60.4,
+      "avgAccuracy": 69.1,
+      "totalScore": 129530,
+      "totalTimeSec": 2642,
+      "byQuiz": {
+        "q1_2026-12-14": {
+          "correct": 19,
+          "total": 20,
+          "accuracy": 95.0,
+          "score": 16850,
+          "rank": 1,
+          "time": "00:03:38"
+        },
+        "q2_2026-12-15": {
+          "correct": 11,
+          "total": 19,
+          "accuracy": 58.0,
+          "score": 8560,
+          "rank": 15,
+          "time": "00:04:58"
+        },
+        "q3_2026-12-16": {
+          "correct": 12,
+          "total": 21,
+          "accuracy": 57.0,
+          "score": 8430,
+          "rank": 35,
+          "time": "00:05:04"
+        },
+        "q5_2026-12-18": {
+          "correct": 22,
+          "total": 29,
+          "accuracy": 76.0,
+          "score": 19920,
+          "rank": 13,
+          "time": "00:06:02"
+        },
+        "q6_2026-12-21": {
+          "correct": 23,
+          "total": 39,
+          "accuracy": 59.0,
+          "score": 20770,
+          "rank": 32,
+          "time": "00:08:20"
+        },
+        "q7_2026-12-22": {
+          "correct": 20,
+          "total": 29,
+          "accuracy": 69.0,
+          "score": 16980,
+          "rank": 19,
+          "time": "00:06:03"
+        },
+        "q8_2026-12-23": {
+          "correct": 25,
+          "total": 29,
+          "accuracy": 86.0,
+          "score": 23820,
+          "rank": 10,
+          "time": "00:04:53"
+        },
+        "q9_2026-12-24": {
+          "correct": 16,
+          "total": 30,
+          "accuracy": 53.0,
+          "score": 14200,
+          "rank": 34,
+          "time": "00:05:04"
+        }
+      },
+      "rank": 20
+    },
+    {
+      "rollNo": "2503A51117",
+      "name": "G.Amruthavarshini",
+      "isRoster": true,
+      "attended": 9,
+      "totalCorrect": 148,
+      "totalPossible": 245,
+      "overallPct": 60.4,
+      "avgAccuracy": 60.4,
+      "totalScore": 126650,
+      "totalTimeSec": 2879,
+      "byQuiz": {
+        "q1_2026-12-14": {
+          "correct": 14,
+          "total": 20,
+          "accuracy": 70.0,
+          "score": 11090,
+          "rank": 26,
+          "time": "00:04:09"
+        },
+        "q2_2026-12-15": {
+          "correct": 6,
+          "total": 19,
+          "accuracy": 32.0,
+          "score": 4300,
+          "rank": 43,
+          "time": "00:05:17"
+        },
+        "q3_2026-12-16": {
+          "correct": 15,
+          "total": 21,
+          "accuracy": 71.0,
+          "score": 11560,
+          "rank": 27,
+          "time": "00:05:24"
+        },
+        "q4_2026-12-17": {
+          "correct": 18,
+          "total": 29,
+          "accuracy": 62.0,
+          "score": 15560,
+          "rank": 25,
+          "time": "00:05:46"
+        },
+        "q5_2026-12-18": {
+          "correct": 20,
+          "total": 29,
+          "accuracy": 69.0,
+          "score": 17970,
+          "rank": 21,
+          "time": "00:04:44"
+        },
+        "q6_2026-12-21": {
+          "correct": 19,
+          "total": 39,
+          "accuracy": 49.0,
+          "score": 17680,
+          "rank": 35,
+          "time": "00:04:47"
+        },
+        "q7_2026-12-22": {
+          "correct": 20,
+          "total": 29,
+          "accuracy": 69.0,
+          "score": 16810,
+          "rank": 20,
+          "time": "00:07:20"
+        },
+        "q8_2026-12-23": {
+          "correct": 16,
+          "total": 29,
+          "accuracy": 55.0,
+          "score": 14100,
+          "rank": 35,
+          "time": "00:04:45"
+        },
+        "q9_2026-12-24": {
+          "correct": 20,
+          "total": 30,
+          "accuracy": 67.0,
+          "score": 17580,
+          "rank": 28,
+          "time": "00:05:47"
+        }
+      },
+      "rank": 21
+    },
+    {
+      "rollNo": "2503A52209",
+      "name": "Mohammad Sameer",
+      "isRoster": true,
+      "attended": 8,
+      "totalCorrect": 144,
+      "totalPossible": 245,
+      "overallPct": 58.8,
+      "avgAccuracy": 66.1,
+      "totalScore": 132420,
+      "totalTimeSec": 1892,
+      "byQuiz": {
+        "q1_2026-12-14": {
+          "correct": 17,
+          "total": 20,
+          "accuracy": 85.0,
+          "score": 15290,
+          "rank": 6,
+          "time": "00:02:29"
+        },
+        "q2_2026-12-15": {
+          "correct": 6,
+          "total": 19,
+          "accuracy": 32.0,
+          "score": 4910,
+          "rank": 42,
+          "time": "00:05:15"
+        },
+        "q3_2026-12-16": {
+          "correct": 14,
+          "total": 21,
+          "accuracy": 67.0,
+          "score": 12440,
+          "rank": 28,
+          "time": "00:03:19"
+        },
+        "q5_2026-12-18": {
+          "correct": 21,
+          "total": 29,
+          "accuracy": 72.0,
+          "score": 19960,
+          "rank": 18,
+          "time": "00:03:17"
+        },
+        "q6_2026-12-21": {
+          "correct": 24,
+          "total": 39,
+          "accuracy": 62.0,
+          "score": 22380,
+          "rank": 28,
+          "time": "00:05:46"
+        },
+        "q7_2026-12-22": {
+          "correct": 18,
+          "total": 29,
+          "accuracy": 62.0,
+          "score": 16060,
+          "rank": 25,
+          "time": "00:04:14"
+        },
+        "q8_2026-12-23": {
+          "correct": 21,
+          "total": 29,
+          "accuracy": 72.0,
+          "score": 19780,
+          "rank": 24,
+          "time": "00:02:48"
+        },
+        "q9_2026-12-24": {
+          "correct": 23,
+          "total": 30,
+          "accuracy": 77.0,
+          "score": 21600,
+          "rank": 16,
+          "time": "00:04:24"
+        }
+      },
+      "rank": 22
+    },
+    {
+      "rollNo": "2503A51037",
+      "name": "Syed Rehanuddin",
+      "isRoster": true,
+      "attended": 7,
+      "totalCorrect": 139,
+      "totalPossible": 245,
+      "overallPct": 56.7,
+      "avgAccuracy": 70.6,
+      "totalScore": 135730,
+      "totalTimeSec": 2067,
+      "byQuiz": {
+        "q2_2026-12-15": {
+          "correct": 10,
+          "total": 19,
+          "accuracy": 53.0,
+          "score": 7440,
+          "rank": 26,
+          "time": "00:05:32"
+        },
+        "q3_2026-12-16": {
+          "correct": 17,
+          "total": 21,
+          "accuracy": 81.0,
+          "score": 15490,
+          "rank": 7,
+          "time": "00:03:58"
+        },
+        "q4_2026-12-17": {
+          "correct": 21,
+          "total": 29,
+          "accuracy": 72.0,
+          "score": 20510,
+          "rank": 17,
+          "time": "00:04:45"
+        },
+        "q6_2026-12-21": {
+          "correct": 25,
+          "total": 39,
+          "accuracy": 64.0,
+          "score": 24400,
+          "rank": 23,
+          "time": "00:06:44"
+        },
+        "q7_2026-12-22": {
+          "correct": 21,
+          "total": 29,
+          "accuracy": 72.0,
+          "score": 22700,
+          "rank": 13,
+          "time": "00:04:58"
+        },
+        "q8_2026-12-23": {
+          "correct": 23,
+          "total": 29,
+          "accuracy": 79.0,
+          "score": 24410,
+          "rank": 16,
+          "time": "00:03:24"
+        },
+        "q9_2026-12-24": {
+          "correct": 22,
+          "total": 30,
+          "accuracy": 73.0,
+          "score": 20780,
+          "rank": 18,
+          "time": "00:05:06"
+        }
+      },
+      "rank": 23
     },
     {
       "rollNo": "2503A53036",
@@ -4632,8 +5700,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": true,
       "attended": 8,
       "totalCorrect": 139,
-      "totalPossible": 215,
-      "overallPct": 64.7,
+      "totalPossible": 245,
+      "overallPct": 56.7,
       "avgAccuracy": 63.0,
       "totalScore": 122080,
       "totalTimeSec": 2682,
@@ -4703,149 +5771,157 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:03:58"
         }
       },
-      "rank": 17
+      "rank": 24
     },
     {
-      "rollNo": "2503A52618",
-      "name": "ARSHIYA TASNEEM",
+      "rollNo": "2503A54028",
+      "name": "PERKARI HIMANK RAO",
       "isRoster": true,
       "attended": 7,
-      "totalCorrect": 138,
-      "totalPossible": 215,
-      "overallPct": 64.2,
-      "avgAccuracy": 70.7,
-      "totalScore": 122850,
-      "totalTimeSec": 2537,
+      "totalCorrect": 139,
+      "totalPossible": 245,
+      "overallPct": 56.7,
+      "avgAccuracy": 71.7,
+      "totalScore": 120150,
+      "totalTimeSec": 2400,
       "byQuiz": {
         "q2_2026-12-15": {
-          "correct": 10,
+          "correct": 13,
           "total": 19,
-          "accuracy": 53.0,
-          "score": 7450,
-          "rank": 25,
-          "time": "00:06:32"
+          "accuracy": 68.0,
+          "score": 8940,
+          "rank": 7,
+          "time": "00:06:28"
         },
         "q3_2026-12-16": {
-          "correct": 17,
+          "correct": 20,
           "total": 21,
-          "accuracy": 81.0,
-          "score": 14550,
-          "rank": 8,
-          "time": "00:04:09"
-        },
-        "q4_2026-12-17": {
-          "correct": 22,
-          "total": 29,
-          "accuracy": 76.0,
-          "score": 19100,
-          "rank": 16,
-          "time": "00:05:54"
+          "accuracy": 95.0,
+          "score": 17380,
+          "rank": 2,
+          "time": "00:05:10"
         },
         "q5_2026-12-18": {
-          "correct": 22,
+          "correct": 16,
           "total": 29,
-          "accuracy": 76.0,
-          "score": 20560,
-          "rank": 12,
-          "time": "00:05:39"
+          "accuracy": 55.0,
+          "score": 13870,
+          "rank": 28,
+          "time": "00:05:29"
         },
         "q6_2026-12-21": {
-          "correct": 25,
+          "correct": 28,
           "total": 39,
-          "accuracy": 64.0,
-          "score": 22830,
-          "rank": 24,
-          "time": "00:09:04"
+          "accuracy": 72.0,
+          "score": 26780,
+          "rank": 12,
+          "time": "00:04:54"
         },
         "q7_2026-12-22": {
-          "correct": 19,
-          "total": 29,
-          "accuracy": 66.0,
-          "score": 16840,
-          "rank": 22,
-          "time": "00:06:51"
-        },
-        "q8_2026-12-23": {
-          "correct": 23,
-          "total": 29,
-          "accuracy": 79.0,
-          "score": 21520,
-          "rank": 18,
-          "time": "00:04:08"
-        }
-      },
-      "rank": 18
-    },
-    {
-      "rollNo": "2503A52307",
-      "name": "VOLETI SPOORTHI",
-      "isRoster": true,
-      "attended": 7,
-      "totalCorrect": 135,
-      "totalPossible": 215,
-      "overallPct": 62.8,
-      "avgAccuracy": 72.4,
-      "totalScore": 117260,
-      "totalTimeSec": 2160,
-      "byQuiz": {
-        "q1_2026-12-14": {
-          "correct": 17,
-          "total": 20,
-          "accuracy": 85.0,
-          "score": 14120,
-          "rank": 8,
-          "time": "00:03:52"
-        },
-        "q2_2026-12-15": {
-          "correct": 10,
-          "total": 19,
-          "accuracy": 53.0,
-          "score": 7510,
-          "rank": 24,
-          "time": "00:05:40"
-        },
-        "q3_2026-12-16": {
-          "correct": 16,
-          "total": 21,
-          "accuracy": 76.0,
-          "score": 12940,
-          "rank": 19,
-          "time": "00:04:19"
-        },
-        "q4_2026-12-17": {
           "correct": 22,
           "total": 29,
           "accuracy": 76.0,
-          "score": 19340,
-          "rank": 13,
-          "time": "00:05:06"
-        },
-        "q5_2026-12-18": {
-          "correct": 23,
-          "total": 29,
-          "accuracy": 79.0,
-          "score": 20860,
-          "rank": 9,
-          "time": "00:05:09"
-        },
-        "q6_2026-12-21": {
-          "correct": 27,
-          "total": 39,
-          "accuracy": 69.0,
-          "score": 24600,
-          "rank": 18,
+          "score": 18280,
+          "rank": 12,
           "time": "00:07:33"
         },
         "q8_2026-12-23": {
-          "correct": 20,
+          "correct": 24,
           "total": 29,
-          "accuracy": 69.0,
-          "score": 17890,
-          "rank": 29,
-          "time": "00:04:21"
+          "accuracy": 83.0,
+          "score": 21060,
+          "rank": 14,
+          "time": "00:05:27"
+        },
+        "q9_2026-12-24": {
+          "correct": 16,
+          "total": 30,
+          "accuracy": 53.0,
+          "score": 13840,
+          "rank": 35,
+          "time": "00:04:59"
         }
       },
-      "rank": 19
+      "rank": 25
+    },
+    {
+      "rollNo": "2503A52379",
+      "name": "Sanjana Jajamraju",
+      "isRoster": true,
+      "attended": 8,
+      "totalCorrect": 139,
+      "totalPossible": 245,
+      "overallPct": 56.7,
+      "avgAccuracy": 63.9,
+      "totalScore": 118830,
+      "totalTimeSec": 2703,
+      "byQuiz": {
+        "q1_2026-12-14": {
+          "correct": 16,
+          "total": 20,
+          "accuracy": 80.0,
+          "score": 12710,
+          "rank": 16,
+          "time": "00:04:46"
+        },
+        "q2_2026-12-15": {
+          "correct": 9,
+          "total": 19,
+          "accuracy": 47.0,
+          "score": 6520,
+          "rank": 34,
+          "time": "00:05:45"
+        },
+        "q3_2026-12-16": {
+          "correct": 11,
+          "total": 21,
+          "accuracy": 52.0,
+          "score": 8830,
+          "rank": 36,
+          "time": "00:05:14"
+        },
+        "q4_2026-12-17": {
+          "correct": 21,
+          "total": 29,
+          "accuracy": 72.0,
+          "score": 17820,
+          "rank": 19,
+          "time": "00:06:39"
+        },
+        "q6_2026-12-21": {
+          "correct": 23,
+          "total": 39,
+          "accuracy": 59.0,
+          "score": 20860,
+          "rank": 31,
+          "time": "00:07:48"
+        },
+        "q7_2026-12-22": {
+          "correct": 17,
+          "total": 29,
+          "accuracy": 59.0,
+          "score": 14170,
+          "rank": 30,
+          "time": "00:06:04"
+        },
+        "q8_2026-12-23": {
+          "correct": 21,
+          "total": 29,
+          "accuracy": 72.0,
+          "score": 19250,
+          "rank": 26,
+          "time": "00:03:23"
+        },
+        "q9_2026-12-24": {
+          "correct": 21,
+          "total": 30,
+          "accuracy": 70.0,
+          "score": 18670,
+          "rank": 23,
+          "time": "00:05:24"
+        }
+      },
+      "rank": 26
     },
     {
       "rollNo": "2503A52612",
@@ -4853,8 +5929,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": true,
       "attended": 8,
       "totalCorrect": 135,
-      "totalPossible": 215,
-      "overallPct": 62.8,
+      "totalPossible": 245,
+      "overallPct": 55.1,
       "avgAccuracy": 63.2,
       "totalScore": 116040,
       "totalTimeSec": 2617,
@@ -4924,500 +6000,19 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:04:44"
         }
       },
-      "rank": 20
-    },
-    {
-      "rollNo": "2503A52791",
-      "name": "AASRITHA MARTHA",
-      "isRoster": true,
-      "attended": 7,
-      "totalCorrect": 132,
-      "totalPossible": 215,
-      "overallPct": 61.4,
-      "avgAccuracy": 71.4,
-      "totalScore": 115330,
-      "totalTimeSec": 2338,
-      "byQuiz": {
-        "q1_2026-12-14": {
-          "correct": 19,
-          "total": 20,
-          "accuracy": 95.0,
-          "score": 16850,
-          "rank": 1,
-          "time": "00:03:38"
-        },
-        "q2_2026-12-15": {
-          "correct": 11,
-          "total": 19,
-          "accuracy": 58.0,
-          "score": 8560,
-          "rank": 15,
-          "time": "00:04:58"
-        },
-        "q3_2026-12-16": {
-          "correct": 12,
-          "total": 21,
-          "accuracy": 57.0,
-          "score": 8430,
-          "rank": 35,
-          "time": "00:05:04"
-        },
-        "q5_2026-12-18": {
-          "correct": 22,
-          "total": 29,
-          "accuracy": 76.0,
-          "score": 19920,
-          "rank": 13,
-          "time": "00:06:02"
-        },
-        "q6_2026-12-21": {
-          "correct": 23,
-          "total": 39,
-          "accuracy": 59.0,
-          "score": 20770,
-          "rank": 32,
-          "time": "00:08:20"
-        },
-        "q7_2026-12-22": {
-          "correct": 20,
-          "total": 29,
-          "accuracy": 69.0,
-          "score": 16980,
-          "rank": 19,
-          "time": "00:06:03"
-        },
-        "q8_2026-12-23": {
-          "correct": 25,
-          "total": 29,
-          "accuracy": 86.0,
-          "score": 23820,
-          "rank": 10,
-          "time": "00:04:53"
-        }
-      },
-      "rank": 21
-    },
-    {
-      "rollNo": "2503A52371",
-      "name": "K.Beebi Fathima",
-      "isRoster": true,
-      "attended": 6,
-      "totalCorrect": 129,
-      "totalPossible": 215,
-      "overallPct": 60.0,
-      "avgAccuracy": 77.3,
-      "totalScore": 118970,
-      "totalTimeSec": 1752,
-      "byQuiz": {
-        "q1_2026-12-14": {
-          "correct": 16,
-          "total": 20,
-          "accuracy": 80.0,
-          "score": 13700,
-          "rank": 11,
-          "time": "00:03:17"
-        },
-        "q3_2026-12-16": {
-          "correct": 15,
-          "total": 21,
-          "accuracy": 71.0,
-          "score": 13350,
-          "rank": 22,
-          "time": "00:03:10"
-        },
-        "q4_2026-12-17": {
-          "correct": 25,
-          "total": 29,
-          "accuracy": 86.0,
-          "score": 23760,
-          "rank": 2,
-          "time": "00:05:20"
-        },
-        "q6_2026-12-21": {
-          "correct": 28,
-          "total": 39,
-          "accuracy": 72.0,
-          "score": 25580,
-          "rank": 13,
-          "time": "00:08:59"
-        },
-        "q7_2026-12-22": {
-          "correct": 23,
-          "total": 29,
-          "accuracy": 79.0,
-          "score": 20860,
-          "rank": 7,
-          "time": "00:05:55"
-        },
-        "q8_2026-12-23": {
-          "correct": 22,
-          "total": 29,
-          "accuracy": 76.0,
-          "score": 21720,
-          "rank": 21,
-          "time": "00:02:31"
-        }
-      },
-      "rank": 22
-    },
-    {
-      "rollNo": "2503A51117",
-      "name": "G.Amruthavarshini",
-      "isRoster": true,
-      "attended": 8,
-      "totalCorrect": 128,
-      "totalPossible": 215,
-      "overallPct": 59.5,
-      "avgAccuracy": 59.6,
-      "totalScore": 109070,
-      "totalTimeSec": 2532,
-      "byQuiz": {
-        "q1_2026-12-14": {
-          "correct": 14,
-          "total": 20,
-          "accuracy": 70.0,
-          "score": 11090,
-          "rank": 26,
-          "time": "00:04:09"
-        },
-        "q2_2026-12-15": {
-          "correct": 6,
-          "total": 19,
-          "accuracy": 32.0,
-          "score": 4300,
-          "rank": 43,
-          "time": "00:05:17"
-        },
-        "q3_2026-12-16": {
-          "correct": 15,
-          "total": 21,
-          "accuracy": 71.0,
-          "score": 11560,
-          "rank": 27,
-          "time": "00:05:24"
-        },
-        "q4_2026-12-17": {
-          "correct": 18,
-          "total": 29,
-          "accuracy": 62.0,
-          "score": 15560,
-          "rank": 25,
-          "time": "00:05:46"
-        },
-        "q5_2026-12-18": {
-          "correct": 20,
-          "total": 29,
-          "accuracy": 69.0,
-          "score": 17970,
-          "rank": 21,
-          "time": "00:04:44"
-        },
-        "q6_2026-12-21": {
-          "correct": 19,
-          "total": 39,
-          "accuracy": 49.0,
-          "score": 17680,
-          "rank": 35,
-          "time": "00:04:47"
-        },
-        "q7_2026-12-22": {
-          "correct": 20,
-          "total": 29,
-          "accuracy": 69.0,
-          "score": 16810,
-          "rank": 20,
-          "time": "00:07:20"
-        },
-        "q8_2026-12-23": {
-          "correct": 16,
-          "total": 29,
-          "accuracy": 55.0,
-          "score": 14100,
-          "rank": 35,
-          "time": "00:04:45"
-        }
-      },
-      "rank": 23
-    },
-    {
-      "rollNo": "2503A54028",
-      "name": "PERKARI HIMANK RAO",
-      "isRoster": true,
-      "attended": 6,
-      "totalCorrect": 123,
-      "totalPossible": 215,
-      "overallPct": 57.2,
-      "avgAccuracy": 74.8,
-      "totalScore": 106310,
-      "totalTimeSec": 2101,
-      "byQuiz": {
-        "q2_2026-12-15": {
-          "correct": 13,
-          "total": 19,
-          "accuracy": 68.0,
-          "score": 8940,
-          "rank": 7,
-          "time": "00:06:28"
-        },
-        "q3_2026-12-16": {
-          "correct": 20,
-          "total": 21,
-          "accuracy": 95.0,
-          "score": 17380,
-          "rank": 2,
-          "time": "00:05:10"
-        },
-        "q5_2026-12-18": {
-          "correct": 16,
-          "total": 29,
-          "accuracy": 55.0,
-          "score": 13870,
-          "rank": 28,
-          "time": "00:05:29"
-        },
-        "q6_2026-12-21": {
-          "correct": 28,
-          "total": 39,
-          "accuracy": 72.0,
-          "score": 26780,
-          "rank": 12,
-          "time": "00:04:54"
-        },
-        "q7_2026-12-22": {
-          "correct": 22,
-          "total": 29,
-          "accuracy": 76.0,
-          "score": 18280,
-          "rank": 12,
-          "time": "00:07:33"
-        },
-        "q8_2026-12-23": {
-          "correct": 24,
-          "total": 29,
-          "accuracy": 83.0,
-          "score": 21060,
-          "rank": 14,
-          "time": "00:05:27"
-        }
-      },
-      "rank": 24
-    },
-    {
-      "rollNo": "2503A52209",
-      "name": "Mohammad Sameer",
-      "isRoster": true,
-      "attended": 7,
-      "totalCorrect": 121,
-      "totalPossible": 215,
-      "overallPct": 56.3,
-      "avgAccuracy": 64.6,
-      "totalScore": 110820,
-      "totalTimeSec": 1628,
-      "byQuiz": {
-        "q1_2026-12-14": {
-          "correct": 17,
-          "total": 20,
-          "accuracy": 85.0,
-          "score": 15290,
-          "rank": 6,
-          "time": "00:02:29"
-        },
-        "q2_2026-12-15": {
-          "correct": 6,
-          "total": 19,
-          "accuracy": 32.0,
-          "score": 4910,
-          "rank": 42,
-          "time": "00:05:15"
-        },
-        "q3_2026-12-16": {
-          "correct": 14,
-          "total": 21,
-          "accuracy": 67.0,
-          "score": 12440,
-          "rank": 28,
-          "time": "00:03:19"
-        },
-        "q5_2026-12-18": {
-          "correct": 21,
-          "total": 29,
-          "accuracy": 72.0,
-          "score": 19960,
-          "rank": 18,
-          "time": "00:03:17"
-        },
-        "q6_2026-12-21": {
-          "correct": 24,
-          "total": 39,
-          "accuracy": 62.0,
-          "score": 22380,
-          "rank": 28,
-          "time": "00:05:46"
-        },
-        "q7_2026-12-22": {
-          "correct": 18,
-          "total": 29,
-          "accuracy": 62.0,
-          "score": 16060,
-          "rank": 25,
-          "time": "00:04:14"
-        },
-        "q8_2026-12-23": {
-          "correct": 21,
-          "total": 29,
-          "accuracy": 72.0,
-          "score": 19780,
-          "rank": 24,
-          "time": "00:02:48"
-        }
-      },
-      "rank": 25
-    },
-    {
-      "rollNo": "2503A52379",
-      "name": "Sanjana Jajamraju",
-      "isRoster": true,
-      "attended": 7,
-      "totalCorrect": 118,
-      "totalPossible": 215,
-      "overallPct": 54.9,
-      "avgAccuracy": 63.0,
-      "totalScore": 100160,
-      "totalTimeSec": 2379,
-      "byQuiz": {
-        "q1_2026-12-14": {
-          "correct": 16,
-          "total": 20,
-          "accuracy": 80.0,
-          "score": 12710,
-          "rank": 16,
-          "time": "00:04:46"
-        },
-        "q2_2026-12-15": {
-          "correct": 9,
-          "total": 19,
-          "accuracy": 47.0,
-          "score": 6520,
-          "rank": 34,
-          "time": "00:05:45"
-        },
-        "q3_2026-12-16": {
-          "correct": 11,
-          "total": 21,
-          "accuracy": 52.0,
-          "score": 8830,
-          "rank": 36,
-          "time": "00:05:14"
-        },
-        "q4_2026-12-17": {
-          "correct": 21,
-          "total": 29,
-          "accuracy": 72.0,
-          "score": 17820,
-          "rank": 19,
-          "time": "00:06:39"
-        },
-        "q6_2026-12-21": {
-          "correct": 23,
-          "total": 39,
-          "accuracy": 59.0,
-          "score": 20860,
-          "rank": 31,
-          "time": "00:07:48"
-        },
-        "q7_2026-12-22": {
-          "correct": 17,
-          "total": 29,
-          "accuracy": 59.0,
-          "score": 14170,
-          "rank": 30,
-          "time": "00:06:04"
-        },
-        "q8_2026-12-23": {
-          "correct": 21,
-          "total": 29,
-          "accuracy": 72.0,
-          "score": 19250,
-          "rank": 26,
-          "time": "00:03:23"
-        }
-      },
-      "rank": 26
-    },
-    {
-      "rollNo": "2503A51037",
-      "name": "Syed Rehanuddin",
-      "isRoster": true,
-      "attended": 6,
-      "totalCorrect": 117,
-      "totalPossible": 215,
-      "overallPct": 54.4,
-      "avgAccuracy": 70.2,
-      "totalScore": 114950,
-      "totalTimeSec": 1761,
-      "byQuiz": {
-        "q2_2026-12-15": {
-          "correct": 10,
-          "total": 19,
-          "accuracy": 53.0,
-          "score": 7440,
-          "rank": 26,
-          "time": "00:05:32"
-        },
-        "q3_2026-12-16": {
-          "correct": 17,
-          "total": 21,
-          "accuracy": 81.0,
-          "score": 15490,
-          "rank": 7,
-          "time": "00:03:58"
-        },
-        "q4_2026-12-17": {
-          "correct": 21,
-          "total": 29,
-          "accuracy": 72.0,
-          "score": 20510,
-          "rank": 17,
-          "time": "00:04:45"
-        },
-        "q6_2026-12-21": {
-          "correct": 25,
-          "total": 39,
-          "accuracy": 64.0,
-          "score": 24400,
-          "rank": 23,
-          "time": "00:06:44"
-        },
-        "q7_2026-12-22": {
-          "correct": 21,
-          "total": 29,
-          "accuracy": 72.0,
-          "score": 22700,
-          "rank": 13,
-          "time": "00:04:58"
-        },
-        "q8_2026-12-23": {
-          "correct": 23,
-          "total": 29,
-          "accuracy": 79.0,
-          "score": 24410,
-          "rank": 16,
-          "time": "00:03:24"
-        }
-      },
       "rank": 27
     },
     {
       "rollNo": "2503A51304",
       "name": "MOHD MUZAFFAR UDDIN",
       "isRoster": true,
-      "attended": 7,
-      "totalCorrect": 113,
-      "totalPossible": 215,
-      "overallPct": 52.6,
-      "avgAccuracy": 62.1,
-      "totalScore": 92380,
-      "totalTimeSec": 3006,
+      "attended": 8,
+      "totalCorrect": 133,
+      "totalPossible": 245,
+      "overallPct": 54.3,
+      "avgAccuracy": 62.8,
+      "totalScore": 109170,
+      "totalTimeSec": 3494,
       "byQuiz": {
         "q1_2026-12-14": {
           "correct": 14,
@@ -5474,92 +6069,29 @@ window.BOOTCAMP_QUIZZES = {
           "score": 16720,
           "rank": 31,
           "time": "00:06:27"
+        },
+        "q9_2026-12-24": {
+          "correct": 20,
+          "total": 30,
+          "accuracy": 67.0,
+          "score": 16790,
+          "rank": 29,
+          "time": "00:08:08"
         }
       },
       "rank": 28
     },
     {
-      "rollNo": "2503A52538",
-      "name": "SOMU RAJKUMAR",
-      "isRoster": true,
-      "attended": 7,
-      "totalCorrect": 110,
-      "totalPossible": 215,
-      "overallPct": 51.2,
-      "avgAccuracy": 59.1,
-      "totalScore": 90340,
-      "totalTimeSec": 2917,
-      "byQuiz": {
-        "q1_2026-12-14": {
-          "correct": 16,
-          "total": 20,
-          "accuracy": 80.0,
-          "score": 12700,
-          "rank": 17,
-          "time": "00:05:24"
-        },
-        "q2_2026-12-15": {
-          "correct": 8,
-          "total": 19,
-          "accuracy": 42.0,
-          "score": 5920,
-          "rank": 39,
-          "time": "00:06:01"
-        },
-        "q3_2026-12-16": {
-          "correct": 13,
-          "total": 21,
-          "accuracy": 62.0,
-          "score": 9940,
-          "rank": 33,
-          "time": "00:05:09"
-        },
-        "q5_2026-12-18": {
-          "correct": 18,
-          "total": 29,
-          "accuracy": 62.0,
-          "score": 15140,
-          "rank": 26,
-          "time": "00:05:50"
-        },
-        "q6_2026-12-21": {
-          "correct": 25,
-          "total": 39,
-          "accuracy": 64.0,
-          "score": 21880,
-          "rank": 25,
-          "time": "00:12:43"
-        },
-        "q7_2026-12-22": {
-          "correct": 11,
-          "total": 29,
-          "accuracy": 38.0,
-          "score": 8830,
-          "rank": 34,
-          "time": "00:07:57"
-        },
-        "q8_2026-12-23": {
-          "correct": 19,
-          "total": 29,
-          "accuracy": 66.0,
-          "score": 15930,
-          "rank": 32,
-          "time": "00:05:33"
-        }
-      },
-      "rank": 29
-    },
-    {
       "rollNo": "2503A52088",
       "name": "MADIREDDY SAI CHARAN",
       "isRoster": true,
-      "attended": 7,
-      "totalCorrect": 107,
-      "totalPossible": 215,
-      "overallPct": 49.8,
-      "avgAccuracy": 55.7,
-      "totalScore": 90060,
-      "totalTimeSec": 2936,
+      "attended": 8,
+      "totalCorrect": 130,
+      "totalPossible": 245,
+      "overallPct": 53.1,
+      "avgAccuracy": 58.4,
+      "totalScore": 112820,
+      "totalTimeSec": 3309,
       "byQuiz": {
         "q1_2026-12-14": {
           "correct": 12,
@@ -5616,76 +6148,108 @@ window.BOOTCAMP_QUIZZES = {
           "score": 14390,
           "rank": 33,
           "time": "00:05:53"
+        },
+        "q9_2026-12-24": {
+          "correct": 23,
+          "total": 30,
+          "accuracy": 77.0,
+          "score": 22760,
+          "rank": 15,
+          "time": "00:06:13"
         }
       },
-      "rank": 30
+      "rank": 29
     },
     {
-      "rollNo": "2503A51365",
-      "name": "SAFA MAHVEEN",
+      "rollNo": "2503A52538",
+      "name": "SOMU RAJKUMAR",
       "isRoster": true,
-      "attended": 5,
-      "totalCorrect": 100,
-      "totalPossible": 215,
-      "overallPct": 46.5,
-      "avgAccuracy": 74.0,
-      "totalScore": 89500,
-      "totalTimeSec": 1341,
+      "attended": 8,
+      "totalCorrect": 127,
+      "totalPossible": 245,
+      "overallPct": 51.8,
+      "avgAccuracy": 58.9,
+      "totalScore": 103700,
+      "totalTimeSec": 3413,
       "byQuiz": {
         "q1_2026-12-14": {
           "correct": 16,
           "total": 20,
           "accuracy": 80.0,
-          "score": 13670,
-          "rank": 12,
-          "time": "00:02:44"
+          "score": 12700,
+          "rank": 17,
+          "time": "00:05:24"
+        },
+        "q2_2026-12-15": {
+          "correct": 8,
+          "total": 19,
+          "accuracy": 42.0,
+          "score": 5920,
+          "rank": 39,
+          "time": "00:06:01"
         },
         "q3_2026-12-16": {
-          "correct": 16,
+          "correct": 13,
           "total": 21,
-          "accuracy": 76.0,
-          "score": 13740,
-          "rank": 17,
-          "time": "00:03:10"
+          "accuracy": 62.0,
+          "score": 9940,
+          "rank": 33,
+          "time": "00:05:09"
         },
-        "q4_2026-12-17": {
-          "correct": 24,
+        "q5_2026-12-18": {
+          "correct": 18,
           "total": 29,
-          "accuracy": 83.0,
-          "score": 21980,
-          "rank": 7,
-          "time": "00:04:45"
+          "accuracy": 62.0,
+          "score": 15140,
+          "rank": 26,
+          "time": "00:05:50"
         },
         "q6_2026-12-21": {
-          "correct": 23,
+          "correct": 25,
           "total": 39,
-          "accuracy": 59.0,
-          "score": 21100,
-          "rank": 30,
-          "time": "00:06:25"
+          "accuracy": 64.0,
+          "score": 21880,
+          "rank": 25,
+          "time": "00:12:43"
         },
         "q7_2026-12-22": {
-          "correct": 21,
+          "correct": 11,
           "total": 29,
-          "accuracy": 72.0,
-          "score": 19010,
-          "rank": 14,
-          "time": "00:05:17"
+          "accuracy": 38.0,
+          "score": 8830,
+          "rank": 34,
+          "time": "00:07:57"
+        },
+        "q8_2026-12-23": {
+          "correct": 19,
+          "total": 29,
+          "accuracy": 66.0,
+          "score": 15930,
+          "rank": 32,
+          "time": "00:05:33"
+        },
+        "q9_2026-12-24": {
+          "correct": 17,
+          "total": 30,
+          "accuracy": 57.0,
+          "score": 13360,
+          "rank": 33,
+          "time": "00:08:16"
         }
       },
-      "rank": 31
+      "rank": 30
     },
     {
       "rollNo": "2503A52310",
       "name": "Mohammad afnan ahmed khan",
       "isRoster": true,
-      "attended": 5,
-      "totalCorrect": 99,
-      "totalPossible": 215,
-      "overallPct": 46.0,
-      "avgAccuracy": 72.2,
-      "totalScore": 89415,
-      "totalTimeSec": 1693,
+      "attended": 6,
+      "totalCorrect": 121,
+      "totalPossible": 245,
+      "overallPct": 49.4,
+      "avgAccuracy": 72.3,
+      "totalScore": 110225,
+      "totalTimeSec": 2042,
       "byQuiz": {
         "q2_2026-12-15": {
           "correct": 13,
@@ -5726,6 +6290,77 @@ window.BOOTCAMP_QUIZZES = {
           "score": 21585,
           "rank": 22,
           "time": "00:04:22"
+        },
+        "q9_2026-12-24": {
+          "correct": 22,
+          "total": 30,
+          "accuracy": 73.0,
+          "score": 20810,
+          "rank": 17,
+          "time": "00:05:49"
+        }
+      },
+      "rank": 31
+    },
+    {
+      "rollNo": "2503A51365",
+      "name": "SAFA MAHVEEN",
+      "isRoster": true,
+      "attended": 6,
+      "totalCorrect": 121,
+      "totalPossible": 245,
+      "overallPct": 49.4,
+      "avgAccuracy": 73.3,
+      "totalScore": 109980,
+      "totalTimeSec": 1643,
+      "byQuiz": {
+        "q1_2026-12-14": {
+          "correct": 16,
+          "total": 20,
+          "accuracy": 80.0,
+          "score": 13670,
+          "rank": 12,
+          "time": "00:02:44"
+        },
+        "q3_2026-12-16": {
+          "correct": 16,
+          "total": 21,
+          "accuracy": 76.0,
+          "score": 13740,
+          "rank": 17,
+          "time": "00:03:10"
+        },
+        "q4_2026-12-17": {
+          "correct": 24,
+          "total": 29,
+          "accuracy": 83.0,
+          "score": 21980,
+          "rank": 7,
+          "time": "00:04:45"
+        },
+        "q6_2026-12-21": {
+          "correct": 23,
+          "total": 39,
+          "accuracy": 59.0,
+          "score": 21100,
+          "rank": 30,
+          "time": "00:06:25"
+        },
+        "q7_2026-12-22": {
+          "correct": 21,
+          "total": 29,
+          "accuracy": 72.0,
+          "score": 19010,
+          "rank": 14,
+          "time": "00:05:17"
+        },
+        "q9_2026-12-24": {
+          "correct": 21,
+          "total": 30,
+          "accuracy": 70.0,
+          "score": 20480,
+          "rank": 21,
+          "time": "00:05:02"
         }
       },
       "rank": 32
@@ -5734,13 +6369,13 @@ window.BOOTCAMP_QUIZZES = {
       "rollNo": "2503A52222",
       "name": "Mohammad Arsalaan khan",
       "isRoster": true,
-      "attended": 5,
-      "totalCorrect": 97,
-      "totalPossible": 215,
-      "overallPct": 45.1,
-      "avgAccuracy": 72.0,
-      "totalScore": 91155,
-      "totalTimeSec": 1831,
+      "attended": 6,
+      "totalCorrect": 118,
+      "totalPossible": 245,
+      "overallPct": 48.2,
+      "avgAccuracy": 71.7,
+      "totalScore": 111045,
+      "totalTimeSec": 2294,
       "byQuiz": {
         "q1_2026-12-14": {
           "correct": 19,
@@ -5781,21 +6416,92 @@ window.BOOTCAMP_QUIZZES = {
           "score": 25460,
           "rank": 15,
           "time": "00:05:42"
+        },
+        "q9_2026-12-24": {
+          "correct": 21,
+          "total": 30,
+          "accuracy": 70.0,
+          "score": 19890,
+          "rank": 22,
+          "time": "00:07:43"
         }
       },
       "rank": 33
     },
     {
+      "rollNo": "2503A53049",
+      "name": "Polisetti Vikas Charan",
+      "isRoster": true,
+      "attended": 6,
+      "totalCorrect": 117,
+      "totalPossible": 245,
+      "overallPct": 47.8,
+      "avgAccuracy": 78.5,
+      "totalScore": 101670,
+      "totalTimeSec": 1819,
+      "byQuiz": {
+        "q1_2026-12-14": {
+          "correct": 17,
+          "total": 20,
+          "accuracy": 85.0,
+          "score": 14000,
+          "rank": 9,
+          "time": "00:04:35"
+        },
+        "q2_2026-12-15": {
+          "correct": 12,
+          "total": 19,
+          "accuracy": 63.0,
+          "score": 8850,
+          "rank": 10,
+          "time": "00:06:42"
+        },
+        "q3_2026-12-16": {
+          "correct": 17,
+          "total": 21,
+          "accuracy": 81.0,
+          "score": 13630,
+          "rank": 13,
+          "time": "00:04:42"
+        },
+        "q5_2026-12-18": {
+          "correct": 22,
+          "total": 29,
+          "accuracy": 76.0,
+          "score": 18330,
+          "rank": 17,
+          "time": "00:06:53"
+        },
+        "q8_2026-12-23": {
+          "correct": 23,
+          "total": 29,
+          "accuracy": 79.0,
+          "score": 21910,
+          "rank": 17,
+          "time": "00:03:54"
+        },
+        "q9_2026-12-24": {
+          "correct": 26,
+          "total": 30,
+          "accuracy": 87.0,
+          "score": 24950,
+          "rank": 6,
+          "time": "00:03:33"
+        }
+      },
+      "rank": 34
+    },
+    {
       "rollNo": null,
       "name": "REDDABOINA SAI CHARANYA",
       "isRoster": false,
-      "attended": 6,
-      "totalCorrect": 95,
-      "totalPossible": 215,
-      "overallPct": 44.2,
-      "avgAccuracy": 57.0,
-      "totalScore": 81150,
-      "totalTimeSec": 2032,
+      "attended": 7,
+      "totalCorrect": 114,
+      "totalPossible": 245,
+      "overallPct": 46.5,
+      "avgAccuracy": 57.9,
+      "totalScore": 97840,
+      "totalTimeSec": 2358,
       "byQuiz": {
         "q2_2026-12-15": {
           "correct": 9,
@@ -5844,64 +6550,143 @@ window.BOOTCAMP_QUIZZES = {
           "score": 11820,
           "rank": 33,
           "time": "00:06:11"
+        },
+        "q9_2026-12-24": {
+          "correct": 19,
+          "total": 30,
+          "accuracy": 63.0,
+          "score": 16690,
+          "rank": 30,
+          "time": "00:05:26"
         }
       },
-      "rank": 34
+      "rank": 35
     },
     {
-      "rollNo": "2503A53049",
-      "name": "Polisetti Vikas Charan",
+      "rollNo": "2503A52540",
+      "name": "Mula Siri Chandana",
       "isRoster": true,
       "attended": 5,
-      "totalCorrect": 91,
-      "totalPossible": 215,
-      "overallPct": 42.3,
-      "avgAccuracy": 76.8,
-      "totalScore": 76720,
-      "totalTimeSec": 1606,
+      "totalCorrect": 100,
+      "totalPossible": 245,
+      "overallPct": 40.8,
+      "avgAccuracy": 72.0,
+      "totalScore": 87570,
+      "totalTimeSec": 1873,
       "byQuiz": {
         "q1_2026-12-14": {
-          "correct": 17,
+          "correct": 16,
           "total": 20,
-          "accuracy": 85.0,
-          "score": 14000,
-          "rank": 9,
-          "time": "00:04:35"
+          "accuracy": 80.0,
+          "score": 13150,
+          "rank": 13,
+          "time": "00:03:50"
         },
         "q2_2026-12-15": {
-          "correct": 12,
+          "correct": 0,
           "total": 19,
-          "accuracy": 63.0,
-          "score": 8850,
-          "rank": 10,
-          "time": "00:06:42"
+          "accuracy": 0.0,
+          "score": 0,
+          "rank": 46,
+          "time": "00:00:00"
         },
+        "q3_2026-12-16": {
+          "correct": 14,
+          "total": 21,
+          "accuracy": 67.0,
+          "score": 11560,
+          "rank": 29,
+          "time": "00:03:42"
+        },
+        "q6_2026-12-21": {
+          "correct": 30,
+          "total": 39,
+          "accuracy": 77.0,
+          "score": 27720,
+          "rank": 9,
+          "time": "00:11:57"
+        },
+        "q7_2026-12-22": {
+          "correct": 22,
+          "total": 29,
+          "accuracy": 76.0,
+          "score": 19220,
+          "rank": 11,
+          "time": "00:06:15"
+        },
+        "q9_2026-12-24": {
+          "correct": 18,
+          "total": 30,
+          "accuracy": 60.0,
+          "score": 15920,
+          "rank": 31,
+          "time": "00:05:29"
+        }
+      },
+      "rank": 36
+    },
+    {
+      "rollNo": "2503A52352",
+      "name": "SANGA ANUSHA",
+      "isRoster": true,
+      "attended": 6,
+      "totalCorrect": 93,
+      "totalPossible": 245,
+      "overallPct": 38.0,
+      "avgAccuracy": 54.5,
+      "totalScore": 77090,
+      "totalTimeSec": 2730,
+      "byQuiz": {
         "q3_2026-12-16": {
           "correct": 17,
           "total": 21,
           "accuracy": 81.0,
-          "score": 13630,
-          "rank": 13,
-          "time": "00:04:42"
+          "score": 13740,
+          "rank": 12,
+          "time": "00:05:32"
         },
-        "q5_2026-12-18": {
-          "correct": 22,
+        "q4_2026-12-17": {
+          "correct": 13,
           "total": 29,
-          "accuracy": 76.0,
-          "score": 18330,
-          "rank": 17,
+          "accuracy": 45.0,
+          "score": 10490,
+          "rank": 30,
           "time": "00:06:53"
         },
-        "q8_2026-12-23": {
-          "correct": 23,
+        "q6_2026-12-21": {
+          "correct": 16,
+          "total": 39,
+          "accuracy": 41.0,
+          "score": 13780,
+          "rank": 38,
+          "time": "00:11:20"
+        },
+        "q7_2026-12-22": {
+          "correct": 16,
           "total": 29,
-          "accuracy": 79.0,
-          "score": 21910,
-          "rank": 17,
-          "time": "00:03:54"
+          "accuracy": 55.0,
+          "score": 12580,
+          "rank": 31,
+          "time": "00:09:12"
+        },
+        "q8_2026-12-23": {
+          "correct": 14,
+          "total": 29,
+          "accuracy": 48.0,
+          "score": 11540,
+          "rank": 36,
+          "time": "00:06:15"
+        },
+        "q9_2026-12-24": {
+          "correct": 17,
+          "total": 30,
+          "accuracy": 57.0,
+          "score": 14960,
+          "rank": 32,
+          "time": "00:06:18"
         }
       },
-      "rank": 35
+      "rank": 37
     },
     {
       "rollNo": "2503A52036",
@@ -5909,8 +6694,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": true,
       "attended": 5,
       "totalCorrect": 89,
-      "totalPossible": 215,
-      "overallPct": 41.4,
+      "totalPossible": 245,
+      "overallPct": 36.3,
       "avgAccuracy": 65.4,
       "totalScore": 81260,
       "totalTimeSec": 1294,
@@ -5956,62 +6741,7 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:04:33"
         }
       },
-      "rank": 36
-    },
-    {
-      "rollNo": "2503A52540",
-      "name": "Mula Siri Chandana",
-      "isRoster": true,
-      "attended": 4,
-      "totalCorrect": 82,
-      "totalPossible": 215,
-      "overallPct": 38.1,
-      "avgAccuracy": 75.0,
-      "totalScore": 71650,
-      "totalTimeSec": 1544,
-      "byQuiz": {
-        "q1_2026-12-14": {
-          "correct": 16,
-          "total": 20,
-          "accuracy": 80.0,
-          "score": 13150,
-          "rank": 13,
-          "time": "00:03:50"
-        },
-        "q2_2026-12-15": {
-          "correct": 0,
-          "total": 19,
-          "accuracy": 0.0,
-          "score": 0,
-          "rank": 46,
-          "time": "00:00:00"
-        },
-        "q3_2026-12-16": {
-          "correct": 14,
-          "total": 21,
-          "accuracy": 67.0,
-          "score": 11560,
-          "rank": 29,
-          "time": "00:03:42"
-        },
-        "q6_2026-12-21": {
-          "correct": 30,
-          "total": 39,
-          "accuracy": 77.0,
-          "score": 27720,
-          "rank": 9,
-          "time": "00:11:57"
-        },
-        "q7_2026-12-22": {
-          "correct": 22,
-          "total": 29,
-          "accuracy": 76.0,
-          "score": 19220,
-          "rank": 11,
-          "time": "00:06:15"
-        }
-      },
-      "rank": 37
+      "rank": 38
     },
     {
       "rollNo": "2503A52794",
@@ -6019,8 +6749,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": true,
       "attended": 5,
       "totalCorrect": 79,
-      "totalPossible": 215,
-      "overallPct": 36.7,
+      "totalPossible": 245,
+      "overallPct": 32.2,
       "avgAccuracy": 60.2,
       "totalScore": 68670,
       "totalTimeSec": 1471,
@@ -6066,61 +6796,6 @@ window.BOOTCAMP_QUIZZES = {
           "time": "00:04:16"
         }
       },
-      "rank": 38
-    },
-    {
-      "rollNo": "2503A52352",
-      "name": "SANGA ANUSHA",
-      "isRoster": true,
-      "attended": 5,
-      "totalCorrect": 76,
-      "totalPossible": 215,
-      "overallPct": 35.3,
-      "avgAccuracy": 54.0,
-      "totalScore": 62130,
-      "totalTimeSec": 2352,
-      "byQuiz": {
-        "q3_2026-12-16": {
-          "correct": 17,
-          "total": 21,
-          "accuracy": 81.0,
-          "score": 13740,
-          "rank": 12,
-          "time": "00:05:32"
-        },
-        "q4_2026-12-17": {
-          "correct": 13,
-          "total": 29,
-          "accuracy": 45.0,
-          "score": 10490,
-          "rank": 30,
-          "time": "00:06:53"
-        },
-        "q6_2026-12-21": {
-          "correct": 16,
-          "total": 39,
-          "accuracy": 41.0,
-          "score": 13780,
-          "rank": 38,
-          "time": "00:11:20"
-        },
-        "q7_2026-12-22": {
-          "correct": 16,
-          "total": 29,
-          "accuracy": 55.0,
-          "score": 12580,
-          "rank": 31,
-          "time": "00:09:12"
-        },
-        "q8_2026-12-23": {
-          "correct": 14,
-          "total": 29,
-          "accuracy": 48.0,
-          "score": 11540,
-          "rank": 36,
-          "time": "00:06:15"
-        }
-      },
       "rank": 39
     },
     {
@@ -6129,8 +6804,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": true,
       "attended": 4,
       "totalCorrect": 44,
-      "totalPossible": 215,
-      "overallPct": 20.5,
+      "totalPossible": 245,
+      "overallPct": 18.0,
       "avgAccuracy": 45.5,
       "totalScore": 36270,
       "totalTimeSec": 1050,
@@ -6176,8 +6851,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": true,
       "attended": 5,
       "totalCorrect": 43,
-      "totalPossible": 215,
-      "overallPct": 20.0,
+      "totalPossible": 245,
+      "overallPct": 17.6,
       "avgAccuracy": 36.0,
       "totalScore": 36340,
       "totalTimeSec": 1433,
@@ -6231,8 +6906,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": true,
       "attended": 3,
       "totalCorrect": 43,
-      "totalPossible": 215,
-      "overallPct": 20.0,
+      "totalPossible": 245,
+      "overallPct": 17.6,
       "avgAccuracy": 71.3,
       "totalScore": 32900,
       "totalTimeSec": 901,
@@ -6270,8 +6945,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": true,
       "attended": 3,
       "totalCorrect": 31,
-      "totalPossible": 215,
-      "overallPct": 14.4,
+      "totalPossible": 245,
+      "overallPct": 12.7,
       "avgAccuracy": 45.7,
       "totalScore": 23060,
       "totalTimeSec": 1361,
@@ -6309,8 +6984,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": false,
       "attended": 1,
       "totalCorrect": 25,
-      "totalPossible": 215,
-      "overallPct": 11.6,
+      "totalPossible": 245,
+      "overallPct": 10.2,
       "avgAccuracy": 64.0,
       "totalScore": 21700,
       "totalTimeSec": 711,
@@ -6332,8 +7007,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": false,
       "attended": 2,
       "totalCorrect": 21,
-      "totalPossible": 215,
-      "overallPct": 9.8,
+      "totalPossible": 245,
+      "overallPct": 8.6,
       "avgAccuracy": 54.0,
       "totalScore": 17140,
       "totalTimeSec": 449,
@@ -6363,8 +7038,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": true,
       "attended": 2,
       "totalCorrect": 19,
-      "totalPossible": 215,
-      "overallPct": 8.8,
+      "totalPossible": 245,
+      "overallPct": 7.8,
       "avgAccuracy": 48.5,
       "totalScore": 14230,
       "totalTimeSec": 614,
@@ -6394,8 +7069,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": true,
       "attended": 1,
       "totalCorrect": 16,
-      "totalPossible": 215,
-      "overallPct": 7.4,
+      "totalPossible": 245,
+      "overallPct": 6.5,
       "avgAccuracy": 80.0,
       "totalScore": 12930,
       "totalTimeSec": 241,
@@ -6417,8 +7092,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": false,
       "attended": 1,
       "totalCorrect": 13,
-      "totalPossible": 215,
-      "overallPct": 6.0,
+      "totalPossible": 245,
+      "overallPct": 5.3,
       "avgAccuracy": 62.0,
       "totalScore": 10500,
       "totalTimeSec": 322,
@@ -6440,8 +7115,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": true,
       "attended": 1,
       "totalCorrect": 12,
-      "totalPossible": 215,
-      "overallPct": 5.6,
+      "totalPossible": 245,
+      "overallPct": 4.9,
       "avgAccuracy": 60.0,
       "totalScore": 9200,
       "totalTimeSec": 285,
@@ -6463,8 +7138,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": true,
       "attended": 1,
       "totalCorrect": 12,
-      "totalPossible": 215,
-      "overallPct": 5.6,
+      "totalPossible": 245,
+      "overallPct": 4.9,
       "avgAccuracy": 63.0,
       "totalScore": 8410,
       "totalTimeSec": 348,
@@ -6486,8 +7161,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": false,
       "attended": 1,
       "totalCorrect": 11,
-      "totalPossible": 215,
-      "overallPct": 5.1,
+      "totalPossible": 245,
+      "overallPct": 4.5,
       "avgAccuracy": 58.0,
       "totalScore": 8100,
       "totalTimeSec": 369,
@@ -6509,8 +7184,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": true,
       "attended": 1,
       "totalCorrect": 10,
-      "totalPossible": 215,
-      "overallPct": 4.7,
+      "totalPossible": 245,
+      "overallPct": 4.1,
       "avgAccuracy": 50.0,
       "totalScore": 7850,
       "totalTimeSec": 217,
@@ -6532,8 +7207,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": false,
       "attended": 1,
       "totalCorrect": 10,
-      "totalPossible": 215,
-      "overallPct": 4.7,
+      "totalPossible": 245,
+      "overallPct": 4.1,
       "avgAccuracy": 53.0,
       "totalScore": 7250,
       "totalTimeSec": 376,
@@ -6555,8 +7230,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": false,
       "attended": 1,
       "totalCorrect": 5,
-      "totalPossible": 215,
-      "overallPct": 2.3,
+      "totalPossible": 245,
+      "overallPct": 2.0,
       "avgAccuracy": 25.0,
       "totalScore": 3710,
       "totalTimeSec": 376,
@@ -6578,8 +7253,8 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": false,
       "attended": 2,
       "totalCorrect": 4,
-      "totalPossible": 215,
-      "overallPct": 1.9,
+      "totalPossible": 245,
+      "overallPct": 1.6,
       "avgAccuracy": 10.0,
       "totalScore": 3440,
       "totalTimeSec": 64,
@@ -6609,7 +7284,7 @@ window.BOOTCAMP_QUIZZES = {
       "isRoster": false,
       "attended": 0,
       "totalCorrect": 0,
-      "totalPossible": 215,
+      "totalPossible": 245,
       "overallPct": 0.0,
       "avgAccuracy": 0.0,
       "totalScore": 0,

@@ -13,7 +13,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-python "scripts\sync.py" --delay 2.5 >> "logs\sync.log" 2>&1
+python "scripts\sync.py" --delay 2.5 --page-delay 1.2 >> "logs\sync.log" 2>&1
 set EXIT_CODE=%errorlevel%
 
 echo [%date% %time%] Finished with exit code %EXIT_CODE% >> "logs\sync.log"

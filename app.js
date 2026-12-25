@@ -32,7 +32,7 @@
 
   const DEFAULT_MAX_SCORES = {
     contest: 100,
-    quizzes: 215,
+    quizzes: 245,
     codechef: 0, // 0 = auto (max CodeChef solved in cohort)
     practice: 100,
   };
@@ -429,7 +429,7 @@
     const getS = (roll) => state.scoresData.scores[roll] || {};
     return {
       contest: ms.contest > 0 ? ms.contest : autoMax((r) => getS(r.rollNo).contest, 100),
-      quizzes: ms.quizzes > 0 ? ms.quizzes : autoMax((r) => getS(r.rollNo).quizzes, 215),
+      quizzes: ms.quizzes > 0 ? ms.quizzes : autoMax((r) => getS(r.rollNo).quizzes, 245),
       codechef: ms.codechef > 0 ? ms.codechef : autoMax((r) => r.total, 100),
       practice: ms.practice > 0 ? ms.practice : autoMax((r) => getS(r.rollNo).practice, 100),
     };
