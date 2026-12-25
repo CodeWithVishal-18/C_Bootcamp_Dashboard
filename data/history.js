@@ -1,11 +1,11 @@
 // Auto-generated fallback so index.html works directly via file:// without CORS errors.
 window.BOOTCAMP_DATA = {
   "cohort": "C Bootcamp \u2014 SRU",
-  "lastSynced": "2026-12-26T14:55:24+05:30",
+  "lastSynced": "2026-12-26T15:12:20+05:30",
   "source": "codechef",
   "weeks": [
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-26"
   ],
   "students": [
     {
@@ -1034,7 +1034,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         25,
-        32
+        89
       ],
       "solvedProblems": [
         {
@@ -1306,7 +1306,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         72,
-        76
+        108
       ],
       "solvedProblems": [
         {
@@ -1564,9 +1564,123 @@ window.BOOTCAMP_DATA = {
           "time": "1 hours ago",
           "url": "https://www.codechef.com/learn/course/c-beginner-v2-p1/BC01BC01_V2/problems/GSCP003",
           "solutionUrl": "https://www.codechef.com/viewsolution/1413773333"
+        },
+        {
+          "code": "WATESTCASES",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/practice/course/sorting/SORTING/problems/WATESTCASES",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413988199"
+        },
+        {
+          "code": "MINCARS",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/MINCARS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413987536"
+        },
+        {
+          "code": "ELECTN",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/ELECTN",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413987245"
+        },
+        {
+          "code": "QUALIFY",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/QUALIFY",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413986516"
+        },
+        {
+          "code": "NIBBLE",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/NIBBLE",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413986182"
+        },
+        {
+          "code": "SESO15",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH4/problems/SESO15",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413985101"
+        },
+        {
+          "code": "SESO16",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH4/problems/SESO16",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413985020"
+        },
+        {
+          "code": "SESO42",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH6/problems/SESO42",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413984361"
+        },
+        {
+          "code": "SESO41",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH5/problems/SESO41",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413983939"
+        },
+        {
+          "code": "SESO36",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH5/problems/SESO36",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413980109"
+        },
+        {
+          "code": "FLOW011",
+          "score": null,
+          "lang": "C",
+          "time": "09:57 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/FLOW011",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW010",
+          "score": 100,
+          "lang": "C",
+          "time": "09:56 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/FLOW010",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW002",
+          "score": 100,
+          "lang": "C",
+          "time": "09:52 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/FLOW002",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW001",
+          "score": 100,
+          "lang": "C",
+          "time": "06:40 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/FLOW001",
+          "solutionUrl": ""
         }
       ],
-      "partialOnly": []
+      "partialOnly": [
+        "SPCANDY"
+      ]
     },
     {
       "rollNo": "2503A52291",
@@ -1578,7 +1692,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         31,
-        35
+        86
       ],
       "solvedProblems": [
         {
@@ -1692,6 +1806,190 @@ window.BOOTCAMP_DATA = {
           "time": "13 hours ago",
           "url": "https://www.codechef.com/practice/course/binary-search/INTBINS01/problems/TRICOIN",
           "solutionUrl": "https://www.codechef.com/viewsolution/1413315344"
+        },
+        {
+          "code": "SESO06",
+          "score": 100,
+          "lang": "C",
+          "time": "3 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH2/problems/SESO06",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414116587"
+        },
+        {
+          "code": "CHEFAPPS",
+          "score": 100,
+          "lang": "C",
+          "time": "3 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/CHEFAPPS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414112890"
+        },
+        {
+          "code": "WGHTS",
+          "score": 100,
+          "lang": "C",
+          "time": "3 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/WGHTS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414108457"
+        },
+        {
+          "code": "WTRMIXING",
+          "score": 100,
+          "lang": "C",
+          "time": "3 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/WTRMIXING",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414106149"
+        },
+        {
+          "code": "MYSERVE",
+          "score": 100,
+          "lang": "C",
+          "time": "4 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/MYSERVE",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414099619"
+        },
+        {
+          "code": "VALENTINE",
+          "score": 100,
+          "lang": "C",
+          "time": "4 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/VALENTINE",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414096850"
+        },
+        {
+          "code": "CHESSDIST",
+          "score": 100,
+          "lang": "C",
+          "time": "4 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/CHESSDIST",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414095474"
+        },
+        {
+          "code": "SESO16",
+          "score": 100,
+          "lang": "C",
+          "time": "16 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH4/problems/SESO16",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414014081"
+        },
+        {
+          "code": "SESO42",
+          "score": 100,
+          "lang": "C",
+          "time": "16 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH6/problems/SESO42",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414013470"
+        },
+        {
+          "code": "SESO41",
+          "score": 100,
+          "lang": "C",
+          "time": "16 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH5/problems/SESO41",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414013001"
+        },
+        {
+          "code": "MINCOINS",
+          "score": 100,
+          "lang": "C",
+          "time": "07:41 PM 22/12/26",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/MINCOINS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1412617734"
+        },
+        {
+          "code": "FLOW017",
+          "score": 100,
+          "lang": "C",
+          "time": "07:36 PM 22/12/26",
+          "url": "https://www.codechef.com/problems/FLOW017",
+          "solutionUrl": ""
+        },
+        {
+          "code": "RATINGINPRAC",
+          "score": 100,
+          "lang": "C",
+          "time": "07:34 PM 22/12/26",
+          "url": "https://www.codechef.com/problems/RATINGINPRAC",
+          "solutionUrl": ""
+        },
+        {
+          "code": "DOLL",
+          "score": 100,
+          "lang": "C",
+          "time": "07:29 PM 22/12/26",
+          "url": "https://www.codechef.com/problems/DOLL",
+          "solutionUrl": ""
+        },
+        {
+          "code": "SESO05",
+          "score": 100,
+          "lang": "C",
+          "time": "03:36 PM 22/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH1/problems/SESO05",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1412534194"
+        },
+        {
+          "code": "SESO04",
+          "score": 100,
+          "lang": "C",
+          "time": "02:46 PM 22/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH1/problems/SESO04",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1412517305"
+        },
+        {
+          "code": "FLOORS",
+          "score": 100,
+          "lang": "C",
+          "time": "03:40 PM 21/12/26",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/FLOORS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1412041429"
+        },
+        {
+          "code": "SESO03",
+          "score": 100,
+          "lang": "C",
+          "time": "02:23 PM 21/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH1/problems/SESO03",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1412010274"
+        },
+        {
+          "code": "SPCANDY",
+          "score": 100,
+          "lang": "C",
+          "time": "08:52 PM 17/12/26",
+          "url": "https://www.codechef.com/problems/SPCANDY",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW005",
+          "score": 100,
+          "lang": "C",
+          "time": "08:21 PM 17/12/26",
+          "url": "https://www.codechef.com/problems/FLOW005",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW018",
+          "score": 100,
+          "lang": "C",
+          "time": "10:44 AM 17/12/26",
+          "url": "https://www.codechef.com/problems/FLOW018",
+          "solutionUrl": ""
+        },
+        {
+          "code": "HOWMANY",
+          "score": 100,
+          "lang": "C",
+          "time": "09:32 AM 16/12/26",
+          "url": "https://www.codechef.com/problems/HOWMANY",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW007",
+          "score": 100,
+          "lang": "C",
+          "time": "09:05 AM 16/12/26",
+          "url": "https://www.codechef.com/problems/FLOW007",
+          "solutionUrl": ""
         }
       ],
       "partialOnly": []
@@ -1706,7 +2004,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         38,
-        38
+        55
       ],
       "solvedProblems": [
         {
@@ -2012,6 +2310,110 @@ window.BOOTCAMP_DATA = {
           "time": "06:16 PM 14/12/26",
           "url": "https://www.codechef.com/problems/FLOW002",
           "solutionUrl": ""
+        },
+        {
+          "code": "ENCMSG",
+          "score": 100,
+          "lang": "C",
+          "time": "01:01 PM 25/12/26",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/ENCMSG",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413906038"
+        },
+        {
+          "code": "BREAKSTICK",
+          "score": 100,
+          "lang": "C",
+          "time": "12:59 PM 25/12/26",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/BREAKSTICK",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413905667"
+        },
+        {
+          "code": "DIET",
+          "score": 100,
+          "lang": "C",
+          "time": "12:58 PM 25/12/26",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/DIET",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413905549"
+        },
+        {
+          "code": "CNDY",
+          "score": 100,
+          "lang": "C",
+          "time": "12:55 PM 25/12/26",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/CNDY",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413904974"
+        },
+        {
+          "code": "ADJSUMPAR",
+          "score": 100,
+          "lang": "C",
+          "time": "12:47 PM 25/12/26",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/ADJSUMPAR",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413903794"
+        },
+        {
+          "code": "EXAMTIME",
+          "score": 100,
+          "lang": "C",
+          "time": "12:46 PM 25/12/26",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/EXAMTIME",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413903528"
+        },
+        {
+          "code": "ATM2",
+          "score": 100,
+          "lang": "C",
+          "time": "12:21 PM 25/12/26",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/ATM2",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413898009"
+        },
+        {
+          "code": "EZSPEAK",
+          "score": 100,
+          "lang": "C",
+          "time": "12:20 PM 25/12/26",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/EZSPEAK",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413897868"
+        },
+        {
+          "code": "SESO09",
+          "score": 100,
+          "lang": "C",
+          "time": "12:11 PM 25/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH2/problems/SESO09",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413895742"
+        },
+        {
+          "code": "SESO07",
+          "score": 100,
+          "lang": "C",
+          "time": "12:03 PM 25/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH2/problems/SESO07",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413894078"
+        },
+        {
+          "code": "SESO06",
+          "score": 100,
+          "lang": "C",
+          "time": "12:01 PM 25/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH2/problems/SESO06",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413893695"
+        },
+        {
+          "code": "SESO02",
+          "score": 100,
+          "lang": "C",
+          "time": "12:00 PM 25/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH1/problems/SESO02",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413893372"
+        },
+        {
+          "code": "SESO05",
+          "score": 100,
+          "lang": "C",
+          "time": "11:59 AM 25/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH1/problems/SESO05",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413893179"
         }
       ],
       "partialOnly": []
@@ -2682,7 +3084,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         30,
-        32
+        35
       ],
       "solvedProblems": [
         {
@@ -2940,6 +3342,30 @@ window.BOOTCAMP_DATA = {
           "time": "14 hours ago",
           "url": "https://www.codechef.com/practice/course/binary-search/INTBINS01/problems/TRICOIN",
           "solutionUrl": "https://www.codechef.com/viewsolution/1413311059"
+        },
+        {
+          "code": "SESO16",
+          "score": 100,
+          "lang": "C",
+          "time": "16 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH4/problems/SESO16",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414009160"
+        },
+        {
+          "code": "SESO12",
+          "score": 100,
+          "lang": "C",
+          "time": "17 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH3/problems/SESO12",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414002172"
+        },
+        {
+          "code": "SESO15",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH4/problems/SESO15",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413987379"
         }
       ],
       "partialOnly": [
@@ -3295,7 +3721,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         46,
-        46
+        49
       ],
       "solvedProblems": [
         {
@@ -3425,6 +3851,30 @@ window.BOOTCAMP_DATA = {
           "time": "04:26 PM 14/12/26",
           "url": "https://www.codechef.com/problems/FLOW001",
           "solutionUrl": ""
+        },
+        {
+          "code": "SST",
+          "score": 100,
+          "lang": "C",
+          "time": "11:58 AM 25/12/26",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/SST",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413892989"
+        },
+        {
+          "code": "CHESSDIST",
+          "score": 100,
+          "lang": "C",
+          "time": "11:40 AM 25/12/26",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/CHESSDIST",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413889490"
+        },
+        {
+          "code": "FLOORS",
+          "score": 100,
+          "lang": "C",
+          "time": "11:33 AM 25/12/26",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/FLOORS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413887929"
         }
       ],
       "partialOnly": []
@@ -3608,7 +4058,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         23,
-        57
+        73
       ],
       "solvedProblems": [
         {
@@ -3826,6 +4276,46 @@ window.BOOTCAMP_DATA = {
           "time": "21 hours ago",
           "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/SST",
           "solutionUrl": "https://www.codechef.com/viewsolution/1413295766"
+        },
+        {
+          "code": "INSERTPOS",
+          "score": 100,
+          "lang": "C",
+          "time": "13 hours ago",
+          "url": "https://www.codechef.com/practice/course/binary-search/INTBINS01/problems/INSERTPOS",
+          "solutionUrl": ""
+        },
+        {
+          "code": "TRICOIN",
+          "score": 100,
+          "lang": "C",
+          "time": "13 hours ago",
+          "url": "https://www.codechef.com/practice/course/binary-search/INTBINS01/problems/TRICOIN",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414036844"
+        },
+        {
+          "code": "JOHNY",
+          "score": 100,
+          "lang": "C",
+          "time": "14 hours ago",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/JOHNY",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414036205"
+        },
+        {
+          "code": "SESO08",
+          "score": 100,
+          "lang": "C",
+          "time": "10:40 PM 24/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH2/problems/SESO08",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413838656"
+        },
+        {
+          "code": "SESO05",
+          "score": 100,
+          "lang": "C",
+          "time": "10:40 PM 24/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH1/problems/SESO05",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413837947"
         }
       ],
       "partialOnly": []
@@ -3855,7 +4345,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         39,
-        39
+        90
       ],
       "solvedProblems": [
         {
@@ -4041,6 +4531,246 @@ window.BOOTCAMP_DATA = {
           "time": "10:20 PM 14/12/26",
           "url": "https://www.codechef.com/problems/FLOW001",
           "solutionUrl": ""
+        },
+        {
+          "code": "TRANSFORM",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/TRANSFORM",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414063760"
+        },
+        {
+          "code": "FCTRL2",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/FCTRL2",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414063552"
+        },
+        {
+          "code": "FINDSHOES",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/FINDSHOES",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414063308"
+        },
+        {
+          "code": "BATH",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/BATH",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414063110"
+        },
+        {
+          "code": "FLIPCARDS",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/FLIPCARDS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414062837"
+        },
+        {
+          "code": "POLTHIEF",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/POLTHIEF",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414062636"
+        },
+        {
+          "code": "MOVIE2X",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/MOVIE2X",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414062418"
+        },
+        {
+          "code": "MAXTASTE",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/MAXTASTE",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414062221"
+        },
+        {
+          "code": "DISCUS",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/DISCUS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414061153"
+        },
+        {
+          "code": "SEATNUMBER",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/SEATNUMBER",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414060932"
+        },
+        {
+          "code": "JENGA",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/JENGA",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414060665"
+        },
+        {
+          "code": "CHEFSCORE",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/CHEFSCORE",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414060466"
+        },
+        {
+          "code": "MINCARS",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/MINCARS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414060289"
+        },
+        {
+          "code": "ELECTN",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/ELECTN",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414060024"
+        },
+        {
+          "code": "QUALIFY",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/QUALIFY",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414059784"
+        },
+        {
+          "code": "NIBBLE",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/NIBBLE",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414059563"
+        },
+        {
+          "code": "BREAKSTICK",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/BREAKSTICK",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414058054"
+        },
+        {
+          "code": "DIET",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/DIET",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414057823"
+        },
+        {
+          "code": "CNDY",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/CNDY",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414057148"
+        },
+        {
+          "code": "ADJSUMPAR",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/ADJSUMPAR",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414056868"
+        },
+        {
+          "code": "EXAMTIME",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/EXAMTIME",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414056681"
+        },
+        {
+          "code": "ATM2",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/ATM2",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414056467"
+        },
+        {
+          "code": "EZSPEAK",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/EZSPEAK",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414056198"
+        },
+        {
+          "code": "SESO42",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH6/problems/SESO42",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414054477"
+        },
+        {
+          "code": "SESO41",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH5/problems/SESO41",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414054256"
+        },
+        {
+          "code": "SESO36",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH5/problems/SESO36",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414054029"
+        },
+        {
+          "code": "SESO16",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH4/problems/SESO16",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414053801"
+        },
+        {
+          "code": "SESO15",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH4/problems/SESO15",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414052991"
+        },
+        {
+          "code": "SESO12",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH3/problems/SESO12",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414052754"
+        },
+        {
+          "code": "RACE400M",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/practice/course/sorting/SORTING/problems/RACE400M",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414052624"
         }
       ],
       "partialOnly": []
@@ -4200,6 +4930,22 @@ window.BOOTCAMP_DATA = {
           "time": "04:04 PM 22/12/26",
           "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH1/problems/SESO03",
           "solutionUrl": "https://www.codechef.com/viewsolution/1412545651"
+        },
+        {
+          "code": "FLOW017",
+          "score": 100,
+          "lang": "C",
+          "time": "06:50 PM 21/12/26",
+          "url": "https://www.codechef.com/problems/FLOW017",
+          "solutionUrl": ""
+        },
+        {
+          "code": "RATINGINPRAC",
+          "score": 100,
+          "lang": "C",
+          "time": "05:36 PM 21/12/26",
+          "url": "https://www.codechef.com/problems/RATINGINPRAC",
+          "solutionUrl": ""
         }
       ],
       "partialOnly": [
@@ -4674,7 +5420,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         51,
-        84
+        87
       ],
       "solvedProblems": [
         {
@@ -4988,6 +5734,22 @@ window.BOOTCAMP_DATA = {
           "time": "03:51 PM 15/12/26",
           "url": "https://www.codechef.com/problems/FLOW001",
           "solutionUrl": ""
+        },
+        {
+          "code": "CCLEARN",
+          "score": 100,
+          "lang": "C",
+          "time": "20 hours ago",
+          "url": "https://www.codechef.com/practice/course/c/PCL01/problems/CCLEARN",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413963068"
+        },
+        {
+          "code": "INSTNOODLE",
+          "score": 100,
+          "lang": "C",
+          "time": "20 hours ago",
+          "url": "https://www.codechef.com/practice/course/c/PCL01/problems/INSTNOODLE",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413962273"
         }
       ],
       "partialOnly": [
@@ -5004,7 +5766,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         19,
-        27
+        68
       ],
       "solvedProblems": [
         {
@@ -5424,7 +6186,9 @@ window.BOOTCAMP_DATA = {
           "solutionUrl": ""
         }
       ],
-      "partialOnly": []
+      "partialOnly": [
+        "SPCANDY"
+      ]
     },
     {
       "rollNo": "2503A51151",
@@ -5839,6 +6603,142 @@ window.BOOTCAMP_DATA = {
           "time": "03:04 PM 22/12/26",
           "url": "https://www.codechef.com/problems/FLOW018",
           "solutionUrl": ""
+        },
+        {
+          "code": "FLOORS",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/FLOORS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413994888"
+        },
+        {
+          "code": "SPEEDTEST",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/SPEEDTEST",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413994215"
+        },
+        {
+          "code": "MINCOINS",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/MINCOINS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413992374"
+        },
+        {
+          "code": "FLOW017",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/problems/FLOW017",
+          "solutionUrl": ""
+        },
+        {
+          "code": "RATINGINPRAC",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/problems/RATINGINPRAC",
+          "solutionUrl": ""
+        },
+        {
+          "code": "DOLL",
+          "score": 100,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/problems/DOLL",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FCTRL",
+          "score": null,
+          "lang": "C",
+          "time": "18 hours ago",
+          "url": "https://www.codechef.com/problems/FCTRL",
+          "solutionUrl": ""
+        },
+        {
+          "code": "HOWMANY",
+          "score": 100,
+          "lang": "C",
+          "time": "03:29 PM 21/12/26",
+          "url": "https://www.codechef.com/problems/HOWMANY",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW007",
+          "score": 100,
+          "lang": "C",
+          "time": "03:22 PM 21/12/26",
+          "url": "https://www.codechef.com/problems/FLOW007",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW006",
+          "score": 100,
+          "lang": "C",
+          "time": "03:14 PM 21/12/26",
+          "url": "https://www.codechef.com/problems/FLOW006",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW004",
+          "score": 100,
+          "lang": "C",
+          "time": "03:06 PM 21/12/26",
+          "url": "https://www.codechef.com/problems/FLOW004",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW011",
+          "score": null,
+          "lang": "C",
+          "time": "04:18 PM 15/12/26",
+          "url": "https://www.codechef.com/problems/FLOW011",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW010",
+          "score": 100,
+          "lang": "C",
+          "time": "03:40 PM 15/12/26",
+          "url": "https://www.codechef.com/problems/FLOW010",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW014",
+          "score": 100,
+          "lang": "C",
+          "time": "08:48 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/FLOW014",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW013",
+          "score": null,
+          "lang": "C",
+          "time": "08:47 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/FLOW013",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW002",
+          "score": 100,
+          "lang": "C",
+          "time": "08:43 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/FLOW002",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW001",
+          "score": 100,
+          "lang": "C",
+          "time": "04:32 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/FLOW001",
+          "solutionUrl": ""
         }
       ],
       "partialOnly": []
@@ -6039,6 +6939,22 @@ window.BOOTCAMP_DATA = {
           "time": "02:12 PM 15/12/26",
           "url": "https://www.codechef.com/problems/FLOW001",
           "solutionUrl": ""
+        },
+        {
+          "code": "CHESSDIST",
+          "score": 100,
+          "lang": "C",
+          "time": "02:55 PM 24/12/26",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/CHESSDIST",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413566678"
+        },
+        {
+          "code": "FLOORS",
+          "score": 100,
+          "lang": "C",
+          "time": "02:42 PM 24/12/26",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/FLOORS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413556986"
         }
       ],
       "partialOnly": []
@@ -6199,9 +7115,27 @@ window.BOOTCAMP_DATA = {
           "time": "09:26 AM 15/12/26",
           "url": "https://www.codechef.com/problems/FLOW002",
           "solutionUrl": ""
+        },
+        {
+          "code": "SESO08",
+          "score": 100,
+          "lang": "C",
+          "time": "11:20 PM 23/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH2/problems/SESO08",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413278391"
+        },
+        {
+          "code": "CS2023_STK",
+          "score": 100,
+          "lang": "C",
+          "time": "10:50 PM 23/12/26",
+          "url": "https://www.codechef.com/practice/course/arrays-new/ARRAYSP01/problems/CS2023_STK",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413259279"
         }
       ],
-      "partialOnly": []
+      "partialOnly": [
+        "FLOORS"
+      ]
     },
     {
       "rollNo": "2503A53036",
@@ -7468,6 +8402,7 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
+        24,
         24
       ],
       "solvedProblems": [
@@ -7622,6 +8557,46 @@ window.BOOTCAMP_DATA = {
           "time": "09:25 AM 22/12/26",
           "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/FLOORS",
           "solutionUrl": "https://www.codechef.com/viewsolution/1412262293"
+        },
+        {
+          "code": "SPEEDTEST",
+          "score": 100,
+          "lang": "C",
+          "time": "06:01 PM 20/12/26",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/SPEEDTEST",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1411725686"
+        },
+        {
+          "code": "MINCOINS",
+          "score": 100,
+          "lang": "C",
+          "time": "05:59 PM 20/12/26",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/MINCOINS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1411725261"
+        },
+        {
+          "code": "FLOW017",
+          "score": 100,
+          "lang": "C",
+          "time": "05:58 PM 20/12/26",
+          "url": "https://www.codechef.com/problems/FLOW017",
+          "solutionUrl": ""
+        },
+        {
+          "code": "RATINGINPRAC",
+          "score": 100,
+          "lang": "C",
+          "time": "05:57 PM 20/12/26",
+          "url": "https://www.codechef.com/problems/RATINGINPRAC",
+          "solutionUrl": ""
+        },
+        {
+          "code": "DOLL",
+          "score": 100,
+          "lang": "C",
+          "time": "05:54 PM 20/12/26",
+          "url": "https://www.codechef.com/problems/DOLL",
+          "solutionUrl": ""
         }
       ],
       "partialOnly": []
@@ -7635,7 +8610,8 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
-        35
+        35,
+        40
       ],
       "solvedProblems": [
         {
@@ -7829,6 +8805,46 @@ window.BOOTCAMP_DATA = {
           "time": "04:04 PM 15/12/26",
           "url": "https://www.codechef.com/problems/FLOW011",
           "solutionUrl": ""
+        },
+        {
+          "code": "SESO36",
+          "score": 100,
+          "lang": "C",
+          "time": "17 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH5/problems/SESO36",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414005651"
+        },
+        {
+          "code": "SESO16",
+          "score": 100,
+          "lang": "C",
+          "time": "20 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH4/problems/SESO16",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413959024"
+        },
+        {
+          "code": "SESO15",
+          "score": 100,
+          "lang": "C",
+          "time": "20 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH4/problems/SESO15",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413957880"
+        },
+        {
+          "code": "SESO12",
+          "score": 100,
+          "lang": "C",
+          "time": "20 hours ago",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH3/problems/SESO12",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413957252"
+        },
+        {
+          "code": "RACE400M",
+          "score": 100,
+          "lang": "C",
+          "time": "21 hours ago",
+          "url": "https://www.codechef.com/practice/course/sorting/SORTING/problems/RACE400M",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413951983"
         }
       ],
       "partialOnly": [
@@ -7844,6 +8860,7 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
+        31,
         31
       ],
       "solvedProblems": [
@@ -7894,9 +8911,212 @@ window.BOOTCAMP_DATA = {
           "time": "09:16 PM 22/12/26",
           "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/MINCOINS",
           "solutionUrl": "https://www.codechef.com/viewsolution/1412646331"
+        },
+        {
+          "code": "RATINGINPRAC",
+          "score": 100,
+          "lang": "C",
+          "time": "08:36 PM 22/12/26",
+          "url": "https://www.codechef.com/problems/RATINGINPRAC",
+          "solutionUrl": ""
+        },
+        {
+          "code": "DOLL",
+          "score": 100,
+          "lang": "C",
+          "time": "03:41 PM 22/12/26",
+          "url": "https://www.codechef.com/problems/DOLL",
+          "solutionUrl": ""
+        },
+        {
+          "code": "SESO03",
+          "score": 100,
+          "lang": "C",
+          "time": "03:21 PM 22/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH1/problems/SESO03",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1412528450"
+        },
+        {
+          "code": "SPEEDTEST",
+          "score": 100,
+          "lang": "C",
+          "time": "03:04 PM 22/12/26",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/SPEEDTEST",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1412522842"
+        },
+        {
+          "code": "FLOW001",
+          "score": 100,
+          "lang": "C",
+          "time": "02:39 PM 21/12/26",
+          "url": "https://www.codechef.com/problems/FLOW001",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW017",
+          "score": 100,
+          "lang": "C",
+          "time": "08:48 PM 20/12/26",
+          "url": "https://www.codechef.com/problems/FLOW017",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW005",
+          "score": 100,
+          "lang": "C",
+          "time": "08:43 PM 20/12/26",
+          "url": "https://www.codechef.com/problems/FLOW005",
+          "solutionUrl": ""
+        },
+        {
+          "code": "AMSGAME1",
+          "score": 100,
+          "lang": "C",
+          "time": "08:37 PM 20/12/26",
+          "url": "https://www.codechef.com/problems/AMSGAME1",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FCTRL",
+          "score": null,
+          "lang": "C",
+          "time": "08:27 PM 20/12/26",
+          "url": "https://www.codechef.com/problems/FCTRL",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW018",
+          "score": 100,
+          "lang": "C",
+          "time": "01:32 PM 17/12/26",
+          "url": "https://www.codechef.com/problems/FLOW018",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW007",
+          "score": 100,
+          "lang": "C",
+          "time": "12:31 PM 17/12/26",
+          "url": "https://www.codechef.com/problems/FLOW007",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW006",
+          "score": 100,
+          "lang": "C",
+          "time": "12:10 PM 17/12/26",
+          "url": "https://www.codechef.com/problems/FLOW006",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW013",
+          "score": null,
+          "lang": "C",
+          "time": "04:23 PM 15/12/26",
+          "url": "https://www.codechef.com/problems/FLOW013",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW011",
+          "score": null,
+          "lang": "C",
+          "time": "04:19 PM 15/12/26",
+          "url": "https://www.codechef.com/problems/FLOW011",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW002",
+          "score": 100,
+          "lang": "C",
+          "time": "04:11 PM 15/12/26",
+          "url": "https://www.codechef.com/problems/FLOW002",
+          "solutionUrl": ""
+        },
+        {
+          "code": "BIRYANI",
+          "score": 100,
+          "lang": "C",
+          "time": "09:46 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/BIRYANI",
+          "solutionUrl": ""
+        },
+        {
+          "code": "TOP10",
+          "score": 100,
+          "lang": "C",
+          "time": "09:45 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/TOP10",
+          "solutionUrl": ""
+        },
+        {
+          "code": "HEALSE",
+          "score": 100,
+          "lang": "C",
+          "time": "09:43 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/HEALSE",
+          "solutionUrl": ""
+        },
+        {
+          "code": "COMP4",
+          "score": 100,
+          "lang": "C",
+          "time": "09:42 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/COMP4",
+          "solutionUrl": ""
+        },
+        {
+          "code": "MINWAGE",
+          "score": 100,
+          "lang": "C",
+          "time": "09:40 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/MINWAGE",
+          "solutionUrl": ""
+        },
+        {
+          "code": "DIWALIPC",
+          "score": 100,
+          "lang": "C",
+          "time": "09:39 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/DIWALIPC",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1409043856"
+        },
+        {
+          "code": "ELHP",
+          "score": 100,
+          "lang": "C",
+          "time": "09:27 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/ELHP",
+          "solutionUrl": ""
+        },
+        {
+          "code": "ACPLZ",
+          "score": 100,
+          "lang": "C",
+          "time": "09:25 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/ACPLZ",
+          "solutionUrl": ""
+        },
+        {
+          "code": "CHEFPAROLE",
+          "score": 100,
+          "lang": "C",
+          "time": "09:16 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/CHEFPAROLE",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1409032996"
+        },
+        {
+          "code": "MANGOLASSI",
+          "score": 100,
+          "lang": "C",
+          "time": "09:09 PM 14/12/26",
+          "url": "https://www.codechef.com/problems/MANGOLASSI",
+          "solutionUrl": ""
         }
       ],
-      "partialOnly": []
+      "partialOnly": [
+        "HOWMANY",
+        "SPCANDY"
+      ]
     },
     {
       "rollNo": "2503A52222",
@@ -7907,6 +9127,7 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
+        41,
         41
       ],
       "solvedProblems": [
@@ -8084,9 +9305,235 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
-        19
+        19,
+        28
       ],
-      "solvedProblems": [],
+      "solvedProblems": [
+        {
+          "code": "SPEEDTEST",
+          "score": 100,
+          "lang": "C",
+          "time": "07:36 AM 24/12/26",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/SPEEDTEST",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413309676"
+        },
+        {
+          "code": "MINCOINS",
+          "score": 100,
+          "lang": "C",
+          "time": "07:35 AM 24/12/26",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/MINCOINS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413309636"
+        },
+        {
+          "code": "FLOW017",
+          "score": 100,
+          "lang": "C",
+          "time": "07:34 AM 24/12/26",
+          "url": "https://www.codechef.com/problems/FLOW017",
+          "solutionUrl": ""
+        },
+        {
+          "code": "RATINGINPRAC",
+          "score": 100,
+          "lang": "C",
+          "time": "07:33 AM 24/12/26",
+          "url": "https://www.codechef.com/problems/RATINGINPRAC",
+          "solutionUrl": ""
+        },
+        {
+          "code": "DOLL",
+          "score": 100,
+          "lang": "C",
+          "time": "07:33 AM 24/12/26",
+          "url": "https://www.codechef.com/problems/DOLL",
+          "solutionUrl": ""
+        },
+        {
+          "code": "AMSGAME1",
+          "score": 100,
+          "lang": "C",
+          "time": "07:31 AM 24/12/26",
+          "url": "https://www.codechef.com/problems/AMSGAME1",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FCTRL",
+          "score": null,
+          "lang": "C",
+          "time": "07:30 AM 24/12/26",
+          "url": "https://www.codechef.com/problems/FCTRL",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW005",
+          "score": 100,
+          "lang": "C",
+          "time": "07:29 AM 24/12/26",
+          "url": "https://www.codechef.com/problems/FLOW005",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW018",
+          "score": 100,
+          "lang": "C",
+          "time": "07:28 AM 24/12/26",
+          "url": "https://www.codechef.com/problems/FLOW018",
+          "solutionUrl": ""
+        },
+        {
+          "code": "SPCANDY",
+          "score": 100,
+          "lang": "C",
+          "time": "10:03 PM 23/12/26",
+          "url": "https://www.codechef.com/problems/SPCANDY",
+          "solutionUrl": ""
+        },
+        {
+          "code": "HOWMANY",
+          "score": 100,
+          "lang": "C",
+          "time": "10:00 PM 23/12/26",
+          "url": "https://www.codechef.com/problems/HOWMANY",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW007",
+          "score": 100,
+          "lang": "C",
+          "time": "09:58 PM 23/12/26",
+          "url": "https://www.codechef.com/problems/FLOW007",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW006",
+          "score": 100,
+          "lang": "C",
+          "time": "09:54 PM 23/12/26",
+          "url": "https://www.codechef.com/problems/FLOW006",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW004",
+          "score": 100,
+          "lang": "C",
+          "time": "09:52 PM 23/12/26",
+          "url": "https://www.codechef.com/problems/FLOW004",
+          "solutionUrl": ""
+        },
+        {
+          "code": "SESO04",
+          "score": 100,
+          "lang": "C",
+          "time": "07:27 AM 23/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH1/problems/SESO04",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1412715167"
+        },
+        {
+          "code": "CS2023_STK",
+          "score": 100,
+          "lang": "C",
+          "time": "07:16 AM 23/12/26",
+          "url": "https://www.codechef.com/practice/course/arrays-new/ARRAYSP01/problems/CS2023_STK",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1412714646"
+        },
+        {
+          "code": "SQUIDRULE",
+          "score": 100,
+          "lang": "C",
+          "time": "06:57 AM 23/12/26",
+          "url": "https://www.codechef.com/practice/course/arrays-new/ARRAYSP01/problems/SQUIDRULE",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1412713690"
+        },
+        {
+          "code": "SESO03",
+          "score": 100,
+          "lang": "C",
+          "time": "06:44 AM 23/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH1/problems/SESO03",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1412713195"
+        },
+        {
+          "code": "NIBBLE",
+          "score": 100,
+          "lang": "C",
+          "time": "03:16 PM 22/12/26",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/NIBBLE",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1412526986"
+        },
+        {
+          "code": "SST",
+          "score": 100,
+          "lang": "C",
+          "time": "03:07 PM 22/12/26",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/SST",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1412523824"
+        },
+        {
+          "code": "CHESSDIST",
+          "score": 100,
+          "lang": "C",
+          "time": "03:07 PM 22/12/26",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/CHESSDIST",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1412523774"
+        },
+        {
+          "code": "FLOORS",
+          "score": 100,
+          "lang": "C",
+          "time": "03:06 PM 22/12/26",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/FLOORS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1412523716"
+        },
+        {
+          "code": "FLOW013",
+          "score": null,
+          "lang": "C",
+          "time": "02:57 PM 21/12/26",
+          "url": "https://www.codechef.com/problems/FLOW013",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW014",
+          "score": 100,
+          "lang": "C",
+          "time": "02:57 PM 21/12/26",
+          "url": "https://www.codechef.com/problems/FLOW014",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW011",
+          "score": null,
+          "lang": "C",
+          "time": "02:52 PM 21/12/26",
+          "url": "https://www.codechef.com/problems/FLOW011",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW001",
+          "score": 100,
+          "lang": "C",
+          "time": "02:43 PM 21/12/26",
+          "url": "https://www.codechef.com/problems/FLOW001",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW010",
+          "score": 100,
+          "lang": "C",
+          "time": "04:19 PM 15/12/26",
+          "url": "https://www.codechef.com/problems/FLOW010",
+          "solutionUrl": ""
+        },
+        {
+          "code": "FLOW002",
+          "score": 100,
+          "lang": "C",
+          "time": "03:55 PM 15/12/26",
+          "url": "https://www.codechef.com/problems/FLOW002",
+          "solutionUrl": ""
+        }
+      ],
       "partialOnly": []
     }
   ]
