@@ -1,7 +1,7 @@
 // Auto-generated fallback so index.html works directly via file:// without CORS errors.
 window.BOOTCAMP_DATA = {
   "cohort": "C Bootcamp \u2014 SRU",
-  "lastSynced": "2026-12-27T01:11:57+05:30",
+  "lastSynced": "2026-12-26T21:31:43+00:00",
   "source": "codechef",
   "weeks": [
     "2026-12-23",
@@ -537,8 +537,8 @@ window.BOOTCAMP_DATA = {
       "email": "2503A52856@sru.edu.in",
       "section": "Batch 1",
       "handle": "huge_wisp_08",
-      "status": "ok",
-      "errorMessage": "",
+      "status": "error",
+      "errorMessage": "HTTP 429: Too Many Requests",
       "totals": [
         17,
         17,
@@ -690,11 +690,11 @@ window.BOOTCAMP_DATA = {
       "email": "2503A51518@sru.edu.in",
       "section": "Batch 1",
       "handle": "shravika_25",
-      "status": "ok",
-      "errorMessage": "",
+      "status": "error",
+      "errorMessage": "HTTP 429: Too Many Requests",
       "totals": [
         145,
-        146,
+        145,
         146
       ],
       "solvedProblems": [
@@ -1039,7 +1039,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         25,
-        89,
+        102,
         102
       ],
       "solvedProblems": [
@@ -1298,6 +1298,38 @@ window.BOOTCAMP_DATA = {
           "time": "06:32 PM 14/12/26",
           "url": "https://www.codechef.com/problems/FLOW002",
           "solutionUrl": ""
+        },
+        {
+          "code": "SESO41",
+          "score": 100,
+          "lang": "C",
+          "time": "04:24 PM 25/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH5/problems/SESO41",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413937428"
+        },
+        {
+          "code": "SESO36",
+          "score": 100,
+          "lang": "C",
+          "time": "04:16 PM 25/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH5/problems/SESO36",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413936173"
+        },
+        {
+          "code": "SESO16",
+          "score": 100,
+          "lang": "C",
+          "time": "04:11 PM 25/12/26",
+          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH4/problems/SESO16",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413935163"
+        },
+        {
+          "code": "JOHNY",
+          "score": 100,
+          "lang": "C",
+          "time": "04:05 PM 25/12/26",
+          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/JOHNY",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1413934107"
         }
       ],
       "partialOnly": []
@@ -1312,7 +1344,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         72,
-        108,
+        109,
         109
       ],
       "solvedProblems": [
@@ -1683,9 +1715,19 @@ window.BOOTCAMP_DATA = {
           "time": "06:40 PM 14/12/26",
           "url": "https://www.codechef.com/problems/FLOW001",
           "solutionUrl": ""
+        },
+        {
+          "code": "GSCP05",
+          "score": 100,
+          "lang": "C",
+          "time": "5 hours ago",
+          "url": "https://www.codechef.com/learn/course/c-beginner-v2-p1/BC01BC01_V2/problems/GSCP05",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414291258"
         }
       ],
-      "partialOnly": []
+      "partialOnly": [
+        "SPCANDY"
+      ]
     },
     {
       "rollNo": "2503A52291",
@@ -2074,7 +2116,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         38,
-        55,
+        108,
         108
       ],
       "solvedProblems": [
@@ -3383,7 +3425,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         30,
-        35,
+        40,
         40
       ],
       "solvedProblems": [
@@ -3708,7 +3750,9 @@ window.BOOTCAMP_DATA = {
           "solutionUrl": "https://www.codechef.com/viewsolution/1414304554"
         }
       ],
-      "partialOnly": []
+      "partialOnly": [
+        "SPCANDY"
+      ]
     },
     {
       "rollNo": "2503A52209",
@@ -4246,7 +4290,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         39,
-        39,
+        62,
         62
       ],
       "solvedProblems": [
@@ -4401,7 +4445,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         23,
-        73,
+        90,
         90
       ],
       "solvedProblems": [
@@ -4690,7 +4734,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         39,
-        90,
+        105,
         105
       ],
       "solvedProblems": [
@@ -5147,7 +5191,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         18,
-        18,
+        90,
         90
       ],
       "solvedProblems": [
@@ -5818,7 +5862,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         51,
-        87,
+        114,
         114
       ],
       "solvedProblems": [
@@ -6422,7 +6466,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         20,
-        23,
+        83,
         83
       ],
       "solvedProblems": [
@@ -6793,7 +6837,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         39,
-        42,
+        43,
         43
       ],
       "solvedProblems": [
@@ -7908,7 +7952,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         12,
-        22,
+        26,
         26
       ],
       "solvedProblems": [
@@ -8259,7 +8303,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         18,
-        42,
+        82,
         82
       ],
       "solvedProblems": [
@@ -8422,7 +8466,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         30,
-        64,
+        98,
         98
       ],
       "solvedProblems": [
@@ -9486,7 +9530,9 @@ window.BOOTCAMP_DATA = {
           "solutionUrl": "https://www.codechef.com/viewsolution/1413951983"
         }
       ],
-      "partialOnly": []
+      "partialOnly": [
+        "FLOW018"
+      ]
     },
     {
       "rollNo": "2503A52791",
