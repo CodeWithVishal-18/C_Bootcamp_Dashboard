@@ -1,7 +1,7 @@
 // Auto-generated fallback so index.html works directly via file:// without CORS errors.
 window.BOOTCAMP_DATA = {
   "cohort": "C Bootcamp \u2014 SRU",
-  "lastSynced": "2026-12-27T21:52:22+05:30",
+  "lastSynced": "2026-12-27T01:11:57+05:30",
   "source": "codechef",
   "weeks": [
     "2026-12-23",
@@ -537,8 +537,8 @@ window.BOOTCAMP_DATA = {
       "email": "2503A52856@sru.edu.in",
       "section": "Batch 1",
       "handle": "huge_wisp_08",
-      "status": "ok",
-      "errorMessage": "",
+      "status": "error",
+      "errorMessage": "HTTP 429: Too Many Requests",
       "totals": [
         17,
         17,
@@ -692,12 +692,12 @@ window.BOOTCAMP_DATA = {
       "email": "2503A51518@sru.edu.in",
       "section": "Batch 1",
       "handle": "shravika_25",
-      "status": "ok",
-      "errorMessage": "",
+      "status": "error",
+      "errorMessage": "HTTP 429: Too Many Requests",
       "totals": [
         145,
         146,
-        156
+        146
       ],
       "solvedProblems": [
         {
@@ -1122,7 +1122,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         25,
         89,
-        149
+        102
       ],
       "solvedProblems": [
         {
@@ -1380,126 +1380,6 @@ window.BOOTCAMP_DATA = {
           "time": "06:32 PM 14/12/26",
           "url": "https://www.codechef.com/problems/FLOW002",
           "solutionUrl": ""
-        },
-        {
-          "code": "MYSERVE",
-          "score": 100,
-          "lang": "C",
-          "time": "36 min ago",
-          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/MYSERVE",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1414461901"
-        },
-        {
-          "code": "VALENTINE",
-          "score": 100,
-          "lang": "C",
-          "time": "38 min ago",
-          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/VALENTINE",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1414461500"
-        },
-        {
-          "code": "SEARCHINARR",
-          "score": 100,
-          "lang": "C",
-          "time": "10 hours ago",
-          "url": "https://www.codechef.com/practice/course/arrays-new/ARRAYSP01/problems/SEARCHINARR",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1414351315"
-        },
-        {
-          "code": "ONEFULPAIRS",
-          "score": 100,
-          "lang": "C",
-          "time": "10 hours ago",
-          "url": "https://www.codechef.com/practice/course/c/PCL03/problems/ONEFULPAIRS",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1414350351"
-        },
-        {
-          "code": "MARKSTW",
-          "score": 100,
-          "lang": "C",
-          "time": "10 hours ago",
-          "url": "https://www.codechef.com/practice/course/c/PCL03/problems/MARKSTW",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1414350027"
-        },
-        {
-          "code": "CBSPEED",
-          "score": 100,
-          "lang": "C",
-          "time": "10 hours ago",
-          "url": "https://www.codechef.com/practice/course/c/PCL03/problems/CBSPEED",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1414349361"
-        },
-        {
-          "code": "WATERCONS",
-          "score": 100,
-          "lang": "C",
-          "time": "10 hours ago",
-          "url": "https://www.codechef.com/practice/course/c/PCL05/problems/WATERCONS",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1414348270"
-        },
-        {
-          "code": "GDTURN",
-          "score": 100,
-          "lang": "C",
-          "time": "11 hours ago",
-          "url": "https://www.codechef.com/practice/course/c/PCL05/problems/GDTURN",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1414347957"
-        },
-        {
-          "code": "CCLEARN",
-          "score": 100,
-          "lang": "C",
-          "time": "11 hours ago",
-          "url": "https://www.codechef.com/practice/course/c/PCL01/problems/CCLEARN",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1414346300"
-        },
-        {
-          "code": "INSTNOODLE",
-          "score": 100,
-          "lang": "C",
-          "time": "11 hours ago",
-          "url": "https://www.codechef.com/practice/course/c/PCL01/problems/INSTNOODLE",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1414346098"
-        },
-        {
-          "code": "START01",
-          "score": 100,
-          "lang": "C",
-          "time": "11 hours ago",
-          "url": "https://www.codechef.com/practice/course/c/PCL01/problems/START01",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1414345649"
-        },
-        {
-          "code": "SESO41",
-          "score": 100,
-          "lang": "C",
-          "time": "04:24 PM 25/12/26",
-          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH5/problems/SESO41",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1413937428"
-        },
-        {
-          "code": "SESO36",
-          "score": 100,
-          "lang": "C",
-          "time": "04:16 PM 25/12/26",
-          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH5/problems/SESO36",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1413936173"
-        },
-        {
-          "code": "SESO16",
-          "score": 100,
-          "lang": "C",
-          "time": "04:11 PM 25/12/26",
-          "url": "https://www.codechef.com/learn/course/searching-sorting/SORTSEARCH4/problems/SESO16",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1413935163"
-        },
-        {
-          "code": "JOHNY",
-          "score": 100,
-          "lang": "C",
-          "time": "04:05 PM 25/12/26",
-          "url": "https://www.codechef.com/practice/course/1-star-difficulty-problems/DIFF1200/problems/JOHNY",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1413934107"
         }
       ],
       "partialOnly": []
@@ -1515,7 +1395,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         72,
         108,
-        110
+        109
       ],
       "solvedProblems": [
         {
@@ -1885,22 +1765,6 @@ window.BOOTCAMP_DATA = {
           "time": "06:40 PM 14/12/26",
           "url": "https://www.codechef.com/problems/FLOW001",
           "solutionUrl": ""
-        },
-        {
-          "code": "FACEBOOK",
-          "score": 100,
-          "lang": "C",
-          "time": "2 min ago",
-          "url": "https://www.codechef.com/practice/course/sorting/SORTING/problems/FACEBOOK",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1414470014"
-        },
-        {
-          "code": "GSCP05",
-          "score": 100,
-          "lang": "C",
-          "time": "08:51 PM 26/12/26",
-          "url": "https://www.codechef.com/learn/course/c-beginner-v2-p1/BC01BC01_V2/problems/GSCP05",
-          "solutionUrl": "https://www.codechef.com/viewsolution/1414291258"
         }
       ],
       "partialOnly": [
@@ -2351,7 +2215,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         38,
         55,
-        121
+        108
       ],
       "solvedProblems": [
         {
@@ -3788,7 +3652,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         30,
         35,
-        134
+        40
       ],
       "solvedProblems": [
         {
@@ -4841,7 +4705,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         39,
-        39,
+        62,
         62
       ],
       "solvedProblems": [
@@ -4997,7 +4861,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         23,
         73,
-        110
+        90
       ],
       "solvedProblems": [
         {
@@ -5309,7 +5173,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         39,
-        90,
+        105,
         105
       ],
       "solvedProblems": [
@@ -5767,7 +5631,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         18,
         18,
-        120
+        90
       ],
       "solvedProblems": [
         {
@@ -6678,7 +6542,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         51,
         87,
-        120
+        114
       ],
       "solvedProblems": [
         {
@@ -7378,7 +7242,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         20,
         23,
-        88
+        83
       ],
       "solvedProblems": [
         {
@@ -7789,7 +7653,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         39,
         42,
-        45
+        43
       ],
       "solvedProblems": [
         {
@@ -8936,7 +8800,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         12,
         22,
-        35
+        26
       ],
       "solvedProblems": [
         {
@@ -9358,7 +9222,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         18,
-        42,
+        82,
         82
       ],
       "solvedProblems": [
@@ -9522,7 +9386,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         30,
         64,
-        114
+        98
       ],
       "solvedProblems": [
         {
