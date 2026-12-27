@@ -105,7 +105,7 @@ EXACT_ALIASES: Dict[str, str] = {
     "kalagotla fathima": "2503A52371",
     # Nida Noorin
     "nida noorin": "2503A51193",
-    # Jilpally Jahnavi
+    # Jillapally Jahnavi
     "jillapally jahnavi": "2503A52612",
     "jilpally jahnavi": "2503A52612",
     # Chittem. Yogi

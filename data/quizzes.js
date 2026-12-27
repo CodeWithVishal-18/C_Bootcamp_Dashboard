@@ -246,7 +246,7 @@ window.BOOTCAMP_QUIZZES = {
         {
           "rank": 22,
           "rollNo": "2503A52612",
-          "name": "Jilpally Jahnavi",
+          "name": "Jillapally Jahnavi",
           "isRoster": true,
           "correct": 15,
           "total": 20,
@@ -894,7 +894,7 @@ window.BOOTCAMP_QUIZZES = {
         {
           "rank": 38,
           "rollNo": "2503A52612",
-          "name": "Jilpally Jahnavi",
+          "name": "Jillapally Jahnavi",
           "isRoster": true,
           "correct": 8,
           "total": 19,
@@ -1157,7 +1157,7 @@ window.BOOTCAMP_QUIZZES = {
         {
           "rank": 14,
           "rollNo": "2503A52612",
-          "name": "Jilpally Jahnavi",
+          "name": "Jillapally Jahnavi",
           "isRoster": true,
           "correct": 17,
           "total": 21,
@@ -1695,7 +1695,7 @@ window.BOOTCAMP_QUIZZES = {
         {
           "rank": 24,
           "rollNo": "2503A52612",
-          "name": "Jilpally Jahnavi",
+          "name": "Jillapally Jahnavi",
           "isRoster": true,
           "correct": 18,
           "total": 29,
@@ -2057,7 +2057,7 @@ window.BOOTCAMP_QUIZZES = {
         {
           "rank": 23,
           "rollNo": "2503A52612",
-          "name": "Jilpally Jahnavi",
+          "name": "Jillapally Jahnavi",
           "isRoster": true,
           "correct": 20,
           "total": 29,
@@ -2496,7 +2496,7 @@ window.BOOTCAMP_QUIZZES = {
         {
           "rank": 33,
           "rollNo": "2503A52612",
-          "name": "Jilpally Jahnavi",
+          "name": "Jillapally Jahnavi",
           "isRoster": true,
           "correct": 22,
           "total": 39,
@@ -2814,7 +2814,7 @@ window.BOOTCAMP_QUIZZES = {
         {
           "rank": 21,
           "rollNo": "2503A52612",
-          "name": "Jilpally Jahnavi",
+          "name": "Jillapally Jahnavi",
           "isRoster": true,
           "correct": 19,
           "total": 29,
@@ -3352,7 +3352,7 @@ window.BOOTCAMP_QUIZZES = {
         {
           "rank": 34,
           "rollNo": "2503A52612",
-          "name": "Jilpally Jahnavi",
+          "name": "Jillapally Jahnavi",
           "isRoster": true,
           "correct": 16,
           "total": 29,
@@ -5925,7 +5925,7 @@ window.BOOTCAMP_QUIZZES = {
     },
     {
       "rollNo": "2503A52612",
-      "name": "Jilpally Jahnavi",
+      "name": "Jillapally Jahnavi",
       "isRoster": true,
       "attended": 8,
       "totalCorrect": 135,
