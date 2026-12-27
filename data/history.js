@@ -1,7 +1,7 @@
 // Auto-generated fallback so index.html works directly via file:// without CORS errors.
 window.BOOTCAMP_DATA = {
   "cohort": "C Bootcamp \u2014 SRU",
-  "lastSynced": "2026-12-28T00:39:15+05:30",
+  "lastSynced": "2026-12-27T22:06:35+00:00",
   "source": "codechef",
   "weeks": [
     "2026-12-23",
@@ -540,8 +540,8 @@ window.BOOTCAMP_DATA = {
       "email": "2503A52856@sru.edu.in",
       "section": "Batch 1",
       "handle": "huge_wisp_08",
-      "status": "ok",
-      "errorMessage": "",
+      "status": "error",
+      "errorMessage": "HTTP 429: Too Many Requests",
       "totals": [
         17,
         17,
@@ -2377,7 +2377,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         38,
         55,
-        121,
+        155,
         155
       ],
       "solvedProblems": [
@@ -3871,7 +3871,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         19,
         23,
-        26,
+        28,
         28
       ],
       "solvedProblems": [
@@ -4108,7 +4108,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         30,
         35,
-        134,
+        147,
         141
       ],
       "solvedProblems": [
@@ -4639,9 +4639,59 @@ window.BOOTCAMP_DATA = {
           "time": "2 hours ago",
           "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/RECENTCONT",
           "solutionUrl": "https://www.codechef.com/viewsolution/1414475813"
+        },
+        {
+          "code": "NEARESTEXIT",
+          "score": 100,
+          "lang": "C",
+          "time": "2 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/NEARESTEXIT",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414504748"
+        },
+        {
+          "code": "WGHTS",
+          "score": 100,
+          "lang": "C",
+          "time": "2 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/WGHTS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414504419"
+        },
+        {
+          "code": "TRAVELFAST",
+          "score": 100,
+          "lang": "C",
+          "time": "2 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/TRAVELFAST",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414503922"
+        },
+        {
+          "code": "NOTEBOOK",
+          "score": 100,
+          "lang": "C",
+          "time": "2 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/NOTEBOOK",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414503584"
+        },
+        {
+          "code": "THREETOPICS",
+          "score": 100,
+          "lang": "C",
+          "time": "2 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/THREETOPICS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414503238"
+        },
+        {
+          "code": "CHEFAPPS",
+          "score": 100,
+          "lang": "C",
+          "time": "2 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/CHEFAPPS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414502778"
         }
       ],
-      "partialOnly": []
+      "partialOnly": [
+        "SPCANDY"
+      ]
     },
     {
       "rollNo": "2503A52209",
@@ -4792,7 +4842,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         23,
         23,
-        28,
+        29,
         29
       ],
       "solvedProblems": [
@@ -5232,7 +5282,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         39,
         39,
-        62,
+        87,
         81
       ],
       "solvedProblems": [
@@ -5419,6 +5469,22 @@ window.BOOTCAMP_DATA = {
           "time": "1 hours ago",
           "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/SPEEDTEST",
           "solutionUrl": "https://www.codechef.com/viewsolution/1414488890"
+        },
+        {
+          "code": "START01",
+          "score": 100,
+          "lang": "C",
+          "time": "1 hours ago",
+          "url": "https://www.codechef.com/practice/course/c/PCL01/problems/START01",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414507470"
+        },
+        {
+          "code": "FIZZBUZZ2303",
+          "score": 100,
+          "lang": "C",
+          "time": "2 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/FIZZBUZZ2303",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414503648"
         }
       ],
       "partialOnly": [
@@ -5436,7 +5502,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         23,
         73,
-        110,
+        129,
         129
       ],
       "solvedProblems": [
@@ -7018,7 +7084,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         14,
         14,
-        18,
+        26,
         26
       ],
       "solvedProblems": [
@@ -7246,7 +7312,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         51,
         87,
-        120,
+        126,
         126
       ],
       "solvedProblems": [
@@ -7682,7 +7748,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         19,
         68,
-        103,
+        119,
         119
       ],
       "solvedProblems": [
@@ -9265,7 +9331,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         29,
         31,
-        31,
+        41,
         41
       ],
       "solvedProblems": [
