@@ -298,8 +298,8 @@
         </div>
 
         <div class="filter-group">
-          <select id="sectionFilter" class="select-input" aria-label="Filter by section">
-            <option value="ALL">All Sections</option>
+          <select id="sectionFilter" class="select-input" aria-label="Filter by batch">
+            <option value="ALL">All Batches</option>
           </select>
 
           <div class="chip-row" id="statusChips" aria-label="Status filter">
@@ -399,9 +399,14 @@
             <button type="button" class="chip" data-board="practice">Practice (20%)</button>
             <button type="button" class="chip" data-board="edit">✏️ Enter Scores</button>
           </div>
-          <div class="search-box overall-search">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input id="overallSearchInput" type="search" placeholder="Filter by roll no or name…" autocomplete="off" />
+          <div class="overall-controls">
+            <select id="overallBatchFilter" class="select-input overall-batch-filter" aria-label="Filter overall leaderboard by batch">
+              <option value="ALL">All Batches</option>
+            </select>
+            <div class="search-box overall-search">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input id="overallSearchInput" type="search" placeholder="Filter by roll no or name…" autocomplete="off" />
+            </div>
           </div>
         </div>
 
@@ -459,7 +464,7 @@
               <th class="col-pin no-print" title="Pin to watchlist">★</th>
               <th class="sortable" data-sort="rank">Rank <span class="sort-ind"></span></th>
               <th class="sortable" data-sort="name">Student <span class="sort-ind"></span></th>
-              <th class="sortable" data-sort="section">Sec <span class="sort-ind"></span></th>
+              <th class="sortable" data-sort="section">Batch <span class="sort-ind"></span></th>
               <th class="sortable num" data-sort="total">Total Solved <span class="sort-ind"></span></th>
               <th class="sortable num" data-sort="delta">Weekly <span class="sort-ind"></span></th>
               <th class="sortable num" data-sort="xp">XP / Level <span class="sort-ind"></span></th>

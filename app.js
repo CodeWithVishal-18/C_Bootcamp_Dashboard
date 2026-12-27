@@ -742,25 +742,29 @@
       weekSelect.appendChild(opt);
     });
 
-    // Section dropdown
+    // Batch / Section dropdown (synced between main toolbar and Overall Leaderboard)
     const sections = [...new Set(state.data.students.map((s) => s.section))].sort();
-    const secSelect = $("sectionFilter");
     const keepSec = state.section;
-    secSelect.innerHTML = '<option value="ALL">All Sections</option>';
-    sections.forEach((sec) => {
-      const opt = document.createElement("option");
-      opt.value = sec;
-      opt.textContent = `Section ${sec}`;
-      if (sec === keepSec) opt.selected = true;
-      secSelect.appendChild(opt);
-    });
+    const populateBatchSelect = (selEl) => {
+      if (!selEl) return;
+      selEl.innerHTML = '<option value="ALL">All Batches</option>';
+      sections.forEach((sec) => {
+        const opt = document.createElement("option");
+        opt.value = sec;
+        opt.textContent = sec;
+        if (sec === keepSec) opt.selected = true;
+        selEl.appendChild(opt);
+      });
+    };
+    populateBatchSelect($("sectionFilter"));
+    populateBatchSelect($("overallBatchFilter"));
 
     $("targetInput").value = state.target;
 
     // Print meta
     const wLabel = state.data.weeks[state.weekIndex] || "";
     $("printTitle").textContent = `${state.data.cohort} — Progress Report`;
-    $("printMeta").textContent = `Snapshot: Week ${state.weekIndex + 1} (${wLabel}) · Section: ${state.section === "ALL" ? "All Sections" : "Section " + state.section} · Weekly Goal: ${state.target} problems`;
+    $("printMeta").textContent = `Snapshot: Week ${state.weekIndex + 1} (${wLabel}) · Batch: ${state.section === "ALL" ? "All Batches" : state.section} · Weekly Goal: ${state.target} problems`;
   }
 
   // ---------- Render KPI Cards ----------
@@ -1127,6 +1131,19 @@
     return `<span class="status-pill active">Active</span>`;
   }
 
+  function getBatchClass(batch) {
+    const b = String(batch || "").toLowerCase();
+    if (b.includes("2")) return "batch-2";
+    if (b.includes("1")) return "batch-1";
+    return "";
+  }
+
+  function renderBatchBadge(batch, inline = false) {
+    const label = batch || "Batch 1";
+    const cls = getBatchClass(label);
+    return `<span class="sec-badge ${cls}${inline ? " batch-inline" : ""}">${escapeHtml(label)}</span>`;
+  }
+
   function renderTable() {
     updateTabCounts();
 
@@ -1218,7 +1235,7 @@
                 </div>
               </div>
             </td>
-            <td><span class="sec-badge">${escapeHtml(r.section)}</span></td>
+            <td>${renderBatchBadge(r.section)}</td>
             <td class="num">
               <strong>${r.total}</strong>
               ${r.milestone ? `<span class="milestone-tag">${r.milestone}</span>` : ""}
@@ -1365,6 +1382,7 @@
         <tr>
           <th>Roll No</th>
           <th>Student</th>
+          <th>Batch</th>
           <th class="num">CodeChef<br><small style="font-weight:500;">(auto · live)</small></th>
           <th class="num">Contest<br><small style="font-weight:500;">(/${effMax.contest})</small></th>
           <th class="num">Quizzes<br><small style="font-weight:500;">(/${effMax.quizzes})</small></th>
@@ -1379,6 +1397,7 @@
           <tr data-roll="${escapeHtml(r.rollNo)}">
             <td><span class="mono-badge">${escapeHtml(r.rollNo)}</span></td>
             <td><strong>${escapeHtml(r.name)}</strong></td>
+            <td>${renderBatchBadge(r.section)}</td>
             <td class="num"><strong>${r.codechef}</strong></td>
             <td class="num"><input class="score-input" type="number" min="0" step="any" data-field="contest" data-roll="${escapeHtml(r.rollNo)}" value="${r.contest ?? ""}" placeholder="—" /></td>
             <td class="num"><input class="score-input" type="number" min="0" step="any" data-field="quizzes" data-roll="${escapeHtml(r.rollNo)}" value="${r.quizzes ?? ""}" placeholder="—" /></td>
@@ -1397,6 +1416,7 @@
         <tr>
           <th>Rank</th>
           <th>Student</th>
+          <th>Batch</th>
           <th class="num">Contest<br><small style="font-weight:500;">(${w.contest}%)</small></th>
           <th class="num">Quizzes<br><small style="font-weight:500;">(${w.quizzes}%)</small></th>
           <th class="num">CodeChef<br><small style="font-weight:500;">(${w.codechef}%)</small></th>
@@ -1415,6 +1435,7 @@
                 <div class="student-sub">${escapeHtml(r.rollNo)}</div>
               </div>
             </td>
+            <td>${renderBatchBadge(r.section)}</td>
             <td class="num">${fmt(r.contest)}</td>
             <td class="num">${fmt(r.quizzes)}</td>
             <td class="num"><strong>${r.codechef}</strong></td>
@@ -1452,6 +1473,7 @@
       <tr>
         <th>Rank</th>
         <th>Student</th>
+        <th>Batch</th>
         <th class="num">${meta.title} <small style="font-weight:500;">(/${meta.max})</small></th>
         <th class="num">Normalized %</th>
         <th class="num">Weighted Pts <small style="font-weight:500;">(/${meta.weight})</small></th>
@@ -1475,6 +1497,7 @@
                 <div class="student-sub">${escapeHtml(r.rollNo)}</div>
               </div>
             </td>
+            <td>${renderBatchBadge(r.section)}</td>
             <td class="num"><strong>${fmt(val)}</strong></td>
             <td class="num">${r[meta.pctKey].toFixed(1)}%</td>
             <td class="num"><strong>+${r[meta.contribKey].toFixed(1)}</strong></td>
@@ -1504,9 +1527,14 @@
     }
 
     $("quizIncludeGuests").checked = state.quizIncludeGuests;
+    const batchByRoll = new Map(state.data.students.map((st) => [st.rollNo, st.section]));
 
     const filterFn = (item) => {
       if (!state.quizIncludeGuests && !item.isRoster) return false;
+      if (state.section !== "ALL") {
+        const itemBatch = item.rollNo ? batchByRoll.get(item.rollNo) : null;
+        if (itemBatch !== state.section) return false;
+      }
       if (!searchQuery) return true;
       return (
         (item.name || "").toLowerCase().includes(searchQuery) ||
@@ -1544,6 +1572,7 @@
               <div class="student-cell">
                 <div class="student-name">
                   ${escapeHtml(p.name)}
+                  ${p.rollNo && batchByRoll.get(p.rollNo) ? renderBatchBadge(batchByRoll.get(p.rollNo), true) : ""}
                   ${!p.isRoster ? '<span class="guest-tag">Guest</span>' : ""}
                 </div>
                 <div class="student-sub">${escapeHtml(p.rollNo || "Not in CodeChef roster")}</div>
@@ -1608,6 +1637,7 @@
               <div class="student-cell">
                 <div class="student-name">
                   ${escapeHtml(s.name)}
+                  ${s.rollNo && batchByRoll.get(s.rollNo) ? renderBatchBadge(batchByRoll.get(s.rollNo), true) : ""}
                   ${!s.isRoster ? '<span class="guest-tag">Guest</span>' : ""}
                 </div>
                 <div class="student-sub">${escapeHtml(s.rollNo || "Not in CodeChef roster")}</div>
@@ -1834,6 +1864,7 @@
 
     $("modalRoll").textContent = r.rollNo;
     $("modalSection").textContent = r.section;
+    $("modalSection").className = `sec-badge ${getBatchClass(r.section)}`;
     $("modalSyncPill").innerHTML = renderStatusPill(r);
     $("modalName").textContent = r.name;
     $("modalEmail").textContent = r.email || "";
@@ -2393,10 +2424,22 @@
       showToast(`Weekly goal updated to ${v} problems`);
     });
 
-    $("sectionFilter").addEventListener("change", (e) => {
-      state.section = e.target.value;
+    const setBatchFilter = (val) => {
+      state.section = val;
+      if ($("sectionFilter")) $("sectionFilter").value = val;
+      if ($("overallBatchFilter")) $("overallBatchFilter").value = val;
       refreshAll();
+    };
+
+    $("sectionFilter").addEventListener("change", (e) => {
+      setBatchFilter(e.target.value);
     });
+
+    if ($("overallBatchFilter")) {
+      $("overallBatchFilter").addEventListener("change", (e) => {
+        setBatchFilter(e.target.value);
+      });
+    }
 
     $("searchInput").addEventListener("input", (e) => {
       state.search = e.target.value;
@@ -2416,6 +2459,7 @@
       state.status = "all";
       state.search = "";
       $("sectionFilter").value = "ALL";
+      if ($("overallBatchFilter")) $("overallBatchFilter").value = "ALL";
       $("searchInput").value = "";
       document.querySelectorAll("#statusChips .chip").forEach((c) => c.classList.toggle("active", c.dataset.status === "all"));
       refreshAll();
