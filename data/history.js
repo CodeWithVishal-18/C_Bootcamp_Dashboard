@@ -1,7 +1,7 @@
 // Auto-generated fallback so index.html works directly via file:// without CORS errors.
 window.BOOTCAMP_DATA = {
   "cohort": "C Bootcamp \u2014 SRU",
-  "lastSynced": "2026-12-28T00:32:48+05:30",
+  "lastSynced": "2026-12-28T00:39:15+05:30",
   "source": "codechef",
   "weeks": [
     "2026-12-23",
@@ -540,13 +540,13 @@ window.BOOTCAMP_DATA = {
       "email": "2503A52856@sru.edu.in",
       "section": "Batch 1",
       "handle": "huge_wisp_08",
-      "status": "error",
-      "errorMessage": "HTTP 429: Too Many Requests",
+      "status": "ok",
+      "errorMessage": "",
       "totals": [
         17,
         17,
         17,
-        17
+        19
       ],
       "solvedProblems": [
         {
@@ -684,6 +684,22 @@ window.BOOTCAMP_DATA = {
           "time": "08:36 AM 15/12/26",
           "url": "https://www.codechef.com/problems/FLOW002",
           "solutionUrl": ""
+        },
+        {
+          "code": "SST",
+          "score": 100,
+          "lang": "C",
+          "time": "2 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/SST",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414484776"
+        },
+        {
+          "code": "FLOORS",
+          "score": 100,
+          "lang": "C",
+          "time": "2 hours ago",
+          "url": "https://www.codechef.com/practice/course/logical-problems/DIFF800/problems/FLOORS",
+          "solutionUrl": "https://www.codechef.com/viewsolution/1414484020"
         }
       ],
       "partialOnly": [
@@ -696,8 +712,8 @@ window.BOOTCAMP_DATA = {
       "email": "2503A51518@sru.edu.in",
       "section": "Batch 1",
       "handle": "shravika_25",
-      "status": "error",
-      "errorMessage": "HTTP 429: Too Many Requests",
+      "status": "ok",
+      "errorMessage": "",
       "totals": [
         145,
         146,
@@ -10191,6 +10207,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         30,
         64,
+        114,
         114
       ],
       "solvedProblems": [
@@ -10664,6 +10681,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         24,
         25,
+        25,
         25
       ],
       "solvedProblems": [
@@ -10831,6 +10849,7 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
+        24,
         24,
         24,
         24
@@ -11042,6 +11061,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         35,
         40,
+        61,
         61
       ],
       "solvedProblems": [
@@ -11349,6 +11369,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         31,
         31,
+        35,
         35
       ],
       "solvedProblems": [
@@ -11634,6 +11655,7 @@ window.BOOTCAMP_DATA = {
         }
       ],
       "partialOnly": [
+        "HOWMANY",
         "SPCANDY"
       ]
     },
@@ -11646,6 +11668,7 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
+        41,
         41,
         41,
         41
@@ -11826,6 +11849,7 @@ window.BOOTCAMP_DATA = {
       "errorMessage": "",
       "totals": [
         19,
+        28,
         28,
         28
       ],
