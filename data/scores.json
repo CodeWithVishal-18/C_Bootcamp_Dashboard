@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T01:56:02+05:30",
+  "updatedAt": "2026-12-30T02:59:50+05:30",
   "weights": {
     "contest": 35,
     "quizzes": 25,
@@ -247,6 +247,261 @@
       "contest": null,
       "quizzes": 127,
       "practice": 80
+    },
+    "2503A52545": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52095": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51221": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52781": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52660": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52336": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51256": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52378": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51514": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51400": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51382": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52182": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51273": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52745": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51418": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51372": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52275": {
+      "contest": null,
+      "quizzes": null,
+      "practice": 80
+    },
+    "2503A52624": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52750": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52423": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51226": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52086": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51390": {
+      "contest": null,
+      "quizzes": null,
+      "practice": 90
+    },
+    "2503A51272": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51700": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51673": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52771": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52780": {
+      "contest": null,
+      "quizzes": null,
+      "practice": 0
+    },
+    "2503A52642": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52414": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51368": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52518": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52388": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51415": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51133": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51529": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51075": {
+      "contest": null,
+      "quizzes": null,
+      "practice": 97
+    },
+    "2503A51674": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51007": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A54024": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52871": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52219": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51224": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51279": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52848": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52963": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52809": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51104": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A54042": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A52901": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
+    },
+    "2503A51245": {
+      "contest": null,
+      "quizzes": null,
+      "practice": null
     }
   }
 }

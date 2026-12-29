@@ -118,7 +118,7 @@
     notes: loadJSON(STORAGE_KEYS.notes, {}),
     compare: [],
     activeTab: "leaderboard",
-    section: "ALL",
+    section: "Batch 1",
     status: "all",
     search: "",
     sortKey: "rank",
@@ -474,7 +474,7 @@
     const w = state.scoresData.weights;
     const wSum = w.contest + w.quizzes + w.codechef + w.practice;
     const normFactor = wSum > 0 ? 100 / wSum : 0;
-    const effMax = getEffectiveMaxScores(derivedRows);
+    const effMax = getEffectiveMaxScores(allRows);
 
     const calcPct = (val, maxVal) => {
       if (val === null || val === undefined || maxVal <= 0) return 0;
@@ -538,8 +538,10 @@
     const wi = state.weekIndex;
     const prevIdx = wi > 0 ? wi - 1 : -1;
 
-    // Overall rank computation (tie-aware: same total -> same rank)
-    const currOrder = [...students].sort((a, b) => (b.totals[wi] ?? 0) - (a.totals[wi] ?? 0));
+    // Batch-scoped tie-aware CodeChef rank computation (Batch 1 ranked 1..N separately from Batch 2)
+    const activeBatch = state.section !== "ALL" ? state.section : (students[0]?.section || "Batch 1");
+    const rankStudents = students.filter((s) => s.section === activeBatch);
+    const currOrder = [...rankStudents].sort((a, b) => (b.totals[wi] ?? 0) - (a.totals[wi] ?? 0));
     const currRankMap = new Map();
     currOrder.forEach((s, i) => {
       const val = s.totals[wi] ?? 0;
@@ -552,7 +554,7 @@
 
     const prevRankMap = new Map();
     if (prevIdx >= 0) {
-      const prevOrder = [...students].sort((a, b) => (b.totals[prevIdx] ?? 0) - (a.totals[prevIdx] ?? 0));
+      const prevOrder = [...rankStudents].sort((a, b) => (b.totals[prevIdx] ?? 0) - (a.totals[prevIdx] ?? 0));
       prevOrder.forEach((s, i) => {
         const val = s.totals[prevIdx] ?? 0;
         if (i > 0 && val === (prevOrder[i - 1].totals[prevIdx] ?? 0)) {
@@ -785,12 +787,15 @@
       weekSelect.appendChild(opt);
     });
 
-    // Batch / Section dropdown (synced between main toolbar and Overall Leaderboard)
+    // Batch dropdown (strictly separated: Batch 1 OR Batch 2 — never mixed together)
     const sections = [...new Set(state.data.students.map((s) => s.section))].sort();
+    if (sections.length && !sections.includes(state.section)) {
+      state.section = sections[0];
+    }
     const keepSec = state.section;
     const populateBatchSelect = (selEl) => {
       if (!selEl) return;
-      selEl.innerHTML = '<option value="ALL">All Batches</option>';
+      selEl.innerHTML = "";
       sections.forEach((sec) => {
         const opt = document.createElement("option");
         opt.value = sec;
@@ -1229,7 +1234,7 @@
     });
 
     const rows = getFilteredRows();
-    const hasActiveFilter = state.section !== "ALL" || state.status !== "all" || state.search.trim() !== "";
+    const hasActiveFilter = state.status !== "all" || state.search.trim() !== "";
     $("clearFiltersBtn").classList.toggle("hidden", !hasActiveFilter);
     $("showingCount").textContent = `Showing ${rows.length} student${rows.length === 1 ? "" : "s"}`;
 
@@ -1423,7 +1428,10 @@
     $("quizControlsBar").classList.toggle("hidden", !showQuizBar);
     const thead = $("overallTableHead");
     const tbody = $("overallTableBody");
-    const effMax = getEffectiveMaxScores(derivedRows);
+    const effMax = getEffectiveMaxScores(scoped);
+    if ($("overallHeading")) {
+      $("overallHeading").textContent = `Overall Leaderboard — ${state.section} (${scoped.length} students)`;
+    }
     const fmt = (v) => (v === null || v === undefined ? "—" : v);
 
     if (showQuizBar) {
@@ -1712,7 +1720,9 @@
   function renderModalPillars(rollNo) {
     const el = $("modalPillars");
     if (!el) return;
-    const item = computeOverallRows(derivedRows).find((x) => x.rollNo === rollNo);
+    const target = derivedRows.find((x) => x.rollNo === rollNo);
+    const peerRows = target ? derivedRows.filter((x) => x.section === target.section) : derivedRows;
+    const item = computeOverallRows(peerRows).find((x) => x.rollNo === rollNo);
     if (!item) {
       el.innerHTML = "";
       return;
@@ -2516,6 +2526,7 @@
       state.section = val;
       if ($("sectionFilter")) $("sectionFilter").value = val;
       if ($("overallBatchFilter")) $("overallBatchFilter").value = val;
+      computeDerivedRows();
       refreshAll();
     };
 
@@ -2543,11 +2554,8 @@
     });
 
     $("clearFiltersBtn").addEventListener("click", () => {
-      state.section = "ALL";
       state.status = "all";
       state.search = "";
-      $("sectionFilter").value = "ALL";
-      if ($("overallBatchFilter")) $("overallBatchFilter").value = "ALL";
       $("searchInput").value = "";
       document.querySelectorAll("#statusChips .chip").forEach((c) => c.classList.toggle("active", c.dataset.status === "all"));
       refreshAll();
