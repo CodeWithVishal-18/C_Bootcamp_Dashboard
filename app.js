@@ -279,17 +279,39 @@
         totals,
         solvedProblems: Array.isArray(s.solvedProblems)
           ? s.solvedProblems
-              .filter((p) => p && p.code && (p.score === 100 || p.score === null || p.score === undefined))
-              .map((p) => ({
-                code: String(p.code).trim(),
-                score: p.score === 100 ? 100 : null,
-                lang: String(p.lang || "").trim(),
-                time: String(p.time || "").trim(),
-                url: String(p.url || `https://www.codechef.com/problems/${encodeURIComponent(p.code)}`).trim(),
-                solutionUrl: String(p.solutionUrl || "").trim(),
-              }))
+            .filter((p) => p && p.code && (p.score === 100 || p.score === null || p.score === undefined))
+            .map((p) => ({
+              code: String(p.code).trim(),
+              score: p.score === 100 ? 100 : null,
+              lang: String(p.lang || "").trim(),
+              time: String(p.time || "").trim(),
+              url: String(p.url || `https://www.codechef.com/problems/${encodeURIComponent(p.code)}`).trim(),
+              solutionUrl: String(p.solutionUrl || "").trim(),
+            }))
           : [],
         partialOnly: Array.isArray(s.partialOnly) ? s.partialOnly.map(String) : [],
+        skillTests: Array.isArray(s.skillTests)
+          ? s.skillTests
+              .filter((t) => t && t.title)
+              .map((t) => ({
+                slug: String(t.slug || "").trim(),
+                title: String(t.title || "").trim(),
+                score: t.score !== null && t.score !== undefined && Number.isFinite(Number(t.score)) ? Number(t.score) : null,
+                date: String(t.date || "").trim(),
+                url: String(t.url || "").trim(),
+              }))
+          : [],
+        cSkillTest: s.cSkillTest && typeof s.cSkillTest === "object"
+          ? {
+              slug: String(s.cSkillTest.slug || "basic-c-language").trim(),
+              title: String(s.cSkillTest.title || "C language skill test").trim(),
+              score: s.cSkillTest.score !== null && s.cSkillTest.score !== undefined && Number.isFinite(Number(s.cSkillTest.score))
+                ? Number(s.cSkillTest.score)
+                : null,
+              date: String(s.cSkillTest.date || "").trim(),
+              url: String(s.cSkillTest.url || "https://www.codechef.com/skill-test/basic-c-language").trim(),
+            }
+          : null,
       };
     }).filter((s) => s.rollNo);
 
@@ -610,6 +632,7 @@
         rankChange,
         xp: xpInfo.xp,
         xpInfo,
+        cSkillScore: s.cSkillTest && s.cSkillTest.score !== null ? s.cSkillTest.score : null,
         syncError,
         missingHandle,
         statusCategory,
@@ -681,6 +704,14 @@
           return (a.delta - b.delta) * dir || (b.total - a.total);
         case "xp":
           return (a.xp - b.xp) * dir || (b.total - a.total);
+        case "cSkill": {
+          const av = a.cSkillScore;
+          const bv = b.cSkillScore;
+          if (av === null && bv === null) return (a.rank - b.rank);
+          if (av === null) return 1;
+          if (bv === null) return -1;
+          return (av - bv) * dir || (a.rank - b.rank);
+        }
         case "streak":
           return (a.streak - b.streak) * dir || (b.delta - a.delta);
         default:
@@ -747,8 +778,8 @@
       const opt = document.createElement("option");
       opt.value = String(idx);
       const label = idx === state.data.weeks.length - 1
-        ? `Week ${idx + 1} · ${formatDateShort(w)} (Latest)`
-        : `Week ${idx + 1} · ${formatDateShort(w)}`;
+        ? `Day ${idx + 1} · ${formatDateShort(w)} (Latest)`
+        : `Day ${idx + 1} · ${formatDateShort(w)}`;
       opt.textContent = label;
       if (idx === prevSelected) opt.selected = true;
       weekSelect.appendChild(opt);
@@ -1156,6 +1187,16 @@
     return `<span class="sec-badge ${cls}${inline ? " batch-inline" : ""}">${escapeHtml(label)}</span>`;
   }
 
+  function renderSkillPill(cSkillTest) {
+    if (!cSkillTest || cSkillTest.score === null || cSkillTest.score === undefined) {
+      return '<span class="skill-pill none">—</span>';
+    }
+    const sc = Number(cSkillTest.score);
+    const cls = sc >= 80 ? "high" : sc >= 50 ? "mid" : "low";
+    const tip = `${cSkillTest.title || "C language skill test"}${cSkillTest.date ? " · " + cSkillTest.date : ""}`;
+    return `<span class="skill-pill ${cls}" title="${escapeHtml(tip)}">${sc}%</span>`;
+  }
+
   function renderTable() {
     updateTabCounts();
 
@@ -1265,6 +1306,7 @@
                 <span class="lv-badge ${r.xpInfo.level >= 5 ? "high" : ""}">Lv.${r.xpInfo.level} ${escapeHtml(r.xpInfo.title)}</span>
               </div>
             </td>
+            <td class="num">${renderSkillPill(r.cSkillTest)}</td>
             <td class="num">
               <span class="streak-badge ${r.streak >= 4 ? "hot" : ""}">
                 ${r.streak >= 2 ? `🔥 ${r.streak}w` : r.streak === 1 ? "1w" : "—"}
@@ -1273,8 +1315,8 @@
             <td>${renderStatusPill(r)}</td>
             <td class="no-print">
               ${r.handle
-                ? `<a class="handle-link" href="${ccUrl}" target="_blank" rel="noopener noreferrer">CodeChef ↗</a>`
-                : '<span class="muted-tag">N/A</span>'}
+            ? `<a class="handle-link" href="${ccUrl}" target="_blank" rel="noopener noreferrer">CodeChef ↗</a>`
+            : '<span class="muted-tag">N/A</span>'}
             </td>
           </tr>
         `;
@@ -1815,8 +1857,8 @@
       </thead>
       <tbody>
         ${selected
-          .map(
-            (s) => `
+        .map(
+          (s) => `
           <tr>
             <td><strong>${escapeHtml(s.name)}</strong> <span class="muted-tag">${escapeHtml(s.rollNo)}</span></td>
             <td><span class="sec-badge">${escapeHtml(s.section)}</span></td>
@@ -1828,8 +1870,8 @@
             <td class="num">${s.streak}w</td>
             <td class="num">${s.consistency}%</td>
           </tr>`
-          )
-          .join("")}
+        )
+        .join("")}
       </tbody>
     `;
 
@@ -1933,6 +1975,39 @@
 
     renderModalPillars(r.rollNo);
 
+    // CodeChef Skill Tests section
+    const skillBox = $("modalSkillTests");
+    const allSkills = Array.isArray(r.skillTests) ? r.skillTests : [];
+    if (allSkills.length > 0 || r.cSkillTest) {
+      const list = allSkills.length > 0 ? allSkills : [r.cSkillTest];
+      skillBox.innerHTML = `
+        <div class="modal-skills-head">
+          <strong>🧪 CodeChef Skill Tests</strong>
+          <span class="panel-sub">${list.length} attempted</span>
+        </div>
+        <div class="modal-skills-list">
+          ${list.map((st) => {
+            const sc = st.score;
+            const cls = sc === null ? "none" : (sc >= 80 ? "high" : sc >= 50 ? "mid" : "low");
+            const safeUrl = st.url || "https://www.codechef.com/skill-tests";
+            return `
+              <a class="skill-card-chip" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">
+                <span class="skill-pill ${cls}">${sc !== null ? `${sc}%` : "—"}</span>
+                <span>
+                  <div><strong>${escapeHtml(st.title)}</strong></div>
+                  ${st.date ? `<small>${escapeHtml(st.date)}</small>` : ""}
+                </span>
+              </a>
+            `;
+          }).join("")}
+        </div>
+      `;
+      skillBox.classList.remove("hidden");
+    } else {
+      skillBox.innerHTML = "";
+      skillBox.classList.add("hidden");
+    }
+
     // Breakdown table (newest first)
     const rowsHtml = [];
     for (let i = state.weekIndex; i >= 0; i--) {
@@ -2000,9 +2075,8 @@
     const list = getFilteredModalProblems(r);
     const body = $("modalProblemsBody");
     if (!list.length) {
-      body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:18px;">${
-        all.length ? "No problems match your filter." : "No verified 100%/AC problems available for this student."
-      }</td></tr>`;
+      body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:18px;">${all.length ? "No problems match your filter." : "No verified 100%/AC problems available for this student."
+        }</td></tr>`;
       return;
     }
 
@@ -2154,8 +2228,10 @@
       "Total Solved": r.total,
       "Weekly Solved": r.delta,
       "XP Points": r.xp,
-      Level: r.xpInfo.level,
+      "Level": r.xpInfo.level,
       "Rank Title": r.xpInfo.title,
+      "C Skill Test (%)": r.cSkillScore ?? "",
+      "C Skill Test Date": r.cSkillTest?.date || "",
       "Streak (Weeks)": r.streak,
       "Inactive Weeks": r.inactiveWeeks,
       "Consistency (%)": r.consistency,

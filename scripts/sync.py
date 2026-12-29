@@ -138,25 +138,85 @@ def _http_get(url: str, headers: Dict[str, str], timeout: int = 18, retries: int
     return None, "", last_error or "Unknown fetch error"
 
 
-def fetch_codechef_profile(handle: str, timeout: int = 18, retries: int = 2) -> Tuple[Optional[int], Optional[int], str, str]:
+def parse_skill_tests(html: str) -> List[Dict]:
+    """Parse public CodeChef 'Skill tests' cards from a user profile page."""
+    results: List[Dict] = []
+    heading = re.search(r"<h4>\s*Skill tests\s*</h4>", html, re.I)
+    if not heading:
+        return results
+
+    section = html[heading.end():]
+    end_m = re.search(r"<div[^>]*class=['\"]widget\s+(?:badges|recent-activity)['\"]", section, re.I)
+    if end_m:
+        section = section[:end_m.start()]
+
+    blocks = re.findall(
+        r"<div[^>]*class=['\"]skill-tests__block['\"][^>]*>(.*?)</div>\s*(?=<div[^>]*class=['\"]skill-tests__block['\"]|<a[^>]*class=['\"]view-all__cta['\"]|$)",
+        section,
+        re.S | re.I,
+    )
+    for blk in blocks:
+        pct_m = re.search(r"score__percentage['\"]>\s*(\d+(?:\.\d+)?)\s*%", blk, re.I)
+        link_m = re.search(r"<a[^>]*href=['\"]([^'\"]+)['\"][^>]*>\s*<p[^>]*class=['\"]skill-tests__title['\"][^>]*>(.*?)</p>", blk, re.S | re.I)
+        desc_m = re.search(r"skill-tests__description['\"]>(.*?)</div>", blk, re.S | re.I)
+        if not link_m:
+            continue
+        href = html_lib.unescape(link_m.group(1)).strip()
+        slug = href.rstrip("/").split("/")[-1] if href else ""
+        t_text = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", "", link_m.group(2)))).strip()
+        desc = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", "", desc_m.group(1)))).strip() if desc_m else ""
+        score_val: Optional[int] = None
+        if pct_m:
+            fval = float(pct_m.group(1))
+            score_val = int(fval) if fval.is_integer() else round(fval)
+        full_url = f"https://www.codechef.com{href}" if href.startswith("/") else href
+        results.append({
+            "slug": slug,
+            "title": t_text,
+            "score": score_val,
+            "date": desc,
+            "url": full_url,
+        })
+    return results
+
+
+def extract_c_skill_test(skill_tests: List[Dict]) -> Optional[Dict]:
+    """Return the main C language skill test entry if present."""
+    for st in skill_tests:
+        slug = (st.get("slug") or "").lower()
+        title = (st.get("title") or "").lower()
+        if slug == "basic-c-language" or "c language" in title:
+            return dict(st)
+    return None
+
+
+def fetch_codechef_profile_full(
+    handle: str, timeout: int = 18, retries: int = 2
+) -> Tuple[Optional[int], Optional[int], str, List[Dict], str]:
     clean_handle = extract_handle(handle)
     if not clean_handle:
-        return None, None, "", "Empty or invalid CodeChef handle"
+        return None, None, "", [], "Empty or invalid CodeChef handle"
 
     url = f"https://www.codechef.com/users/{urllib.request.quote(clean_handle)}"
     html, final_url, err = _http_get(url, HTML_HEADERS, timeout=timeout, retries=retries)
     if err or html is None:
-        return None, None, "", err
+        return None, None, "", [], err
 
     title = parse_profile_title(html)
     if "/users/" not in final_url.lower():
-        return None, None, title, "CodeChef handle not found (redirected)"
+        return None, None, title, [], "CodeChef handle not found (redirected)"
 
     count = parse_solved_count(html)
     rating = parse_rating(html)
+    skill_tests = parse_skill_tests(html)
     if count is None:
-        return None, rating, title, "Could not parse solved count from profile page"
-    return count, rating, title, ""
+        return None, rating, title, skill_tests, "Could not parse solved count from profile page"
+    return count, rating, title, skill_tests, ""
+
+
+def fetch_codechef_profile(handle: str, timeout: int = 18, retries: int = 2) -> Tuple[Optional[int], Optional[int], str, str]:
+    count, rating, title, _, err = fetch_codechef_profile_full(handle, timeout=timeout, retries=retries)
+    return count, rating, title, err
 
 
 def parse_recent_submission_rows(content_html: str) -> List[Dict]:
@@ -427,6 +487,8 @@ def main() -> int:
         rating = prev.get("rating") if prev else None
         solved_problems: List[Dict] = list(prev.get("solvedProblems", [])) if prev else []
         partial_only: List[str] = list(prev.get("partialOnly", [])) if prev else []
+        skill_tests: List[Dict] = list(prev.get("skillTests", [])) if prev else []
+        c_skill_test: Optional[Dict] = dict(prev["cSkillTest"]) if prev and isinstance(prev.get("cSkillTest"), dict) else None
 
         if not handle:
             totals[week_idx] = last_known
@@ -478,11 +540,16 @@ def main() -> int:
             ok_count += 1
             print(f"[{idx:03d}/{len(roster):03d}] SKIP {roll} ({handle}) -> already ok ({totals[week_idx]} solved)")
         else:
-            solved, fetched_rating, title, error = fetch_codechef_profile(handle)
+            solved, fetched_rating, title, fetched_skills, error = fetch_codechef_profile_full(handle)
             if solved is not None:
                 totals[week_idx] = max(solved, 0)
                 if fetched_rating is not None:
                     rating = fetched_rating
+                skill_tests = fetched_skills
+                c_skill_test = extract_c_skill_test(skill_tests)
+                skill_note = f" | C-test: {c_skill_test['score']}%" if c_skill_test and c_skill_test.get("score") is not None else ""
+                if not skill_note and skill_tests:
+                    skill_note = f" | {len(skill_tests)} skill test(s)"
                 status = "ok"
                 err_msg = ""
                 ok_count += 1
@@ -498,7 +565,7 @@ def main() -> int:
                         prob_note = f" | {len(solved_problems)} problems listed ({len(partial_only)} partial excl., {pages}p)"
                     else:
                         prob_note = f" | problems warn: {perr}"
-                print(f"[{idx:03d}/{len(roster):03d}] OK   {roll} ({handle}) -> {solved} solved{prob_note}")
+                print(f"[{idx:03d}/{len(roster):03d}] OK   {roll} ({handle}) -> {solved} solved{skill_note}{prob_note}", flush=True)
             else:
                 prev_val = totals[week_idx - 1] if week_idx > 0 else totals[week_idx]
                 totals[week_idx] = prev_val
@@ -521,6 +588,8 @@ def main() -> int:
             "totals": totals[: len(weeks)],
             "solvedProblems": solved_problems,
             "partialOnly": partial_only,
+            "skillTests": skill_tests,
+            "cSkillTest": c_skill_test,
         }
         if rating is not None:
             record["rating"] = rating

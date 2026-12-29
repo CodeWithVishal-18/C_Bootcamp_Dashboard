@@ -1759,6 +1759,106 @@ th.sort-desc .sort-ind::after { content: "▼"; color: var(--pink); }
   padding-right: 4px;
 }
 
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.skill-pill.high {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.34);
+  color: #047857;
+}
+
+.skill-pill.mid {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.34);
+  color: #b45309;
+}
+
+.skill-pill.low {
+  background: rgba(244, 63, 94, 0.14);
+  border-color: rgba(244, 63, 94, 0.34);
+  color: #be123c;
+}
+
+.skill-pill.none {
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+[data-theme="dark"] .skill-pill.high {
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .skill-pill.mid {
+  color: #fcd34d;
+}
+
+[data-theme="dark"] .skill-pill.low {
+  color: #fda4af;
+}
+
+.modal-skills {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.modal-skills-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.modal-skills-head strong {
+  font-size: 13px;
+}
+
+.modal-skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-card-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.skill-card-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary);
+}
+
+.skill-card-chip small {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
 .xp-tier {
   display: flex;
   align-items: center;
