@@ -642,6 +642,32 @@ def main() -> int:
 
     save_outputs(payload, args.history, args.history_js)
     print(f"Updated {args.history} and {args.history_js}.")
+
+    # Auto-sync CodeChef C Skill Test scores into data/scores.json & data/scores.js ('practice' / Tests pillar)
+    scores_json = os.path.join(os.path.dirname(args.history), "scores.json")
+    scores_js = os.path.join(os.path.dirname(args.history), "scores.js")
+    if os.path.exists(scores_json):
+        with open(scores_json, mode="r", encoding="utf-8") as f:
+            sc_data = json.load(f)
+        sc_data.setdefault("maxScores", {})["practice"] = 100
+        sc_map = sc_data.setdefault("scores", {})
+        tests_updated = 0
+        for s in payload["students"]:
+            cs = s.get("cSkillTest")
+            val = cs.get("score") if isinstance(cs, dict) and cs.get("score") is not None else None
+            if val is not None:
+                entry = sc_map.setdefault(s["rollNo"], {"contest": None, "quizzes": None, "practice": None})
+                entry["practice"] = val
+                tests_updated += 1
+        sc_data["updatedAt"] = payload["lastSynced"]
+        with open(scores_json, mode="w", encoding="utf-8") as f:
+            json.dump(sc_data, f, indent=2)
+        with open(scores_js, mode="w", encoding="utf-8") as f:
+            f.write("// Auto-generated fallback so index.html works via file:// without CORS errors.\n")
+            f.write("window.BOOTCAMP_SCORES = ")
+            json.dump(sc_data, f, indent=2)
+            f.write(";\n")
+        print(f"Synced {tests_updated} C Skill Test score(s) into {scores_json} and {scores_js}.")
     return 0
 
 

@@ -367,7 +367,7 @@
           <div>
             <h3 class="overall-heading">Overall Combined Leaderboard</h3>
             <p class="panel-sub" id="overallWeightSummary">
-              Weighted formula: Contest 35% · Quizzes 25% · CodeChef 20% · Practice 20%
+              Weighted formula: Contest 35% · Quizzes 25% · CodeChef 20% · Tests 20%
             </p>
           </div>
           <div class="overall-actions">
@@ -375,7 +375,7 @@
             <button id="dlScoresTplBtn" class="btn btn-secondary btn-sm" type="button"
               title="Download pre-filled CSV with all student roll numbers">CSV Template</button>
             <button id="importScoresBtn" class="btn btn-secondary btn-sm" type="button"
-              title="Import Contest, Quizzes & Practice CSV/JSON">Import Scores</button>
+              title="Import Contest, Quizzes & Tests CSV/JSON">Import Scores</button>
             <input id="scoresFileInput" type="file" accept=".csv,.json" hidden />
             <button id="exportScoresJsonBtn" class="btn btn-primary btn-sm" type="button"
               title="Download data/scores.json to save permanently in repo">Save scores.json</button>
@@ -387,7 +387,7 @@
           <div class="weight-seg contest" id="wsContest" style="width:35%">Contest 35%</div>
           <div class="weight-seg quizzes" id="wsQuizzes" style="width:25%">Quizzes 25%</div>
           <div class="weight-seg codechef" id="wsCodechef" style="width:20%">CodeChef 20%</div>
-          <div class="weight-seg practice" id="wsPractice" style="width:20%">Practice 20%</div>
+          <div class="weight-seg practice" id="wsPractice" style="width:20%">Tests 20%</div>
         </div>
 
         <!-- Collapsible Weights & Max Scores Editor -->
@@ -412,7 +412,7 @@
               <input id="mCodechef" type="number" min="0" step="any" />
             </div>
             <div class="we-col">
-              <label>Practice Weight (%)</label>
+              <label>Tests Weight (%)</label>
               <input id="wPractice" type="number" min="0" max="100" step="1" />
               <label class="sub-lbl">Max Score (0 = auto)</label>
               <input id="mPractice" type="number" min="0" step="any" />
@@ -431,7 +431,7 @@
           <div class="sync-alert-left">
             <span>ℹ️</span>
             <span>Only <strong>CodeChef (20%) &amp; Quizzes (25%)</strong> have live scores right now. Contest (35%) and
-              Practice (20%) scores are pending.</span>
+              Tests (20%) scores are pending.</span>
           </div>
         </div>
 
@@ -442,7 +442,7 @@
             <button type="button" class="chip" data-board="contest">Contest (35%)</button>
             <button type="button" class="chip" data-board="quizzes">Quizzes (25%)</button>
             <button type="button" class="chip" data-board="codechef">CodeChef (20%)</button>
-            <button type="button" class="chip" data-board="practice">Practice (20%)</button>
+            <button type="button" class="chip" data-board="practice">Tests (20%)</button>
             <button type="button" class="chip" data-board="edit">✏️ Enter Scores</button>
           </div>
           <div class="overall-controls">

@@ -1332,14 +1332,14 @@
     const f = sum > 0 ? 100 / sum : 0;
 
     $("overallWeightSummary").textContent =
-      `Weighted formula: Contest ${w.contest}% · Quizzes ${w.quizzes}% · CodeChef ${w.codechef}% · Practice ${w.practice}%` +
+      `Weighted formula: Contest ${w.contest}% · Quizzes ${w.quizzes}% · CodeChef ${w.codechef}% · Tests ${w.practice}%` +
       (sum !== 100 ? ` (normalized from ${sum}%)` : "");
 
     const segs = [
       ["wsContest", "Contest", w.contest],
       ["wsQuizzes", "Quizzes", w.quizzes],
       ["wsCodechef", "CodeChef", w.codechef],
-      ["wsPractice", "Practice", w.practice],
+      ["wsPractice", "Tests", w.practice],
     ];
     segs.forEach(([id, label, val]) => {
       const el = $(id);
@@ -1353,7 +1353,7 @@
       contest: `Contest (${w.contest}%)`,
       quizzes: `Quizzes (${w.quizzes}%)`,
       codechef: `CodeChef (${w.codechef}%)`,
-      practice: `Practice (${w.practice}%)`,
+      practice: `Tests (${w.practice}%)`,
     };
     Object.entries(chipLabels).forEach(([key, text]) => {
       const btn = document.querySelector(`#subboardSwitcher .chip[data-board="${key}"]`);
@@ -1394,14 +1394,14 @@
     const missingPillars = [];
     if (!rows.some((r) => r.contest !== null)) missingPillars.push(`Contest (${w.contest}%)`);
     if (!rows.some((r) => r.quizzes !== null)) missingPillars.push(`Quizzes (${w.quizzes}%)`);
-    if (!rows.some((r) => r.practice !== null)) missingPillars.push(`Practice (${w.practice}%)`);
+    if (!rows.some((r) => r.practice !== null)) missingPillars.push(`Tests (${w.practice}%)`);
     const noticeEl = $("overallEmptyNotice");
     if (missingPillars.length > 0) {
       const liveParts = [];
       liveParts.push(`CodeChef (${w.codechef}%)`);
       if (rows.some((r) => r.quizzes !== null)) liveParts.push(`Quizzes (${w.quizzes}%)`);
       if (rows.some((r) => r.contest !== null)) liveParts.push(`Contest (${w.contest}%)`);
-      if (rows.some((r) => r.practice !== null)) liveParts.push(`Practice (${w.practice}%)`);
+      if (rows.some((r) => r.practice !== null)) liveParts.push(`Tests (${w.practice}%)`);
       noticeEl.innerHTML = `<div class="sync-alert-left"><span>ℹ️</span><span><strong>${escapeHtml(missingPillars.join(", "))}</strong> not published yet — currently showing live <strong>${escapeHtml(liveParts.join(" & "))}</strong> scores.</span></div>`;
       noticeEl.classList.remove("hidden");
     } else {
@@ -1440,7 +1440,7 @@
           <th class="num">CodeChef<br><small style="font-weight:500;">(auto · live)</small></th>
           <th class="num">Contest<br><small style="font-weight:500;">(/${effMax.contest})</small></th>
           <th class="num">Quizzes<br><small style="font-weight:500;">(/${effMax.quizzes})</small></th>
-          <th class="num">Practice<br><small style="font-weight:500;">(/${effMax.practice})</small></th>
+          <th class="num">Tests<br><small style="font-weight:500;">(/${effMax.practice})</small></th>
           <th class="num">Overall<br><small style="font-weight:500;">(/100)</small></th>
         </tr>
       `;
@@ -1474,7 +1474,7 @@
           <th class="num">Contest<br><small style="font-weight:500;">(${w.contest}%)</small></th>
           <th class="num">Quizzes<br><small style="font-weight:500;">(${w.quizzes}%)</small></th>
           <th class="num">CodeChef<br><small style="font-weight:500;">(${w.codechef}%)</small></th>
-          <th class="num">Practice<br><small style="font-weight:500;">(${w.practice}%)</small></th>
+          <th class="num">Tests<br><small style="font-weight:500;">(${w.practice}%)</small></th>
           <th class="num">Overall (/100)</th>
         </tr>
       `;
@@ -1496,7 +1496,7 @@
             <td class="num">${fmt(r.practice)}</td>
             <td class="num">
               <div class="overall-score-cell">${r.overallScore.toFixed(1)}</div>
-              <div class="contrib-bar" title="Contest ${r.cContest.toFixed(1)} | Quizzes ${r.cQuizzes.toFixed(1)} | CodeChef ${r.cCodechef.toFixed(1)} | Practice ${r.cPractice.toFixed(1)}">
+              <div class="contrib-bar" title="Contest ${r.cContest.toFixed(1)} | Quizzes ${r.cQuizzes.toFixed(1)} | CodeChef ${r.cCodechef.toFixed(1)} | Tests ${r.cPractice.toFixed(1)}">
                 <span class="c-contest" style="width:${r.cContest.toFixed(1)}%"></span>
                 <span class="c-quizzes" style="width:${r.cQuizzes.toFixed(1)}%"></span>
                 <span class="c-codechef" style="width:${r.cCodechef.toFixed(1)}%"></span>
@@ -1514,7 +1514,7 @@
       contest: { title: "Contest Score", key: "contest", pctKey: "pctContest", contribKey: "cContest", weight: state.scoresData.weights.contest, max: effMax.contest },
       quizzes: { title: "Quizzes Score", key: "quizzes", pctKey: "pctQuizzes", contribKey: "cQuizzes", weight: state.scoresData.weights.quizzes, max: effMax.quizzes },
       codechef: { title: "CodeChef Solved", key: "codechef", pctKey: "pctCodechef", contribKey: "cCodechef", weight: state.scoresData.weights.codechef, max: effMax.codechef },
-      practice: { title: "Practice Problems", key: "practice", pctKey: "pctPractice", contribKey: "cPractice", weight: state.scoresData.weights.practice, max: effMax.practice },
+      practice: { title: "C Skill Test (%)", key: "practice", pctKey: "pctPractice", contribKey: "cPractice", weight: state.scoresData.weights.practice, max: effMax.practice },
     }[board];
 
     rows.sort((a, b) => {
@@ -1723,7 +1723,7 @@
       <div class="pillar-box"><span>Contest (${w.contest}%)</span><strong>${fmt(item.contest)}</strong><small>+${item.cContest.toFixed(1)} pts</small></div>
       <div class="pillar-box"><span>Quizzes (${w.quizzes}%)</span><strong>${fmt(item.quizzes)}</strong><small>+${item.cQuizzes.toFixed(1)} pts</small></div>
       <div class="pillar-box"><span>CodeChef (${w.codechef}%)</span><strong>${item.codechef}</strong><small>+${item.cCodechef.toFixed(1)} pts</small></div>
-      <div class="pillar-box"><span>Practice (${w.practice}%)</span><strong>${fmt(item.practice)}</strong><small>+${item.cPractice.toFixed(1)} pts</small></div>
+      <div class="pillar-box"><span>Tests (${w.practice}%)</span><strong>${fmt(item.practice)}</strong><small>+${item.cPractice.toFixed(1)} pts</small></div>
       <div class="pillar-box overall-box"><span>Overall #${item.overallRank}</span><strong>${item.overallScore.toFixed(1)}</strong><small>out of 100</small></div>
     `;
   }
@@ -2286,11 +2286,11 @@
           [`Contest (/${r.effMax.contest})`]: r.contest ?? "",
           [`Quizzes (/${r.effMax.quizzes})`]: r.quizzes ?? "",
           [`CodeChef (/${r.effMax.codechef})`]: r.codechef,
-          [`Practice (/${r.effMax.practice})`]: r.practice ?? "",
+          [`Tests (/${r.effMax.practice})`]: r.practice ?? "",
           "Contest Pts": Number(r.cContest.toFixed(2)),
           "Quizzes Pts": Number(r.cQuizzes.toFixed(2)),
           "CodeChef Pts": Number(r.cCodechef.toFixed(2)),
-          "Practice Pts": Number(r.cPractice.toFixed(2)),
+          "Tests Pts": Number(r.cPractice.toFixed(2)),
           "Overall Score (/100)": r.overallScore,
         }));
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(overallSheet), "Overall Leaderboard");
