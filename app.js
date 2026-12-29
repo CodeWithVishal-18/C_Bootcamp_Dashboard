@@ -48,6 +48,18 @@
     { level: 6, title: "Pro", min: 1200 },
     { level: 7, title: "Master", min: 1800 },
     { level: 8, title: "Legend", min: 2500 },
+    { level: 9, title: "Grandmaster", min: 3300 },
+    { level: 10, title: "Champion", min: 4200 },
+    { level: 11, title: "Tactician", min: 5200 },
+    { level: 12, title: "Architect", min: 6300 },
+    { level: 13, title: "Vanguard", min: 7500 },
+    { level: 14, title: "Ace", min: 8800 },
+    { level: 15, title: "Prodigy", min: 10200 },
+    { level: 16, title: "Titan", min: 11700 },
+    { level: 17, title: "Mythic", min: 13300 },
+    { level: 18, title: "Immortal", min: 15000 },
+    { level: 19, title: "Sovereign", min: 16800 },
+    { level: 20, title: "Supreme", min: 18800 },
   ];
 
   function computeXP({ total, delta, streak, isBaseline, target }) {
