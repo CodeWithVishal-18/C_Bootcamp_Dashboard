@@ -1,10 +1,7 @@
 name: Sync CodeChef Progress
 
 on:
-  schedule:
-    # Runs automatically every 24 hours at 18:00 UTC (23:30 IST)
-    - cron: "0 18 * * *"
-  workflow_dispatch: # Allows manual trigger from the GitHub Actions tab
+  workflow_dispatch: # Manual trigger from the GitHub Actions tab (cron disabled to prevent merge conflicts with local sync)
 
 permissions:
   contents: write
