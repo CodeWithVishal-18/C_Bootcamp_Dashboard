@@ -1,6 +1,6 @@
 // Auto-generated fallback so index.html works via file:// without CORS errors.
 window.BOOTCAMP_SCORES = {
-  "updatedAt": "2026-12-30T02:59:50+05:30",
+  "updatedAt": "2026-12-31T01:41:59+05:30",
   "weights": {
     "contest": 35,
     "quizzes": 25,
@@ -22,7 +22,7 @@ window.BOOTCAMP_SCORES = {
     "2503A51532": {
       "contest": null,
       "quizzes": 227,
-      "practice": 83
+      "practice": 97
     },
     "2503A52856": {
       "contest": null,
@@ -32,7 +32,7 @@ window.BOOTCAMP_SCORES = {
     "2503A51518": {
       "contest": null,
       "quizzes": 220,
-      "practice": 81
+      "practice": 87
     },
     "2503A51544": {
       "contest": null,
@@ -47,17 +47,17 @@ window.BOOTCAMP_SCORES = {
     "2503A52027": {
       "contest": null,
       "quizzes": 190,
-      "practice": 72
+      "practice": 73
     },
     "2503A52619": {
       "contest": null,
       "quizzes": 207,
-      "practice": 62
+      "practice": 93
     },
     "2503A52291": {
       "contest": null,
       "quizzes": 199,
-      "practice": 67
+      "practice": 83
     },
     "2503A51003": {
       "contest": null,
@@ -67,7 +67,7 @@ window.BOOTCAMP_SCORES = {
     "2503A52869": {
       "contest": null,
       "quizzes": 204,
-      "practice": 93
+      "practice": 97
     },
     "2503A51156": {
       "contest": null,
@@ -97,7 +97,7 @@ window.BOOTCAMP_SCORES = {
     "2503A52618": {
       "contest": null,
       "quizzes": 181,
-      "practice": 73
+      "practice": 90
     },
     "2503A53049": {
       "contest": null,
@@ -112,12 +112,12 @@ window.BOOTCAMP_SCORES = {
     "2503A52540": {
       "contest": null,
       "quizzes": 121,
-      "practice": 73
+      "practice": 83
     },
     "2503A51037": {
       "contest": null,
       "quizzes": 163,
-      "practice": 87
+      "practice": 90
     },
     "2503A52920": {
       "contest": null,
@@ -142,17 +142,17 @@ window.BOOTCAMP_SCORES = {
     "2503A51193": {
       "contest": null,
       "quizzes": 214,
-      "practice": 87
+      "practice": 93
     },
     "2503A52612": {
       "contest": null,
       "quizzes": 157,
-      "practice": 83
+      "practice": 93
     },
     "2503A51208": {
       "contest": null,
       "quizzes": 213,
-      "practice": 83
+      "practice": 90
     },
     "2503A52164": {
       "contest": null,
@@ -172,7 +172,7 @@ window.BOOTCAMP_SCORES = {
     "2503A51140": {
       "contest": null,
       "quizzes": 233,
-      "practice": 80
+      "practice": 97
     },
     "2503A52794": {
       "contest": null,
@@ -182,12 +182,12 @@ window.BOOTCAMP_SCORES = {
     "2503A52310": {
       "contest": null,
       "quizzes": 121,
-      "practice": 73
+      "practice": 97
     },
     "2503A52348": {
       "contest": null,
       "quizzes": 185,
-      "practice": 57
+      "practice": 84
     },
     "2503A53036": {
       "contest": null,
@@ -202,17 +202,17 @@ window.BOOTCAMP_SCORES = {
     "2503A52352": {
       "contest": null,
       "quizzes": 111,
-      "practice": 54
+      "practice": 81
     },
     "2503A52088": {
       "contest": null,
       "quizzes": 152,
-      "practice": 46
+      "practice": 93
     },
     "2503A51365": {
       "contest": null,
       "quizzes": 143,
-      "practice": 53
+      "practice": 77
     },
     "2503A52298": {
       "contest": null,
@@ -227,12 +227,12 @@ window.BOOTCAMP_SCORES = {
     "2503A51304": {
       "contest": null,
       "quizzes": 133,
-      "practice": null
+      "practice": 63
     },
     "2503A52307": {
       "contest": null,
       "quizzes": 159,
-      "practice": 71
+      "practice": 87
     },
     "2503A52791": {
       "contest": null,
@@ -242,7 +242,7 @@ window.BOOTCAMP_SCORES = {
     "2503A52222": {
       "contest": null,
       "quizzes": 118,
-      "practice": 77
+      "practice": 93
     },
     "2503A52538": {
       "contest": null,
