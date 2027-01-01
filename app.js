@@ -2868,6 +2868,20 @@
     if ($("certDownloadPdfBtn")) {
       $("certDownloadPdfBtn").addEventListener("click", downloadCertificatePdf);
     }
+    if ($("certExitVerifyBtn")) {
+      $("certExitVerifyBtn").addEventListener("click", () => {
+        document.body.classList.remove("cert-verify-mode");
+        $("certExitVerifyBtn").classList.add("hidden");
+        const cleanUrl = window.location.pathname + window.location.hash;
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, "", cleanUrl);
+        }
+        state.activeTab = "leaderboard";
+        document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === "leaderboard"));
+        refreshAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
     if ($("certCopyVerifyBtn")) {
       $("certCopyVerifyBtn").addEventListener("click", async () => {
         const cert = getApprovedCert(state.selectedCertRoll);
@@ -3497,10 +3511,13 @@
         document.querySelectorAll("#trendToggle .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === "total"));
       }
       refreshAll();
-      // Support direct certificate verification links (?cert=2503A52869)
+      // Support standalone certificate verification links (?cert=2503A52869)
       const certParam = new URLSearchParams(window.location.search).get("cert");
       if (certParam) {
+        document.body.classList.add("cert-verify-mode");
+        if ($("certExitVerifyBtn")) $("certExitVerifyBtn").classList.remove("hidden");
         openCertificatesTab(certParam.trim().toUpperCase());
+        window.scrollTo({ top: 0 });
       }
     } catch (err) {
       $("syncText").textContent = "Failed to load dataset";
