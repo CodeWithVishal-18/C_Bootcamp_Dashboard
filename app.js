@@ -24,9 +24,9 @@
   };
 
   const DEFAULT_WEIGHTS = {
-    contest: 35,
-    quizzes: 25,
-    codechef: 20,
+    contest: 55,
+    quizzes: 20,
+    codechef: 5,
     practice: 20,
   };
 
@@ -133,6 +133,7 @@
       weights: { ...DEFAULT_WEIGHTS },
       maxScores: { ...DEFAULT_MAX_SCORES },
       scores: {},
+      contestMeta: {},
     },
     overallBoard: "overall",
     overallSearch: "",
@@ -395,11 +396,26 @@
         };
       });
     }
+    const contestMeta = {};
+    if (raw?.contestMeta && typeof raw.contestMeta === "object") {
+      Object.entries(raw.contestMeta).forEach(([roll, entry]) => {
+        if (!roll || !entry || typeof entry !== "object") return;
+        contestMeta[String(roll).trim()] = {
+          handle: String(entry.handle || ""),
+          rawScore: cleanNumOrNull(entry.rawScore),
+          time: String(entry.time || ""),
+          rank: cleanNumOrNull(entry.rank),
+          basePoints: cleanNumOrNull(entry.basePoints),
+          note: String(entry.note || ""),
+        };
+      });
+    }
     return {
       updatedAt: String(raw?.updatedAt || ""),
       weights,
       maxScores,
       scores,
+      contestMeta,
     };
   }
 
@@ -491,6 +507,7 @@
 
     const items = allRows.map((r) => {
       const sc = state.scoresData.scores[r.rollNo] || {};
+      const contestMeta = state.scoresData.contestMeta?.[r.rollNo] || null;
       const contest = sc.contest ?? null;
       const quizzes = sc.quizzes ?? null;
       const practice = sc.practice ?? null;
@@ -511,6 +528,7 @@
       return {
         ...r,
         contest,
+        contestMeta,
         quizzes,
         practice,
         codechef,
@@ -1357,10 +1375,14 @@
     const sum = w.contest + w.quizzes + w.codechef + w.practice;
     const f = sum > 0 ? 100 / sum : 0;
 
+    const useCodechef = w.codechef > 0;
+    const summaryParts = [];
+    if (w.contest > 0) summaryParts.push("Contest");
+    if (w.quizzes > 0) summaryParts.push("Quizzes");
+    if (useCodechef) summaryParts.push("CodeChef");
+    if (w.practice > 0) summaryParts.push("Tests");
     $("overallWeightSummary").textContent =
-      `Weighted formula: Contest ${w.contest}% · Quizzes ${w.quizzes}% · CodeChef ${w.codechef}%` +
-      (useTests ? ` · Tests ${w.practice}%` : "") +
-      (sum !== 100 ? ` (normalized from ${sum}%)` : "");
+      `Combined score from ${summaryParts.join(" · ")}`;
 
     const segs = [
       ["wsContest", "Contest", w.contest],
@@ -1375,21 +1397,22 @@
       el.classList.toggle("hidden", val <= 0);
     });
 
-    // Update subboard chip labels dynamically (hide Tests tab for Batch 2)
+    // Update subboard chip labels dynamically without exposing weight percentages
     const chipLabels = {
-      contest: `Contest (${w.contest}%)`,
-      quizzes: `Quizzes (${w.quizzes}%)`,
-      codechef: `CodeChef (${w.codechef}%)`,
-      practice: `Tests (${rawW.practice}%)`,
+      contest: "Contest",
+      quizzes: "Quizzes",
+      codechef: "CodeChef",
+      practice: "Tests",
     };
     Object.entries(chipLabels).forEach(([key, text]) => {
       const btn = document.querySelector(`#subboardSwitcher .chip[data-board="${key}"]`);
       if (btn) {
         btn.textContent = text;
         if (key === "practice") btn.classList.toggle("hidden", !useTests);
+        if (key === "codechef") btn.classList.toggle("hidden", !useCodechef);
       }
     });
-    if (!useTests && state.overallBoard === "practice") {
+    if ((!useTests && state.overallBoard === "practice") || (!useCodechef && state.overallBoard === "codechef")) {
       state.overallBoard = "overall";
       document.querySelectorAll("#subboardSwitcher .chip").forEach((c) => c.classList.toggle("active", c.dataset.board === "overall"));
     }
@@ -1426,18 +1449,19 @@
     // Dynamic notice listing only pillars that still have no scores
     const useTests = includesTestsPillar(state.section);
     const w = state.scoresData.weights;
+    const useCodechef = w.codechef > 0;
     const missingPillars = [];
-    if (!rows.some((r) => r.contest !== null)) missingPillars.push(`Contest (${w.contest}%)`);
-    if (!rows.some((r) => r.quizzes !== null)) missingPillars.push(`Quizzes (${w.quizzes}%)`);
-    if (useTests && !rows.some((r) => r.practice !== null)) missingPillars.push(`Tests (${w.practice}%)`);
+    if (w.contest > 0 && !rows.some((r) => r.contest !== null)) missingPillars.push("Contest");
+    if (w.quizzes > 0 && !rows.some((r) => r.quizzes !== null)) missingPillars.push("Quizzes");
+    if (useTests && w.practice > 0 && !rows.some((r) => r.practice !== null)) missingPillars.push("Tests");
     const noticeEl = $("overallEmptyNotice");
     if (missingPillars.length > 0) {
       const liveParts = [];
-      liveParts.push(`CodeChef (${w.codechef}%)`);
-      if (rows.some((r) => r.quizzes !== null)) liveParts.push(`Quizzes (${w.quizzes}%)`);
-      if (rows.some((r) => r.contest !== null)) liveParts.push(`Contest (${w.contest}%)`);
-      if (useTests && rows.some((r) => r.practice !== null)) liveParts.push(`Tests (${w.practice}%)`);
-      noticeEl.innerHTML = `<div class="sync-alert-left"><span>ℹ️</span><span><strong>${escapeHtml(missingPillars.join(", "))}</strong> not published yet — currently showing live <strong>${escapeHtml(liveParts.join(" & "))}</strong> scores.</span></div>`;
+      if (useCodechef) liveParts.push("CodeChef");
+      if (rows.some((r) => r.quizzes !== null)) liveParts.push("Quizzes");
+      if (rows.some((r) => r.contest !== null)) liveParts.push("Contest");
+      if (useTests && rows.some((r) => r.practice !== null)) liveParts.push("Tests");
+      noticeEl.innerHTML = `<div class="sync-alert-left"><span>ℹ️</span><span><strong>${escapeHtml(missingPillars.join(", "))}</strong> not published yet${liveParts.length ? ` — currently showing live <strong>${escapeHtml(liveParts.join(" & "))}</strong> scores` : ""}.</span></div>`;
       noticeEl.classList.remove("hidden");
     } else {
       noticeEl.classList.add("hidden");
@@ -1504,15 +1528,16 @@
     if (board === "overall") {
       rows.sort((a, b) => a.overallRank - b.overallRank || b.codechef - a.codechef);
       const w = state.scoresData.weights;
+      const showCC = w.codechef > 0;
       thead.innerHTML = `
         <tr>
           <th>Rank</th>
           <th>Student</th>
           <th>Batch</th>
-          <th class="num">Contest<br><small style="font-weight:500;">(${w.contest}%)</small></th>
-          <th class="num">Quizzes<br><small style="font-weight:500;">(${w.quizzes}%)</small></th>
-          <th class="num">CodeChef<br><small style="font-weight:500;">(${w.codechef}%)</small></th>
-          ${useTests ? `<th class="num">Tests<br><small style="font-weight:500;">(${w.practice}%)</small></th>` : ""}
+          <th class="num">Contest</th>
+          <th class="num">Quizzes</th>
+          ${showCC ? `<th class="num">CodeChef</th>` : ""}
+          ${useTests ? `<th class="num">Tests</th>` : ""}
           <th class="num">Overall (/100)</th>
         </tr>
       `;
@@ -1528,16 +1553,16 @@
               </div>
             </td>
             <td>${renderBatchBadge(r.section)}</td>
-            <td class="num">${fmt(r.contest)}</td>
+            <td class="num">${r.contest !== null ? Number(r.contest).toFixed(1) : "—"}</td>
             <td class="num">${fmt(r.quizzes)}</td>
-            <td class="num"><strong>${r.codechef}</strong></td>
+            ${showCC ? `<td class="num"><strong>${r.codechef}</strong></td>` : ""}
             ${useTests ? `<td class="num">${fmt(r.practice)}</td>` : ""}
             <td class="num">
               <div class="overall-score-cell">${r.overallScore.toFixed(1)}</div>
-              <div class="contrib-bar" title="Contest ${r.cContest.toFixed(1)} | Quizzes ${r.cQuizzes.toFixed(1)} | CodeChef ${r.cCodechef.toFixed(1)}${useTests ? ` | Tests ${r.cPractice.toFixed(1)}` : ""}">
+              <div class="contrib-bar" title="Contest ${r.cContest.toFixed(1)} | Quizzes ${r.cQuizzes.toFixed(1)}${showCC ? ` | CodeChef ${r.cCodechef.toFixed(1)}` : ""}${useTests ? ` | Tests ${r.cPractice.toFixed(1)}` : ""}">
                 <span class="c-contest" style="width:${r.cContest.toFixed(1)}%"></span>
                 <span class="c-quizzes" style="width:${r.cQuizzes.toFixed(1)}%"></span>
-                <span class="c-codechef" style="width:${r.cCodechef.toFixed(1)}%"></span>
+                ${showCC ? `<span class="c-codechef" style="width:${r.cCodechef.toFixed(1)}%"></span>` : ""}
                 ${useTests ? `<span class="c-practice" style="width:${r.cPractice.toFixed(1)}%"></span>` : ""}
               </div>
             </td>
@@ -1548,8 +1573,9 @@
     }
 
     // Individual pillar leaderboard (contest, codechef, quizzes, practice)
+    const isContestBoard = board === "contest";
     const meta = {
-      contest: { title: "Contest Score", key: "contest", pctKey: "pctContest", contribKey: "cContest", weight: state.scoresData.weights.contest, max: effMax.contest },
+      contest: { title: "Contest Pts", key: "contest", pctKey: "pctContest", contribKey: "cContest", weight: state.scoresData.weights.contest, max: effMax.contest },
       quizzes: { title: "Quizzes Score", key: "quizzes", pctKey: "pctQuizzes", contribKey: "cQuizzes", weight: state.scoresData.weights.quizzes, max: effMax.quizzes },
       codechef: { title: "CodeChef Solved", key: "codechef", pctKey: "pctCodechef", contribKey: "cCodechef", weight: state.scoresData.weights.codechef, max: effMax.codechef },
       practice: { title: "C Skill Test (%)", key: "practice", pctKey: "pctPractice", contribKey: "cPractice", weight: state.scoresData.weights.practice, max: effMax.practice },
@@ -1566,9 +1592,10 @@
         <th>Rank</th>
         <th>Student</th>
         <th>Batch</th>
+        ${isContestBoard ? `<th class="num">Raw (/700)</th><th class="num">Time</th>` : ""}
         <th class="num">${meta.title} <small style="font-weight:500;">(/${meta.max})</small></th>
         <th class="num">Normalized %</th>
-        <th class="num">Weighted Pts <small style="font-weight:500;">(/${meta.weight})</small></th>
+        <th class="num">Weighted Pts</th>
         <th class="num">Overall (/100)</th>
       </tr>
     `;
@@ -1580,6 +1607,10 @@
         const val = r[meta.key];
         const rank = val === null ? "—" : (i > 0 && val === lastVal ? lastRank : (lastRank = i + 1));
         lastVal = val;
+        const cm = r.contestMeta;
+        const rawCell = isContestBoard
+          ? `<td class="num">${cm && cm.rawScore !== null ? cm.rawScore.toFixed(2) : "—"}</td><td class="num"><span class="mono-badge">${cm && cm.time ? escapeHtml(cm.time) : "—"}</span></td>`
+          : "";
         return `
           <tr class="clickable-row" data-roll="${escapeHtml(r.rollNo)}">
             <td><strong>${rank === "—" ? "—" : `#${rank}`}</strong></td>
@@ -1590,7 +1621,8 @@
               </div>
             </td>
             <td>${renderBatchBadge(r.section)}</td>
-            <td class="num"><strong>${fmt(val)}</strong></td>
+            ${rawCell}
+            <td class="num"><strong>${isContestBoard && val !== null ? Number(val).toFixed(1) : fmt(val)}</strong>${isContestBoard && cm && cm.note ? `<div class="student-sub" style="color:var(--danger,#e11d48);font-weight:600;">${escapeHtml(cm.note)}</div>` : ""}</td>
             <td class="num">${r[meta.pctKey].toFixed(1)}%</td>
             <td class="num"><strong>+${r[meta.contribKey].toFixed(1)}</strong></td>
             <td class="num overall-score-cell">${r.overallScore.toFixed(1)}</td>
@@ -1759,12 +1791,17 @@
     }
     const w = state.scoresData.weights;
     const useTests = includesTestsPillar(item.section);
+    const useCC = w.codechef > 0;
     const fmt = (v) => (v === null || v === undefined ? "—" : v);
+    const cm = item.contestMeta;
+    const contestHint = cm && cm.rawScore !== null
+      ? `+${item.cContest.toFixed(1)} pts · ${cm.rawScore}/700 (${cm.time})${cm.note ? ` · ${cm.note}` : ""}`
+      : `+${item.cContest.toFixed(1)} pts`;
     el.innerHTML = `
-      <div class="pillar-box"><span>Contest (${w.contest}%)</span><strong>${fmt(item.contest)}</strong><small>+${item.cContest.toFixed(1)} pts</small></div>
-      <div class="pillar-box"><span>Quizzes (${w.quizzes}%)</span><strong>${fmt(item.quizzes)}</strong><small>+${item.cQuizzes.toFixed(1)} pts</small></div>
-      <div class="pillar-box"><span>CodeChef (${w.codechef}%)</span><strong>${item.codechef}</strong><small>+${item.cCodechef.toFixed(1)} pts</small></div>
-      ${useTests ? `<div class="pillar-box"><span>Tests (${w.practice}%)</span><strong>${fmt(item.practice)}</strong><small>+${item.cPractice.toFixed(1)} pts</small></div>` : ""}
+      <div class="pillar-box"><span>Contest</span><strong>${item.contest !== null ? Number(item.contest).toFixed(1) : "—"}</strong><small>${escapeHtml(contestHint)}</small></div>
+      <div class="pillar-box"><span>Quizzes</span><strong>${fmt(item.quizzes)}</strong><small>+${item.cQuizzes.toFixed(1)} pts</small></div>
+      ${useCC ? `<div class="pillar-box"><span>CodeChef</span><strong>${item.codechef}</strong><small>+${item.cCodechef.toFixed(1)} pts</small></div>` : ""}
+      ${useTests ? `<div class="pillar-box"><span>Tests</span><strong>${fmt(item.practice)}</strong><small>+${item.cPractice.toFixed(1)} pts</small></div>` : ""}
       <div class="pillar-box overall-box"><span>Overall #${item.overallRank}</span><strong>${item.overallScore.toFixed(1)}</strong><small>out of 100</small></div>
     `;
   }

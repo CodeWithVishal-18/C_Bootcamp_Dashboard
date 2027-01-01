@@ -370,7 +370,7 @@
           <div>
             <h3 class="overall-heading" id="overallHeading">Overall Leaderboard — Batch 1</h3>
             <p class="panel-sub" id="overallWeightSummary">
-              Weighted formula: Contest 35% · Quizzes 25% · CodeChef 20% · Tests 20%
+              Combined ranking across Contest, Quizzes, CodeChef &amp; Tests
             </p>
           </div>
           <div class="overall-actions">
@@ -385,11 +385,11 @@
           </div>
         </div>
 
-        <!-- Weight Legend Pills -->
-        <div class="weight-bar" aria-label="Weight breakdown">
-          <div class="weight-seg contest" id="wsContest" style="width:35%">Contest 35%</div>
-          <div class="weight-seg quizzes" id="wsQuizzes" style="width:25%">Quizzes 25%</div>
-          <div class="weight-seg codechef" id="wsCodechef" style="width:20%">CodeChef 20%</div>
+        <!-- Weight Legend Pills (hidden from students) -->
+        <div class="weight-bar hidden" aria-label="Weight breakdown">
+          <div class="weight-seg contest" id="wsContest" style="width:55%">Contest 55%</div>
+          <div class="weight-seg quizzes" id="wsQuizzes" style="width:20%">Quizzes 20%</div>
+          <div class="weight-seg codechef" id="wsCodechef" style="width:5%">CodeChef 5%</div>
           <div class="weight-seg practice" id="wsPractice" style="width:20%">Tests 20%</div>
         </div>
 
@@ -441,11 +441,11 @@
         <!-- Sub-Leaderboard Switcher -->
         <div class="subboard-bar">
           <div class="chip-row" id="subboardSwitcher">
-            <button type="button" class="chip active" data-board="overall">🏅 Overall (100%)</button>
-            <button type="button" class="chip" data-board="contest">Contest (35%)</button>
-            <button type="button" class="chip" data-board="quizzes">Quizzes (25%)</button>
-            <button type="button" class="chip" data-board="codechef">CodeChef (20%)</button>
-            <button type="button" class="chip" data-board="practice">Tests (20%)</button>
+            <button type="button" class="chip active" data-board="overall">🏅 Overall</button>
+            <button type="button" class="chip" data-board="contest">Contest</button>
+            <button type="button" class="chip" data-board="quizzes">Quizzes</button>
+            <button type="button" class="chip" data-board="codechef">CodeChef</button>
+            <button type="button" class="chip" data-board="practice">Tests</button>
             <button type="button" class="chip" data-board="edit">✏️ Enter Scores</button>
           </div>
           <div class="overall-controls">
