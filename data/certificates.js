@@ -34,6 +34,7 @@ window.BOOTCAMP_CERTIFICATES = {
     },
     "2503A51193": {
       "name": "Nida Noorin",
+      "award": "TOP PERFORMER · LOGICAL THINKING",
       "certId": "SRUCSAIBM193"
     },
     "2503A51304": {
@@ -50,10 +51,12 @@ window.BOOTCAMP_CERTIFICATES = {
     },
     "2503A51518": {
       "name": "A. Shravika Reddy",
+      "award": "TOP PERFORMER · LOGICAL THINKING",
       "certId": "SRUCSAIBM518"
     },
     "2503A51532": {
       "name": "Podari Deekshitha",
+      "award": "TOP PERFORMER · LOGICAL THINKING",
       "certId": "SRUCSAIBM532"
     },
     "2503A51698": {
