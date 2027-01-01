@@ -1,7 +1,7 @@
 // Auto-generated fallback so index.html works directly via file:// without CORS errors.
 window.BOOTCAMP_DATA = {
   "cohort": "C Bootcamp \u2014 SRU",
-  "lastSynced": "2026-12-31T01:41:59+05:30",
+  "lastSynced": "2027-01-01T22:55:50+05:30",
   "source": "codechef",
   "weeks": [
     "2026-12-23",
@@ -10,7 +10,8 @@ window.BOOTCAMP_DATA = {
     "2026-12-28",
     "2026-12-29",
     "2026-12-30",
-    "2026-12-31"
+    "2026-12-31",
+    "2027-01-01"
   ],
   "students": [
     {
@@ -22,6 +23,7 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
+        22,
         22,
         22,
         22,
@@ -226,6 +228,7 @@ window.BOOTCAMP_DATA = {
         100,
         100,
         128,
+        203,
         203,
         203
       ],
@@ -856,6 +859,7 @@ window.BOOTCAMP_DATA = {
         19,
         19,
         19,
+        19,
         19
       ],
       "solvedProblems": [
@@ -1033,7 +1037,8 @@ window.BOOTCAMP_DATA = {
         156,
         159,
         175,
-        214
+        214,
+        216
       ],
       "solvedProblems": [
         {
@@ -1456,18 +1461,18 @@ window.BOOTCAMP_DATA = {
       "partialOnly": [],
       "skillTests": [
         {
+          "slug": "SVAGXSP",
+          "title": "Module Assessment: Getting started with C",
+          "score": 100,
+          "date": "Attempted on December 2026",
+          "url": "https://www.codechef.com/skill-test/SVAGXSP"
+        },
+        {
           "slug": "basic-c-language",
           "title": "C language Skill test",
           "score": 87,
           "date": "Attempted on December 2026",
           "url": "https://www.codechef.com/skill-test/basic-c-language"
-        },
-        {
-          "slug": "SVAGXSP",
-          "title": "Module Assessment: Getting started with C",
-          "score": 87,
-          "date": "Attempted on December 2026",
-          "url": "https://www.codechef.com/skill-test/SVAGXSP"
         }
       ],
       "cSkillTest": {
@@ -1487,6 +1492,7 @@ window.BOOTCAMP_DATA = {
       "status": "missing",
       "errorMessage": "No CodeChef profile URL provided",
       "totals": [
+        0,
         0,
         0,
         0,
@@ -1515,6 +1521,7 @@ window.BOOTCAMP_DATA = {
         0,
         0,
         0,
+        0,
         0
       ],
       "solvedProblems": [],
@@ -1537,6 +1544,7 @@ window.BOOTCAMP_DATA = {
         149,
         149,
         180,
+        224,
         224
       ],
       "solvedProblems": [
@@ -1957,6 +1965,7 @@ window.BOOTCAMP_DATA = {
         110,
         153,
         171,
+        206,
         206
       ],
       "solvedProblems": [
@@ -2403,7 +2412,8 @@ window.BOOTCAMP_DATA = {
         119,
         122,
         139,
-        207
+        207,
+        210
       ],
       "solvedProblems": [
         {
@@ -2912,7 +2922,8 @@ window.BOOTCAMP_DATA = {
         155,
         193,
         235,
-        319
+        319,
+        321
       ],
       "solvedProblems": [
         {
@@ -4005,7 +4016,8 @@ window.BOOTCAMP_DATA = {
         52,
         200,
         318,
-        362
+        362,
+        376
       ],
       "solvedProblems": [
         {
@@ -5193,6 +5205,7 @@ window.BOOTCAMP_DATA = {
         0,
         0,
         0,
+        0,
         0
       ],
       "solvedProblems": [],
@@ -5209,6 +5222,7 @@ window.BOOTCAMP_DATA = {
       "status": "missing",
       "errorMessage": "No CodeChef profile URL provided",
       "totals": [
+        0,
         0,
         0,
         0,
@@ -5237,6 +5251,7 @@ window.BOOTCAMP_DATA = {
         28,
         91,
         175,
+        201,
         201
       ],
       "solvedProblems": [
@@ -6166,7 +6181,8 @@ window.BOOTCAMP_DATA = {
         147,
         161,
         199,
-        233
+        233,
+        239
       ],
       "solvedProblems": [
         {
@@ -7070,7 +7086,8 @@ window.BOOTCAMP_DATA = {
         15,
         56,
         79,
-        175
+        175,
+        201
       ],
       "solvedProblems": [
         {
@@ -7227,6 +7244,7 @@ window.BOOTCAMP_DATA = {
         29,
         89,
         105,
+        135,
         135
       ],
       "solvedProblems": [
@@ -7555,6 +7573,7 @@ window.BOOTCAMP_DATA = {
         49,
         49,
         91,
+        91,
         91
       ],
       "solvedProblems": [
@@ -7744,6 +7763,7 @@ window.BOOTCAMP_DATA = {
         0,
         0,
         0,
+        0,
         0
       ],
       "solvedProblems": [],
@@ -7766,7 +7786,8 @@ window.BOOTCAMP_DATA = {
         87,
         100,
         115,
-        152
+        152,
+        167
       ],
       "solvedProblems": [
         {
@@ -8037,7 +8058,8 @@ window.BOOTCAMP_DATA = {
         129,
         200,
         246,
-        342
+        342,
+        345
       ],
       "solvedProblems": [
         {
@@ -8489,6 +8511,7 @@ window.BOOTCAMP_DATA = {
         0,
         0,
         0,
+        0,
         0
       ],
       "solvedProblems": [],
@@ -8510,6 +8533,7 @@ window.BOOTCAMP_DATA = {
         105,
         105,
         105,
+        147,
         147,
         147
       ],
@@ -9139,6 +9163,7 @@ window.BOOTCAMP_DATA = {
         0,
         0,
         0,
+        0,
         0
       ],
       "solvedProblems": [],
@@ -9157,6 +9182,7 @@ window.BOOTCAMP_DATA = {
       "totals": [
         18,
         18,
+        120,
         120,
         120,
         120,
@@ -9596,6 +9622,7 @@ window.BOOTCAMP_DATA = {
         49,
         130,
         185,
+        250,
         250
       ],
       "solvedProblems": [
@@ -10385,6 +10412,7 @@ window.BOOTCAMP_DATA = {
         28,
         111,
         127,
+        172,
         172
       ],
       "solvedProblems": [
@@ -10720,7 +10748,8 @@ window.BOOTCAMP_DATA = {
         126,
         147,
         200,
-        260
+        260,
+        267
       ],
       "solvedProblems": [
         {
@@ -11621,7 +11650,8 @@ window.BOOTCAMP_DATA = {
         119,
         124,
         193,
-        217
+        217,
+        232
       ],
       "solvedProblems": [
         {
@@ -12362,7 +12392,8 @@ window.BOOTCAMP_DATA = {
         88,
         88,
         99,
-        136
+        136,
+        138
       ],
       "solvedProblems": [
         {
@@ -12755,6 +12786,13 @@ window.BOOTCAMP_DATA = {
       ],
       "skillTests": [
         {
+          "slug": "DHNSZXP",
+          "title": "Module Assessment: Operators",
+          "score": 5,
+          "date": "Attempted on December 2026",
+          "url": "https://www.codechef.com/skill-test/DHNSZXP"
+        },
+        {
           "slug": "basic-c-language",
           "title": "C language Skill test",
           "score": 52,
@@ -12785,6 +12823,7 @@ window.BOOTCAMP_DATA = {
         0,
         0,
         0,
+        0,
         0
       ],
       "solvedProblems": [],
@@ -12807,7 +12846,8 @@ window.BOOTCAMP_DATA = {
         47,
         100,
         148,
-        202
+        202,
+        204
       ],
       "solvedProblems": [
         {
@@ -13316,6 +13356,7 @@ window.BOOTCAMP_DATA = {
         21,
         99,
         110,
+        112,
         112
       ],
       "solvedProblems": [
@@ -13569,6 +13610,7 @@ window.BOOTCAMP_DATA = {
         93,
         215,
         233,
+        342,
         342
       ],
       "solvedProblems": [
@@ -13838,6 +13880,7 @@ window.BOOTCAMP_DATA = {
         43,
         103,
         130,
+        207,
         207
       ],
       "solvedProblems": [
@@ -14245,6 +14288,7 @@ window.BOOTCAMP_DATA = {
         24,
         45,
         68,
+        72,
         72
       ],
       "solvedProblems": [
@@ -14484,6 +14528,7 @@ window.BOOTCAMP_DATA = {
         0,
         0,
         0,
+        0,
         0
       ],
       "solvedProblems": [],
@@ -14506,6 +14551,7 @@ window.BOOTCAMP_DATA = {
         35,
         115,
         155,
+        209,
         209
       ],
       "solvedProblems": [
@@ -14882,6 +14928,7 @@ window.BOOTCAMP_DATA = {
         13,
         13,
         66,
+        233,
         233
       ],
       "solvedProblems": [
@@ -15033,7 +15080,8 @@ window.BOOTCAMP_DATA = {
         116,
         159,
         174,
-        241
+        241,
+        300
       ],
       "solvedProblems": [
         {
@@ -15302,6 +15350,7 @@ window.BOOTCAMP_DATA = {
         116,
         138,
         153,
+        203,
         203
       ],
       "solvedProblems": [
@@ -15851,7 +15900,8 @@ window.BOOTCAMP_DATA = {
         25,
         26,
         55,
-        64
+        64,
+        102
       ],
       "solvedProblems": [
         {
@@ -16072,7 +16122,8 @@ window.BOOTCAMP_DATA = {
         24,
         24,
         24,
-        129
+        129,
+        203
       ],
       "solvedProblems": [
         {
@@ -16693,6 +16744,7 @@ window.BOOTCAMP_DATA = {
         61,
         61,
         136,
+        200,
         200
       ],
       "solvedProblems": [
@@ -17140,6 +17192,7 @@ window.BOOTCAMP_DATA = {
         35,
         120,
         141,
+        155,
         155
       ],
       "solvedProblems": [
@@ -17540,7 +17593,8 @@ window.BOOTCAMP_DATA = {
         41,
         102,
         116,
-        327
+        327,
+        404
       ],
       "solvedProblems": [
         {
@@ -17803,7 +17857,8 @@ window.BOOTCAMP_DATA = {
         28,
         28,
         52,
-        164
+        164,
+        208
       ],
       "solvedProblems": [
         {
@@ -18058,6 +18113,7 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
+        202,
         202,
         202,
         202,
@@ -18735,6 +18791,7 @@ window.BOOTCAMP_DATA = {
         88,
         88,
         88,
+        200,
         200
       ],
       "solvedProblems": [
@@ -19008,6 +19065,7 @@ window.BOOTCAMP_DATA = {
         106,
         106,
         106,
+        202,
         202
       ],
       "solvedProblems": [
@@ -19191,6 +19249,7 @@ window.BOOTCAMP_DATA = {
         138,
         138,
         138,
+        203,
         203
       ],
       "solvedProblems": [
@@ -19768,6 +19827,7 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
+        205,
         205,
         205,
         205,
@@ -21087,7 +21147,8 @@ window.BOOTCAMP_DATA = {
         334,
         334,
         334,
-        347
+        347,
+        348
       ],
       "solvedProblems": [
         {
@@ -22102,6 +22163,7 @@ window.BOOTCAMP_DATA = {
         277,
         277,
         277,
+        414,
         414
       ],
       "solvedProblems": [
@@ -23175,7 +23237,8 @@ window.BOOTCAMP_DATA = {
         111,
         111,
         111,
-        201
+        201,
+        204
       ],
       "solvedProblems": [
         {
@@ -23489,6 +23552,7 @@ window.BOOTCAMP_DATA = {
         201,
         201,
         201,
+        202,
         202
       ],
       "solvedProblems": [
@@ -24176,6 +24240,7 @@ window.BOOTCAMP_DATA = {
         200,
         200,
         200,
+        356,
         356
       ],
       "solvedProblems": [
@@ -24991,7 +25056,8 @@ window.BOOTCAMP_DATA = {
         206,
         206,
         206,
-        206
+        206,
+        252
       ],
       "solvedProblems": [
         {
@@ -25078,6 +25144,7 @@ window.BOOTCAMP_DATA = {
         70,
         70,
         70,
+        202,
         202
       ],
       "solvedProblems": [
@@ -25408,7 +25475,8 @@ window.BOOTCAMP_DATA = {
         71,
         71,
         71,
-        182
+        182,
+        215
       ],
       "solvedProblems": [
         {
@@ -25777,6 +25845,7 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
+        210,
         210,
         210,
         210,
@@ -26790,6 +26859,7 @@ window.BOOTCAMP_DATA = {
         174,
         174,
         174,
+        201,
         201
       ],
       "solvedProblems": [
@@ -27605,6 +27675,7 @@ window.BOOTCAMP_DATA = {
         43,
         43,
         43,
+        201,
         201
       ],
       "solvedProblems": [
@@ -27766,6 +27837,7 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
+        237,
         237,
         237,
         237,
@@ -28820,6 +28892,7 @@ window.BOOTCAMP_DATA = {
         200,
         200,
         200,
+        201,
         201
       ],
       "solvedProblems": [
@@ -29739,6 +29812,7 @@ window.BOOTCAMP_DATA = {
         144,
         144,
         144,
+        200,
         200
       ],
       "solvedProblems": [
@@ -30338,7 +30412,8 @@ window.BOOTCAMP_DATA = {
         150,
         150,
         150,
-        150
+        150,
+        201
       ],
       "solvedProblems": [
         {
@@ -30545,6 +30620,7 @@ window.BOOTCAMP_DATA = {
         64,
         64,
         64,
+        201,
         201
       ],
       "solvedProblems": [
@@ -30842,6 +30918,7 @@ window.BOOTCAMP_DATA = {
         180,
         180,
         180,
+        225,
         225
       ],
       "solvedProblems": [
@@ -31705,6 +31782,7 @@ window.BOOTCAMP_DATA = {
         245,
         245,
         245,
+        248,
         248
       ],
       "solvedProblems": [
@@ -32091,6 +32169,7 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
+        210,
         210,
         210,
         210,
@@ -33256,6 +33335,7 @@ window.BOOTCAMP_DATA = {
         97,
         97,
         97,
+        203,
         203
       ],
       "solvedProblems": [
@@ -33791,6 +33871,7 @@ window.BOOTCAMP_DATA = {
         154,
         154,
         154,
+        206,
         206
       ],
       "solvedProblems": [
@@ -34582,6 +34663,7 @@ window.BOOTCAMP_DATA = {
         209,
         209,
         209,
+        210,
         210
       ],
       "solvedProblems": [
@@ -35207,6 +35289,7 @@ window.BOOTCAMP_DATA = {
         109,
         109,
         109,
+        211,
         211
       ],
       "solvedProblems": [
@@ -35694,6 +35777,7 @@ window.BOOTCAMP_DATA = {
         0,
         0,
         0,
+        0,
         0
       ],
       "solvedProblems": [],
@@ -35710,6 +35794,7 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
+        218,
         218,
         218,
         218,
@@ -36707,6 +36792,7 @@ window.BOOTCAMP_DATA = {
         0,
         0,
         0,
+        0,
         0
       ],
       "solvedProblems": [],
@@ -36729,6 +36815,7 @@ window.BOOTCAMP_DATA = {
         210,
         210,
         210,
+        217,
         217
       ],
       "solvedProblems": [
@@ -37832,6 +37919,7 @@ window.BOOTCAMP_DATA = {
         51,
         51,
         51,
+        84,
         84
       ],
       "solvedProblems": [
@@ -37995,6 +38083,7 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
+        209,
         209,
         209,
         209,
@@ -39184,6 +39273,7 @@ window.BOOTCAMP_DATA = {
         195,
         195,
         195,
+        215,
         215
       ],
       "solvedProblems": [
@@ -39943,6 +40033,7 @@ window.BOOTCAMP_DATA = {
         85,
         85,
         85,
+        208,
         208
       ],
       "solvedProblems": [
@@ -40184,6 +40275,7 @@ window.BOOTCAMP_DATA = {
         168,
         168,
         168,
+        200,
         200
       ],
       "solvedProblems": [
@@ -40534,6 +40626,7 @@ window.BOOTCAMP_DATA = {
         122,
         122,
         122,
+        201,
         201
       ],
       "solvedProblems": [
@@ -40941,6 +41034,7 @@ window.BOOTCAMP_DATA = {
         202,
         202,
         202,
+        204,
         204
       ],
       "solvedProblems": [
@@ -41974,6 +42068,7 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
+        200,
         200,
         200,
         200,
@@ -43227,6 +43322,7 @@ window.BOOTCAMP_DATA = {
         75,
         75,
         75,
+        201,
         201
       ],
       "solvedProblems": [
@@ -43842,6 +43938,7 @@ window.BOOTCAMP_DATA = {
         0,
         0,
         0,
+        0,
         0
       ],
       "solvedProblems": [],
@@ -43858,6 +43955,7 @@ window.BOOTCAMP_DATA = {
       "status": "missing",
       "errorMessage": "No CodeChef profile URL provided",
       "totals": [
+        0,
         0,
         0,
         0,
@@ -43886,6 +43984,7 @@ window.BOOTCAMP_DATA = {
         0,
         0,
         0,
+        0,
         0
       ],
       "solvedProblems": [],
@@ -43902,6 +44001,7 @@ window.BOOTCAMP_DATA = {
       "status": "missing",
       "errorMessage": "No CodeChef profile URL provided",
       "totals": [
+        0,
         0,
         0,
         0,
@@ -43930,6 +44030,7 @@ window.BOOTCAMP_DATA = {
         0,
         0,
         0,
+        0,
         0
       ],
       "solvedProblems": [],
@@ -43946,6 +44047,7 @@ window.BOOTCAMP_DATA = {
       "status": "ok",
       "errorMessage": "",
       "totals": [
+        4,
         4,
         4,
         4,
@@ -43983,6 +44085,7 @@ window.BOOTCAMP_DATA = {
         0,
         0,
         0,
+        0,
         0
       ],
       "solvedProblems": [],
@@ -43999,6 +44102,7 @@ window.BOOTCAMP_DATA = {
       "status": "missing",
       "errorMessage": "No CodeChef profile URL provided",
       "totals": [
+        0,
         0,
         0,
         0,
@@ -44027,6 +44131,7 @@ window.BOOTCAMP_DATA = {
         0,
         0,
         0,
+        0,
         0
       ],
       "solvedProblems": [],
@@ -44043,6 +44148,7 @@ window.BOOTCAMP_DATA = {
       "status": "missing",
       "errorMessage": "No CodeChef profile URL provided",
       "totals": [
+        0,
         0,
         0,
         0,

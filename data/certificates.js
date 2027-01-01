@@ -23,6 +23,21 @@ window.BOOTCAMP_CERTIFICATES = {
       "name": "Chittem. Yogi",
       "award": "THIRD PLACE",
       "certId": "SRUCSAIBM208"
+    },
+    "2503A51390": {
+      "name": "Masani Sharanya",
+      "award": "FIRST PLACE",
+      "certId": "SRUCSAIBM390"
+    },
+    "2503A51226": {
+      "name": "Gandra Bala Aditya Reddy",
+      "award": "SECOND PLACE",
+      "certId": "SRUCSAIBM226"
+    },
+    "2503A52624": {
+      "name": "Mateti Yeshwanth",
+      "award": "THIRD PLACE",
+      "certId": "SRUCSAIBM624"
     }
   }
 };
