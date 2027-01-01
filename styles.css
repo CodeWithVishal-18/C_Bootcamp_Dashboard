@@ -1859,6 +1859,210 @@ th.sort-desc .sort-ind::after { content: "▼"; color: var(--pink); }
   font-size: 11px;
 }
 
+/* ---------- Certificates Panel ---------- */
+.certificates-panel {
+  padding: 20px;
+}
+
+.cert-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.cert-header h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.cert-lookup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cert-roll-input {
+  min-width: 240px;
+  height: 36px;
+  padding: 6px 12px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  text-transform: uppercase;
+}
+
+.cert-status {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.cert-status.ok {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.32);
+  color: #047857;
+}
+
+.cert-status.warn {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.32);
+  color: #b45309;
+}
+
+[data-theme="dark"] .cert-status.ok { color: #6ee7b7; }
+[data-theme="dark"] .cert-status.warn { color: #fcd34d; }
+
+.cert-preview-wrap {
+  margin-bottom: 22px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.cert-preview-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.cert-preview-meta > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cert-dl-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cert-award-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: rgba(180, 83, 9, 0.12);
+  border: 1px solid rgba(180, 83, 9, 0.3);
+  color: #9a5a00;
+}
+
+[data-theme="dark"] .cert-award-pill {
+  color: #fcd34d;
+  background: rgba(251, 191, 36, 0.16);
+}
+
+.cert-canvas-frame {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+  background: #ffffff;
+}
+
+.cert-canvas-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cert-verify-row {
+  max-width: 960px;
+  margin: 12px auto 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+}
+
+.cert-verify-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.cert-verify-link {
+  color: #2563eb;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  word-break: break-all;
+  text-decoration: underline;
+  flex: 1 1 260px;
+}
+
+[data-theme="dark"] .cert-verify-link {
+  color: #93c5fd;
+}
+
+.cert-approved-section h4 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.cert-approved-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.cert-student-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  color: inherit;
+  font: inherit;
+}
+
+.cert-student-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: 0 6px 18px rgba(168, 85, 247, 0.12);
+}
+
+.cert-student-card.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.cert-student-card .cert-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
 .xp-tier {
   display: flex;
   align-items: center;

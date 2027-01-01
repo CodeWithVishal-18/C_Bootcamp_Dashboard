@@ -313,6 +313,9 @@
           <button class="tab" role="tab" data-tab="compare" type="button">
             Compare <span class="tab-count" id="countCompare">0</span>
           </button>
+          <button class="tab" role="tab" data-tab="certificates" type="button">
+            🎓 Certificates <span class="tab-count" id="countCertificates">0</span>
+          </button>
         </div>
 
         <div class="tab-actions" id="inactiveActions">
@@ -508,6 +511,49 @@
         </div>
       </div>
 
+      <!-- Certificates Panel -->
+      <div id="certificatesPanel" class="certificates-panel hidden">
+        <div class="cert-header">
+          <div>
+            <h3>🎓 Official SRU Certificates</h3>
+            <p class="panel-sub">Enter your roll number to preview &amp; download your approved Certificate of Completion (PDF &amp; PNG).</p>
+          </div>
+          <div class="cert-lookup">
+            <input id="certRollInput" type="search" class="select-input cert-roll-input" placeholder="Enter Roll No (e.g. 2503A52869)" autocomplete="off" />
+            <button id="certFindBtn" class="btn btn-primary btn-sm" type="button">Find Certificate</button>
+          </div>
+        </div>
+
+        <div id="certStatusBanner" class="cert-status hidden"></div>
+
+        <div id="certPreviewWrap" class="cert-preview-wrap hidden">
+          <div class="cert-preview-meta">
+            <div>
+              <strong id="certPreviewName">—</strong>
+              <span class="mono-badge" id="certPreviewId">—</span>
+              <span class="cert-award-pill hidden" id="certPreviewAward"></span>
+            </div>
+            <div class="cert-dl-btns">
+              <button id="certDownloadPdfBtn" class="btn btn-primary btn-sm" type="button">⬇ Download PDF</button>
+              <button id="certDownloadPngBtn" class="btn btn-secondary btn-sm" type="button">⬇ Download PNG</button>
+            </div>
+          </div>
+          <div class="cert-canvas-frame">
+            <canvas id="certCanvas" width="2400" height="1697"></canvas>
+          </div>
+          <div class="cert-verify-row">
+            <span class="cert-verify-label">🔗 Verification link (clickable inside downloaded PDF):</span>
+            <a id="certVerifyLink" class="cert-verify-link" href="#" target="_blank" rel="noopener noreferrer">—</a>
+            <button id="certCopyVerifyBtn" class="btn btn-secondary btn-sm" type="button">Copy Link</button>
+          </div>
+        </div>
+
+        <div class="cert-approved-section">
+          <h4>Approved Students (<span id="certApprovedTotal">0</span>)</h4>
+          <div id="certApprovedGrid" class="cert-approved-grid"></div>
+        </div>
+      </div>
+
       <!-- Main Table -->
       <div class="table-scroll" id="tableWrapper">
         <table class="data-table">
@@ -560,6 +606,7 @@
           <a id="modalHandleLink" href="#" target="_blank" rel="noopener noreferrer" class="handle-link"></a>
         </div>
         <div class="modal-head-actions">
+          <button id="modalCertBtn" class="btn btn-primary btn-sm hidden" type="button">🎓 Certificate</button>
           <button id="modalPinBtn" class="btn btn-secondary btn-sm" type="button">★ Pin</button>
           <button id="closeModalBtn" class="btn-icon" type="button" aria-label="Close modal">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -720,9 +767,12 @@
   <script src="data/history.js"></script>
   <script src="data/scores.js"></script>
   <script src="data/quizzes.js"></script>
+  <script src="data/certificates.js"></script>
+  <script src="data/cert_assets.js"></script>
   <!-- Lightweight CDN libs (graceful fallback built in if offline) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
   <script src="app.js"></script>
 </body>
 

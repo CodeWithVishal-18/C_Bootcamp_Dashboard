@@ -137,6 +137,8 @@
     overallBoard: "overall",
     overallSearch: "",
     quizzesData: null,
+    certsData: null,
+    selectedCertRoll: "",
     quizDay: "ALL",
     quizIncludeGuests: true,
     alertDismissed: false,
@@ -1159,6 +1161,9 @@
       : scoped.filter((r) => r.delta === 0 && !r.syncError && !r.missingHandle).length;
     $("countPinned").textContent = derivedRows.filter((r) => r.pinned).length;
     $("countCompare").textContent = state.compare.length;
+    if ($("countCertificates")) {
+      $("countCertificates").textContent = Object.keys(state.certsData?.approved || {}).length;
+    }
   }
 
   function renderStatusPill(r) {
@@ -1213,11 +1218,19 @@
 
     const isCompare = state.activeTab === "compare";
     const isOverall = state.activeTab === "overall";
+    const isCerts = state.activeTab === "certificates";
     $("overallPanel").classList.toggle("hidden", !isOverall);
     $("comparePanel").classList.toggle("hidden", !isCompare);
-    $("tableToolbar").classList.toggle("hidden", isCompare || isOverall);
-    $("tableWrapper").classList.toggle("hidden", isCompare || isOverall);
+    $("certificatesPanel").classList.toggle("hidden", !isCerts);
+    $("tableToolbar").classList.toggle("hidden", isCompare || isOverall || isCerts);
+    $("tableWrapper").classList.toggle("hidden", isCompare || isOverall || isCerts);
     $("inactiveActions").classList.toggle("hidden", state.activeTab !== "inactive");
+
+    if (isCerts) {
+      $("emptyState").classList.add("hidden");
+      renderCertificatesPanel();
+      return;
+    }
 
     if (isOverall) {
       $("emptyState").classList.add("hidden");
@@ -2002,6 +2015,14 @@
     $("mxBreakdown").innerHTML = chips.map((c) => `<span class="xp-chip">${escapeHtml(c)}</span>`).join("");
 
     renderModalPillars(r.rollNo);
+
+    // Show Certificate button only for approved students
+    const certEntry = getApprovedCert(r.rollNo);
+    const certBtn = $("modalCertBtn");
+    if (certBtn) {
+      certBtn.classList.toggle("hidden", !certEntry);
+      certBtn.dataset.roll = certEntry ? r.rollNo : "";
+    }
 
     // CodeChef Skill Tests section
     const skillBox = $("modalSkillTests");
@@ -2820,6 +2841,54 @@
 
     $("dlScoresTplBtn").addEventListener("click", downloadScoresTemplate);
     $("importScoresBtn").addEventListener("click", () => $("scoresFileInput").click());
+
+    // Certificate tab & modal button events
+    if ($("certFindBtn")) {
+      $("certFindBtn").addEventListener("click", () => lookupCertificate($("certRollInput").value));
+    }
+    if ($("certRollInput")) {
+      $("certRollInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          lookupCertificate($("certRollInput").value);
+        }
+      });
+    }
+    if ($("certApprovedGrid")) {
+      $("certApprovedGrid").addEventListener("click", (e) => {
+        const card = e.target.closest(".cert-student-card");
+        if (!card || !card.dataset.roll) return;
+        $("certRollInput").value = card.dataset.roll;
+        lookupCertificate(card.dataset.roll);
+      });
+    }
+    if ($("certDownloadPngBtn")) {
+      $("certDownloadPngBtn").addEventListener("click", downloadCertificatePng);
+    }
+    if ($("certDownloadPdfBtn")) {
+      $("certDownloadPdfBtn").addEventListener("click", downloadCertificatePdf);
+    }
+    if ($("certCopyVerifyBtn")) {
+      $("certCopyVerifyBtn").addEventListener("click", async () => {
+        const cert = getApprovedCert(state.selectedCertRoll);
+        if (!cert) return;
+        const url = getCertVerifyUrl(cert);
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast("Verification link copied!");
+        } catch {
+          showToast(url);
+        }
+      });
+    }
+    if ($("modalCertBtn")) {
+      $("modalCertBtn").addEventListener("click", () => {
+        const roll = $("modalCertBtn").dataset.roll;
+        if (!roll) return;
+        closeModal();
+        openCertificatesTab(roll);
+      });
+    }
     $("scoresFileInput").addEventListener("change", (e) => {
       handleScoresImport(e.target.files?.[0]);
       e.target.value = "";
@@ -2944,6 +3013,471 @@
     }, true);
   }
 
+  // ---------- Official SRU Certificates (Client-Side PNG & PDF) ----------
+  const certImgCache = {};
+
+  function loadCertImage(key, src) {
+    if (!src) return Promise.resolve(null);
+    if (certImgCache[key]) return Promise.resolve(certImgCache[key]);
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        certImgCache[key] = img;
+        resolve(img);
+      };
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  async function loadCertificatesData() {
+    if (window.location.protocol !== "file:") {
+      try {
+        const resp = await fetch("./data/certificates.json", { cache: "no-store" });
+        if (resp.ok) {
+          state.certsData = await resp.json();
+          return;
+        }
+      } catch {
+        // Fall through to window.BOOTCAMP_CERTIFICATES
+      }
+    }
+    state.certsData = window.BOOTCAMP_CERTIFICATES || {
+      defaults: {
+        issueDate: "December 31, 2026",
+        duration: "100+ Hours",
+        problemsSolved: "220+ CodeChef",
+        idPrefix: "SRUCSAIBM",
+      },
+      approved: {},
+    };
+  }
+
+  function getApprovedCert(rollNo) {
+    const rKey = String(rollNo || "").trim().toUpperCase();
+    if (!rKey || !state.certsData || !state.certsData.approved) return null;
+    const raw = state.certsData.approved[rKey];
+    if (!raw) return null;
+    const def = state.certsData.defaults || {};
+    const rosterMatch = (state.data?.students || []).find((s) => s.rollNo.toUpperCase() === rKey);
+    const name = (typeof raw === "object" && raw.name) || (rosterMatch ? rosterMatch.name : rKey);
+    const award = (typeof raw === "object" && raw.award) ? String(raw.award).trim().toUpperCase() : "";
+    const last3 = rKey.slice(-3);
+    const certId = (typeof raw === "object" && raw.certId) || `${def.idPrefix || "SRUCSAIBM"}${last3}`;
+    return {
+      rollNo: rKey,
+      name,
+      award,
+      certId,
+      issueDate: (typeof raw === "object" && raw.issueDate) || def.issueDate || "December 31, 2026",
+      duration: (typeof raw === "object" && raw.duration) || def.duration || "100+ Hours",
+      problemsSolved: (typeof raw === "object" && raw.problemsSolved) || def.problemsSolved || "220+ CodeChef",
+    };
+  }
+
+  function getCertVerifyUrl(cert) {
+    const defBase = (state.certsData?.defaults?.verifyBaseUrl || "https://cbootcamp.vercel.app/").trim();
+    const isLocal = window.location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+    const base = isLocal ? defBase : `${window.location.origin}${window.location.pathname}`;
+    const cleanBase = base.split("?")[0].split("#")[0];
+    return `${cleanBase}?cert=${encodeURIComponent(cert.rollNo)}`;
+  }
+
+  function openCertificatesTab(rollNo) {
+    state.activeTab = "certificates";
+    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === "certificates"));
+    if (rollNo && $("certRollInput")) {
+      $("certRollInput").value = rollNo;
+      state.selectedCertRoll = rollNo;
+    }
+    renderTable();
+  }
+
+  function lookupCertificate(rawRoll) {
+    const roll = String(rawRoll || "").trim().toUpperCase();
+    const banner = $("certStatusBanner");
+    const preview = $("certPreviewWrap");
+    if (!roll) {
+      banner.className = "cert-status warn";
+      banner.textContent = "Please enter your SRU Roll Number (for example: 2503A52869).";
+      banner.classList.remove("hidden");
+      preview.classList.add("hidden");
+      state.selectedCertRoll = "";
+      renderApprovedCertGrid();
+      return;
+    }
+    const cert = getApprovedCert(roll);
+    if (!cert) {
+      banner.className = "cert-status warn";
+      banner.textContent = `No approved certificate found yet for ${roll}. Only approved students can download certificates.`;
+      banner.classList.remove("hidden");
+      preview.classList.add("hidden");
+      state.selectedCertRoll = "";
+      renderApprovedCertGrid();
+      return;
+    }
+    state.selectedCertRoll = roll;
+    banner.className = "cert-status ok";
+    banner.textContent = `✓ Verified Certificate ready for ${cert.name} (${cert.rollNo}) — ID: ${cert.certId}`;
+    banner.classList.remove("hidden");
+    preview.classList.remove("hidden");
+    $("certPreviewName").textContent = cert.name;
+    $("certPreviewId").textContent = cert.certId;
+    const awardEl = $("certPreviewAward");
+    if (cert.award) {
+      awardEl.textContent = cert.award;
+      awardEl.classList.remove("hidden");
+    } else {
+      awardEl.classList.add("hidden");
+    }
+    const verifyUrl = getCertVerifyUrl(cert);
+    const vLink = $("certVerifyLink");
+    if (vLink) {
+      vLink.href = verifyUrl;
+      vLink.textContent = verifyUrl;
+    }
+    renderApprovedCertGrid();
+    drawCertificateToCanvas(cert, $("certCanvas"));
+  }
+
+  function renderApprovedCertGrid() {
+    const approvedMap = state.certsData?.approved || {};
+    const rolls = Object.keys(approvedMap);
+    $("certApprovedTotal").textContent = rolls.length;
+    const grid = $("certApprovedGrid");
+    if (!rolls.length) {
+      grid.innerHTML = `<p class="panel-sub">No certificates approved yet.</p>`;
+      return;
+    }
+    grid.innerHTML = rolls
+      .map((roll) => {
+        const c = getApprovedCert(roll);
+        if (!c) return "";
+        const activeCls = state.selectedCertRoll === c.rollNo ? " active" : "";
+        return `
+          <button type="button" class="cert-student-card${activeCls}" data-roll="${escapeHtml(c.rollNo)}">
+            <strong>${escapeHtml(c.name)}</strong>
+            ${c.award ? `<span class="cert-award-pill" style="align-self:flex-start;">${escapeHtml(c.award)}</span>` : ""}
+            <div class="cert-card-meta">
+              <span>${escapeHtml(c.rollNo)}</span>
+              <span>${escapeHtml(c.certId)}</span>
+            </div>
+          </button>
+        `;
+      })
+      .join("");
+  }
+
+  function renderCertificatesPanel() {
+    renderApprovedCertGrid();
+    if (state.selectedCertRoll) {
+      $("certRollInput").value = state.selectedCertRoll;
+      lookupCertificate(state.selectedCertRoll);
+    } else {
+      const firstRoll = Object.keys(state.certsData?.approved || {})[0];
+      if (firstRoll) {
+        $("certRollInput").value = firstRoll;
+        lookupCertificate(firstRoll);
+      }
+    }
+  }
+
+  function drawSpacedText(ctx, text, x, y, spacing) {
+    const chars = Array.from(text);
+    const widths = chars.map((ch) => ctx.measureText(ch).width);
+    const totalW = widths.reduce((a, b) => a + b, 0) + spacing * Math.max(0, chars.length - 1);
+    let curX = x - totalW / 2;
+    ctx.textAlign = "left";
+    chars.forEach((ch, idx) => {
+      ctx.fillText(ch, curX, y);
+      curX += widths[idx] + spacing;
+    });
+    ctx.textAlign = "center";
+  }
+
+  async function drawCertificateToCanvas(cert, canvas) {
+    if (!canvas || !cert) return;
+    const W = 2400;
+    const H = 1697;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+
+    // Load embedded offline-safe images
+    const assets = window.CERT_ASSETS || {};
+    const [logoImg, sig1Img, sig2Img] = await Promise.all([
+      loadCertImage("logo", assets.logo || "assets/cert/sru_logo.png"),
+      loadCertImage("sig1", assets.sigSheshikala || "assets/cert/sig_sheshikala.png"),
+      loadCertImage("sig2", assets.sigSandeep || "assets/cert/sig_sandeep.jpg"),
+    ]);
+
+    // Crisp white paper background
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, W, H);
+
+    // Double royal-blue border matching SRU template
+    ctx.strokeStyle = "#6c7eb8";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(98, 98, W - 196, H - 196);
+    ctx.lineWidth = 2;
+    ctx.strokeRect(114, 114, W - 228, H - 228);
+
+    // SRU Logo
+    if (logoImg) {
+      const targetH = 88;
+      const targetW = (logoImg.width / logoImg.height) * targetH;
+      ctx.drawImage(logoImg, (W - targetW) / 2, 184, targetW, targetH);
+    } else {
+      ctx.fillStyle = "#124282";
+      ctx.font = 'bold 72px "Inter", Arial, sans-serif';
+      ctx.textAlign = "center";
+      ctx.fillText("sru  SR UNIVERSITY", W / 2, 248);
+    }
+
+    // School subtitle (spaced uppercase gold)
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#9a5a00";
+    ctx.font = '700 26px "Inter", Arial, sans-serif';
+    drawSpacedText(ctx, "SCHOOL OF COMPUTER SCIENCE AND ARTIFICIAL INTELLIGENCE", W / 2, 316, 4.2);
+
+    // Certificate of Completion title
+    ctx.fillStyle = "#14263b";
+    ctx.font = '700 94px Georgia, "Times New Roman", serif';
+    ctx.fillText("Certificate of Completion", W / 2, 422);
+
+    // Short royal-blue accent bar under title
+    ctx.fillStyle = "#1d3d8c";
+    ctx.fillRect(W / 2 - 74, 448, 148, 7);
+
+    // Presented to subtitle
+    ctx.fillStyle = "#4b5563";
+    ctx.font = 'italic 36px Georgia, "Times New Roman", serif';
+    ctx.fillText("This certificate is proudly presented to", W / 2, 594);
+
+    // Student Name (navy serif, auto-scale for very long names)
+    let nameSize = 78;
+    ctx.font = `400 ${nameSize}px Georgia, "Times New Roman", serif`;
+    while (ctx.measureText(cert.name).width > 1280 && nameSize > 48) {
+      nameSize -= 2;
+      ctx.font = `400 ${nameSize}px Georgia, "Times New Roman", serif`;
+    }
+    ctx.fillStyle = "#1a3c87";
+    ctx.fillText(cert.name, W / 2, 684);
+
+    // Thin underline under name
+    ctx.strokeStyle = "#64748b";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 665, 712);
+    ctx.lineTo(W / 2 + 665, 712);
+    ctx.stroke();
+
+    // Optional Award line (FIRST / SECOND / THIRD PLACE)
+    if (cert.award) {
+      ctx.fillStyle = "#9a5a00";
+      ctx.font = '700 25px "Inter", Arial, sans-serif';
+      drawSpacedText(ctx, cert.award, W / 2, 766, 3.8);
+    }
+
+    // Body paragraph (mixed regular + bold line 1)
+    const bodyY = cert.award ? 824 : 806;
+    const pre = "for successfully completing ";
+    const mid = "SRU CenturyCode: 100+ Hours of DSA with C";
+    const post = ", gaining hands-on";
+    ctx.font = '400 32px Georgia, "Times New Roman", serif';
+    const wPre = ctx.measureText(pre).width;
+    ctx.font = '700 32px Georgia, "Times New Roman", serif';
+    const wMid = ctx.measureText(mid).width;
+    ctx.font = '400 32px Georgia, "Times New Roman", serif';
+    const wPost = ctx.measureText(post).width;
+    const line1W = wPre + wMid + wPost;
+    let lx = W / 2 - line1W / 2;
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#334155";
+    ctx.font = '400 32px Georgia, "Times New Roman", serif';
+    ctx.fillText(pre, lx, bodyY);
+    lx += wPre;
+    ctx.fillStyle = "#0f172a";
+    ctx.font = '700 32px Georgia, "Times New Roman", serif';
+    ctx.fillText(mid, lx, bodyY);
+    lx += wMid;
+    ctx.fillStyle = "#334155";
+    ctx.font = '400 32px Georgia, "Times New Roman", serif';
+    ctx.fillText(post, lx, bodyY);
+
+    ctx.textAlign = "center";
+    ctx.fillText("mastery in C programming, core data structures, algorithm design, and structured problem solving through", W / 2, bodyY + 51);
+    ctx.fillText("intensive coding practice.", W / 2, bodyY + 102);
+
+    // Two-column stat box
+    const boxLeft = W / 2 - 688;
+    const boxRight = W / 2 + 688;
+    const boxTop = 964;
+    const boxBot = 1106;
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(boxLeft, boxTop);
+    ctx.lineTo(boxRight, boxTop);
+    ctx.moveTo(boxLeft, boxBot);
+    ctx.lineTo(boxRight, boxBot);
+    ctx.moveTo(W / 2, boxTop + 10);
+    ctx.lineTo(W / 2, boxBot - 10);
+    ctx.stroke();
+
+    const colL = (boxLeft + W / 2) / 2;
+    const colR = (W / 2 + boxRight) / 2;
+    ctx.fillStyle = "#64748b";
+    ctx.font = '700 22px "Inter", Arial, sans-serif';
+    drawSpacedText(ctx, "BOOTCAMP DURATION", colL, boxTop + 50, 2.2);
+    drawSpacedText(ctx, "PROBLEMS SOLVED", colR, boxTop + 50, 2.2);
+
+    ctx.fillStyle = "#1a3c87";
+    ctx.font = '700 42px "Inter", Arial, sans-serif';
+    ctx.fillText(cert.duration, colL, boxTop + 108);
+    ctx.fillText(cert.problemsSolved, colR, boxTop + 108);
+
+    // 4-column footer
+    const footY = 1418;
+    const xs = [466, 956, 1444, 1934];
+    const lineHalf = 196;
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 3.5;
+    xs.forEach((cx) => {
+      ctx.beginPath();
+      ctx.moveTo(cx - lineHalf, footY);
+      ctx.lineTo(cx + lineHalf, footY);
+      ctx.stroke();
+    });
+
+    // Col 1: Date of Issue
+    ctx.fillStyle = "#334155";
+    ctx.font = '400 29px Georgia, "Times New Roman", serif';
+    ctx.fillText(cert.issueDate, xs[0], footY - 22);
+    ctx.fillStyle = "#0f172a";
+    ctx.font = '700 26px "Inter", Arial, sans-serif';
+    ctx.fillText("Date of Issue", xs[0], footY + 40);
+
+    // Col 2: Dr. M. Sheshikala signature
+    if (sig1Img) {
+      const sh = 146;
+      const sw = (sig1Img.width / sig1Img.height) * sh;
+      ctx.save();
+      ctx.globalAlpha = 0.88;
+      ctx.drawImage(sig1Img, xs[1] - sw / 2, footY - sh + 2, sw, sh);
+      ctx.restore();
+    }
+    ctx.fillStyle = "#0f172a";
+    ctx.font = '700 26px "Inter", Arial, sans-serif';
+    ctx.fillText("Dr. M. Sheshikala", xs[1], footY + 34);
+    ctx.fillStyle = "#64748b";
+    ctx.font = '400 23px "Inter", Arial, sans-serif';
+    ctx.fillText("Dean, SoCS&AI", xs[1], footY + 68);
+
+    // Col 3: Dr. Ch. Sandeep signature (multiply so white JPG bg disappears cleanly)
+    if (sig2Img) {
+      const sh = 82;
+      const sw = (sig2Img.width / sig2Img.height) * sh;
+      ctx.save();
+      ctx.globalCompositeOperation = "multiply";
+      ctx.drawImage(sig2Img, xs[2] - sw / 2, footY - sh - 6, sw, sh);
+      ctx.restore();
+    }
+    ctx.fillStyle = "#0f172a";
+    ctx.font = '700 26px "Inter", Arial, sans-serif';
+    ctx.fillText("Dr. Ch. Sandeep", xs[2], footY + 34);
+    ctx.fillStyle = "#64748b";
+    ctx.font = '400 23px "Inter", Arial, sans-serif';
+    ctx.fillText("Head, CSE", xs[2], footY + 68);
+
+    // Col 4: Certificate ID
+    ctx.fillStyle = "#334155";
+    ctx.font = '400 29px Georgia, "Times New Roman", serif';
+    ctx.fillText(cert.certId, xs[3], footY - 22);
+    ctx.fillStyle = "#0f172a";
+    ctx.font = '700 26px "Inter", Arial, sans-serif';
+    ctx.fillText("Certificate ID", xs[3], footY + 40);
+
+    // Bottom verification link (also embedded as a real clickable hyperlink in PDF export)
+    const verifyUrl = getCertVerifyUrl(cert);
+    const verifyPrefix = "Verify online: ";
+    const verifyY = 1546;
+    ctx.font = '400 20px "Inter", Arial, sans-serif';
+    const wPrefix = ctx.measureText(verifyPrefix).width;
+    const wUrl = ctx.measureText(verifyUrl).width;
+    const totalVW = wPrefix + wUrl;
+    const startVX = W / 2 - totalVW / 2;
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#64748b";
+    ctx.fillText(verifyPrefix, startVX, verifyY);
+    ctx.fillStyle = "#1d4ed8";
+    ctx.fillText(verifyUrl, startVX + wPrefix, verifyY);
+    ctx.strokeStyle = "#1d4ed8";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(startVX + wPrefix, verifyY + 5);
+    ctx.lineTo(startVX + wPrefix + wUrl, verifyY + 5);
+    ctx.stroke();
+    ctx.textAlign = "center";
+
+    // Return exact link bounding box (in canvas px) so jsPDF adds a clickable PDF hyperlink
+    return {
+      verifyUrl,
+      linkBox: {
+        x: startVX + wPrefix - 6,
+        y: verifyY - 22,
+        w: wUrl + 12,
+        h: 32,
+      },
+    };
+  }
+
+  async function downloadCertificatePng() {
+    const cert = getApprovedCert(state.selectedCertRoll);
+    if (!cert) return;
+    const canvas = $("certCanvas");
+    await drawCertificateToCanvas(cert, canvas);
+    const safeName = cert.name.replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "");
+    const link = document.createElement("a");
+    link.download = `SRU_Certificate_${cert.certId}_${safeName}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    showToast(`Downloaded PNG certificate for ${cert.name}`);
+  }
+
+  async function downloadCertificatePdf() {
+    const cert = getApprovedCert(state.selectedCertRoll);
+    if (!cert) return;
+    const canvas = $("certCanvas");
+    const meta = await drawCertificateToCanvas(cert, canvas);
+    const safeName = cert.name.replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "");
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      showToast("PDF library unavailable offline — downloading PNG instead.");
+      downloadCertificatePng();
+      return;
+    }
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+    const imgData = canvas.toDataURL("image/jpeg", 0.96);
+    pdf.addImage(imgData, "JPEG", 0, 0, 297, 210);
+    // Add real clickable PDF hyperlink annotation over the bottom verification URL
+    if (meta && meta.verifyUrl && meta.linkBox) {
+      const sx = 297 / canvas.width;
+      const sy = 210 / canvas.height;
+      pdf.link(
+        meta.linkBox.x * sx,
+        meta.linkBox.y * sy,
+        meta.linkBox.w * sx,
+        meta.linkBox.h * sy,
+        { url: meta.verifyUrl }
+      );
+    }
+    pdf.save(`SRU_Certificate_${cert.certId}_${safeName}.pdf`);
+    showToast(`Downloaded PDF certificate with clickable verification link!`);
+  }
+
   // ---------- Bootstrap ----------
   async function init() {
     applyReadOnlyMode();
@@ -2954,6 +3488,7 @@
       await loadInitialData();
       await loadScoresData();
       await loadQuizzesData();
+      await loadCertificatesData();
       state.weekIndex = Math.max(0, state.data.weeks.length - 1);
       if (state.data.weeks.length <= 1) {
         state.podiumMode = "overall";
@@ -2962,6 +3497,11 @@
         document.querySelectorAll("#trendToggle .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === "total"));
       }
       refreshAll();
+      // Support direct certificate verification links (?cert=2503A52869)
+      const certParam = new URLSearchParams(window.location.search).get("cert");
+      if (certParam) {
+        openCertificatesTab(certParam.trim().toUpperCase());
+      }
     } catch (err) {
       $("syncText").textContent = "Failed to load dataset";
       showToast(err.message);
